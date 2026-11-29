@@ -22,8 +22,8 @@ lib.rewards_audit totals the ledger's points for the same card and period
                     ledger: {earned, split_adjustments, adjustments, redeemed, rows_by_holder},
                     delta_earned, delta_redeemed, left_out?, suspects? } ] }
 
-`delta_*` is ledger minus bank. A statement that prints no points (First Choice,
-Central The 1, AEON) returns no accounts.
+`delta_*` is ledger minus bank. A statement whose points box the issuer's reader can't
+find (ttb has no parser at all) returns no accounts.
 """
 
 from __future__ import annotations

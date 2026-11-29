@@ -46,8 +46,11 @@ _ZERO = re.compile(r"^MAKRO_|\b(MEA|PEA|MWA)\b")              # Makro in-store, 
 # (user, 2026-11-17).
 _BONUS = re.compile(r"^TMN[ *]|LINE ?PAY|^LPTH\*|SHOPEE|LAZADA|TIKTOK|TRUE ?MONEY|GRAB|RABBIT|"
                     r"KALM VILLAGE")
+# True iService paid with the card itself (`TrueiService Pay`, `OMISE*/OPN*TrueiServiceTopU…`)
+# is a bill payment, not a bonus category: the 25 Nov 2026 statement paid ×2 on it (user,
+# 2026-11-29). Paid through TrueMoney (`TMN ISERVICECCP`) it is ×5, which `_BONUS` catches first.
 _BASE = re.compile(r"LOTUS|BIG ?C\b|TOPS\b|RIMPING|\bVILLA\b|GOURMET|MAX ?VALU|FOODLAND|CP FRESH|"
-                   r"CLINIC|DENT|HOSPITAL|PHARMA")
+                   r"CLINIC|DENT|HOSPITAL|PHARMA|TRUE ?I ?SERVICE")
 _FX_NOTE = re.compile(r"\b(USD|JPY|CNY|EUR|SGD|HKD|KRW|TWD|GBP|AUD|MYR|VND|MOP|CHF)\b")
 _QUOTA_NOTE = re.compile(r"โควต้า|quota", re.I)
 

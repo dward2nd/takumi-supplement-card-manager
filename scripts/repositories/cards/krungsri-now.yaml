@@ -36,6 +36,13 @@ points_excluded_merchants:
     mcc: "5199"
     effective_from: 2026-11-01
     note: "Makro — no Krungsri Point at Makro, every channel, nor on MCC 5199, from 1 Nov 2026 (Krungsri Card). Points only: cashback campaigns are separate."
+  # AIS bills paid online (AIS's own payment page): online spend, which earns the card's
+  # 25-per-500 cashback (the bank's `CB AMP*AIS …` row) and no points. Both AIS rows so far
+  # (฿2,000 8 Sep, ฿500 8 Oct 2026) came back with a CB credit, and the 5 Oct and 5 Nov 2026
+  # statements printed 0 points (user, 2026-11-29: "I also made the payment online").
+  - prefix: "AMP*AIS SERVICESPAYMEN"
+    effective_from: 2026-06-01
+    note: "AIS bill paid online — Krungsri NOW earns no points on online spend (its cashback comes back as the CB row)."
 notes: |
   Cashback policy (block-based, NOT expressible as the promotions/*.yaml % cb
   tier model — see below):

@@ -220,10 +220,20 @@ def parse(text: str) -> Statement:
     return Statement(issuer="Krungsri", statement_date=statement_date, due_date=due_date, accounts=tuple(accounts))
 
 
-# `Credit Card Point Summary`, then `previous +earned -used outstanding` (First Choice
-# and Central The 1 print none). Lotus's prints coins instead:
-# `+normal +special ±adjusted +outstanding +expiring old-points`.
+# `Credit Card Point Summary`, then `previous +earned -used outstanding`. Lotus's prints coins
+# instead: `+normal +special ±adjusted +outstanding +expiring old-points`.
 _POINTS = re.compile(r"^([\d,]+) \+([\d,]+) -([\d,]+) ([\d,]+)$")
+# First Choice and Central The 1 print a points box too; only its headings come out of the
+# PDF as unreadable glyphs, so it is read by shape (found 2026-11-29, user: "I remember reading
+# their statements"). First Choice, one line:
+# `+previous +earned +special ±redeemed ±adjusted total expiring expiring` (5 Nov 2026:
+# `+11,004 +3,665 +138 +0 +0 14,807 0 0`).
+_FIRST_CHOICE_POINTS = re.compile(
+    r"^\+([\d,]+) \+([\d,]+) \+([\d,]+) ([+-][\d,]+) ([+-][\d,]+) ([\d,]+) [\d,]+ [\d,]+$")
+# Central The 1, the line after its The 1 card number (16 digits) and the as-of / expiry
+# dates: `+earned ±adjusted total expiring` (5 Nov 2026: `+15 +0 2,446 2,446`).
+_THE1_NUMBER = re.compile(r"^\d{16}$")
+_THE1_POINTS = re.compile(r"^\+([\d,]+) ([+-][\d,]+) ([\d,]+) [\d,]+$")
 _COINS = re.compile(r"^\+([\d,]+\.\d\d) \+([\d,]+\.\d\d) ([+-][\d,]+\.\d\d) \+([\d,]+\.\d\d) \+[\d,]+\.\d\d [\d,]+$")
 
 
@@ -240,15 +250,27 @@ class KrungsriParser(StatementParser):
 
     def rewards(self, text: str, statement: Statement) -> tuple[RewardSummary, ...]:
         lines = [l.strip() for l in text.splitlines()]
-        start = next((i for i, l in enumerate(lines) if "Credit Card Point Summary" in l), None)
         number = _primary(statement)
-        if start is None or not number:
+        if not number:
             return ()
-        for ln in lines[start + 1:start + 6]:
-            if (m := _POINTS.match(ln)):
-                n = [parse_amount(g) for g in m.groups()]
-                return (RewardSummary(number=number, program="Krungsri points", earned=n[1],
-                                      redeemed=n[2], outstanding=n[3]),)
+        start = next((i for i, l in enumerate(lines) if "Credit Card Point Summary" in l), None)
+        if start is not None:
+            for ln in lines[start + 1:start + 6]:
+                if (m := _POINTS.match(ln)):
+                    n = [parse_amount(g) for g in m.groups()]
+                    return (RewardSummary(number=number, program="Krungsri points", earned=n[1],
+                                          redeemed=n[2], outstanding=n[3]),)
+        for i, ln in enumerate(lines):
+            if (m := _FIRST_CHOICE_POINTS.match(ln)):
+                n = [parse_amount(g.lstrip("+")) for g in m.groups()]
+                return (RewardSummary(number=number, program="First Choice points", earned=n[1], bonus=n[2],
+                                      redeemed=abs(n[3]), adjusted=n[4], outstanding=n[5]),)
+            if _THE1_NUMBER.match(ln):
+                for nxt in lines[i + 1:i + 4]:
+                    if (m := _THE1_POINTS.match(nxt)):
+                        n = [parse_amount(g.lstrip("+")) for g in m.groups()]
+                        return (RewardSummary(number=number, program="The 1 points", earned=n[0],
+                                              adjusted=n[1], outstanding=n[2]),)
         return ()
 
     def parse_text(self, text: str) -> Statement:
@@ -273,4 +295,6 @@ class LotusParser(KrungsriParser):
                 n = [parse_amount(g.lstrip("+")) for g in m.groups()]
                 return (RewardSummary(number=number, program="Lotus's coins", earned=n[0], bonus=n[1],
                                       adjusted=n[2], outstanding=n[3]),)
-        return ()
+        # A Krungsri statement with a Lotus's purchase on it matches this signature too
+        # (First Choice's `TMN*LOTUS …` lines): no coins line, so read it as Krungsri.
+        return super().rewards(text, statement)

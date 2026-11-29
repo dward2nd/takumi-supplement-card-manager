@@ -26,7 +26,8 @@ from __future__ import annotations
 
 import re
 
-from .model import CardAccount, CardSection, Statement, StatementLine, StatementParseError, parse_amount
+from .model import (CardAccount, CardSection, RewardSummary, Statement, StatementLine, StatementParseError,
+                    parse_amount)
 from .parser import StatementParser
 
 _DATE = re.compile(r"^(\d\d)/(\d\d)/(\d{4})$")
@@ -155,9 +156,33 @@ def parse(text: str) -> Statement:
     )
 
 
+# The Happy Point Summary, printed once per card on that card's first page, after the
+# credit limit. Its headings don't extract, so it is read by shape (2026-11-29): previous,
+# redeemed, points for this month, bonus (sharing a line with the card's phone number),
+# outstanding. 10 Nov 2026, AEON World …5201: `24` `0` `-526` `0 02-329-7788` `-502`.
+_HAPPY_POINTS = re.compile(r"^(-?[\d,]+)\n(-?[\d,]+)\n(-?[\d,]+)\n(-?[\d,]+) \d[\d-]{7,}\n(-?[\d,]+)$", re.M)
+
+
 class AEONParser(StatementParser):
     key = issuer = "AEON"
     signature = "AEON"
+    # Points per cycle, credited in the app the day after BC; rounding as KBank's until a
+    # statement says otherwise (docs/concepts/points-and-multipliers.md).
+    points_timing = "cycle"
 
     def parse_text(self, text: str) -> Statement:
         return parse(text)
+
+    def rewards(self, text: str, statement: Statement) -> tuple[RewardSummary, ...]:
+        """One Happy Point Summary per card page block (a card's first page only)."""
+        out: dict[str, RewardSummary] = {}
+        lines = [l.strip() for l in text.splitlines()]
+        starts = [(i, m.group(1)) for i, l in enumerate(lines) if (m := _CARD.match(l))]
+        for k, (i, number) in enumerate(starts):
+            end = starts[k + 1][0] if k + 1 < len(starts) else len(lines)
+            if number in out or not (m := _HAPPY_POINTS.search("\n".join(lines[i + 1:end]))):
+                continue
+            previous, redeemed, month, bonus, outstanding = (parse_amount(g) for g in m.groups())
+            out[number] = RewardSummary(number=number, program="AEON Happy Points", earned=month, bonus=bonus,
+                                        redeemed=redeemed, outstanding=outstanding)
+        return tuple(out.values())

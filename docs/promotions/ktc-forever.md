@@ -62,9 +62,10 @@ Which food rows those are can't be pinned down without MCCs, so the ledger is le
 
 ## Nov 2026 statements (audited 2026-11-29)
 
-- **Takumi's …1346:** KTC paid 58 and the ledger gives 82. Leaving out `KRISPY KREME SVB1 SAMUTPRAKAN TH` ฿641.08 (3 Nov, 25 points) gives exactly 58: (฿940 + ฿517) ÷ 25, rounded once. A doughnut shop is a bakery (MCC 5462, rule 16), like October's `AIAUN BAKERY`. Both `BSRC-SDA-WAT CHET YOT/YOD` petrol lines earned. The row stays as it is until the user decides. The points box also printed −2,134 adjusted and 0 outstanding: the card's points all moved to …0581, whose box printed +2,635 adjusted. `KTCParser` couldn't read that line, because its expiry column printed `-` as a sixth field. Fixed 2026-11-29.
-- **Takumi's …0581:** 53 printed against 54 from the ledger after rounding. One point, unexplained.
-- **Baiboon's …2310:** 64 printed against 75 (+11). Same open pattern as August to October.
+- **Takumi's …1346:** KTC paid 58 and the ledger gives 82. Leaving out `KRISPY KREME SVB1 SAMUTPRAKAN TH` ฿641.08 (3 Nov, 25 points) gives exactly 58: (฿940 + ฿517) ÷ 25, rounded once. A doughnut shop is a bakery (MCC 5462, rule 16), like October's `AIAUN BAKERY`. Both `BSRC-SDA-WAT CHET YOT/YOD` petrol lines earned. Fixed 2026-11-29 (user confirmed): the row went `×0` with a Note, and the cycle got its `[ปรับคะแนน] ปัดเศษคะแนนรอบบิล 2026-11` +1 (57 per row, 58 per cycle). The card now matches. The points box also printed −2,134 adjusted and 0 outstanding: the card's points all moved to …0581, whose box printed +2,635 adjusted. `KTCParser` couldn't read that line, because its expiry column printed `-` as a sixth field. Fixed 2026-11-29.
+- **Takumi's …0581:** 53 printed against 54. The user explained (2026-11-29) that KTC adds up a card's whole cycle before dividing by ฿25: ฿15 then ฿35 earns 0 then 2. So the split row for Baiboon's `[บัตรหลัก]` share (+1) recovered the same point as the cycle's rounding row (+2). The rounding row went to +1, and the card matches. `/record-statement`'s rounding step doesn't net out split rows on a card that rounds per cycle yet; watch for the same +1.
+- **Baiboon's …2310:** 64 printed against 75 (+11). Same open pattern as August to October. The balance was set to the statement's 490 on 2026-11-29 (`[ปรับคะแนน] ยอดคะแนนคงเหลือตามใบแจ้งยอด 2026-11-27`, −20). With `FRY THANK GRILL CITY TH` ฿60 (27 Nov, next cycle, 2 points) the ledger shows 492, the KTC app's figure that day (user).
+- **Points moved from …1346 to …0581:** …1346 printed −2,134 adjusted and …0581 +2,635. No `ปรับคะแนน:` transfer pair is in the ledger yet, so …1346's balance reads 2,133 against 0, and …0581's 2,936 against 5,624. Waiting for the user.
 
 ## From 1 Dec 2026 (notice on the 27 Oct statements)
 
