@@ -1,6 +1,7 @@
 ---
 name: sync-promotion
-description: Bring one Promotion Bureau row (one quota period of a bank campaign) up to date — create it if new, link each holder's qualifying transactions, split the bank's reward first come first served, write `เงินคืนรวม` / `เงินคืนส่วน<name>` and each holder's `รายการติดตามเครดิตเงินคืนของ<name>` tracker row (cashback campaigns), check every linked row's `% cb` / multiplier / points-used against the split, and render the campaign summary into the Bureau page. Covers NW3/NW4, ON3/ON4, DLV3, IS3/IS4 (First Choice); the BTS draw (Krungsri VISA + First Choice, lucky-draw rights); ONQ3, SUP1, PTT2, J Dining, DN, Bangchak/BC3P and from Oct 2026 Bangchak700/BXP, LOTA/LOTB (Krungsri Card, per card account); LBS3, SMP1, SMT2, SMT3, LAN and QRT4 (Lotus's); ttb so smart 1% and ttb's fuel, hypermarket (BMG/BGO) and MUJI (MUJC) campaigns; AEON Rabbit, AEON World 5% and Everyday with AEON (NTW1); UOB One 10%/5% and 1%, UOB World ×5, EPW538/SPW796 and SPW592 supermarkets; the UNIQLO campaigns UNO (UOB), UNQ (Krungsri, per card account), UQN (KBank, per card), UQCB (ttb) and UQC (CardX); KBank MKR at Makro (per card); UOB Makro's Gold Mission UMK26 (Makro stores, Makro PRO app per slip, other spend); CardX HY1 at hypermarkets; Bangkok Bank UnionPay 2% (all spend once the month reaches ฿2,000, ฿1,000 a month); Central The 1's invitation-only T1 Invite (฿200 per ฿10,000 over 16 Nov 2026 – 15 Jan 2027, ฿400 a primary account); UnionPay QR 6% on KTC UnionPay (per card number, with UnionPay's monthly pool); UnionPay MRT 15% off fares on Takumi's AEON UnionPay …2918 (per card number, from Oct 2026); Krungsri Lady's LADY'S FASHIONISTA (7% per whole ฿2,000 slip at seven fashion brands). Use when the user says "sync NW3", "update the Promotion Bureau for <promo>", "who gets how much of the UOB One cashback?", "create the September rows for EPW538", "check the UOB World quota", or after new statement rows are recorded. Also lays out drift against the bank app's eligible-spend figure.
+description: >-
+  Bring one Promotion Bureau row (one quota period of a bank campaign) up to date: create it if new, link each holder's qualifying transactions, split the reward first come first served, write the shares and each holder's cashback tracker row, check linked rows' `% cb` / multiplier against the split, and render the page summary. Covers every campaign class in `lib/bureau` (NW3/NW4, UOB One, UOB World ×5, EPW538, ttb, AEON, Lotus's, UNIQLO, …; full list in the body). Use when the user says "sync NW3", "update the Promotion Bureau for <promo>", "who gets how much of the UOB One cashback?", "create the September rows for EPW538", "check the UOB World quota", or after new statement rows are recorded; also reconciles against the bank app's eligible-spend figure.
 ---
 
 # sync-promotion
@@ -44,6 +45,23 @@ Always dry-run first and show the user the shares, `flagged`, `unlinked_candidat
 7. **Writes the page summary** when the page body is empty (or `replace_summary: true`). When a page is written, the envelope carries `changes`: the campaigns this one was compared with and how its terms differ (see *New campaign*). Report them to the user. A campaign's first period written with no `changes` comes back with a warning.
 
 **A discount inside the charge** (UnionPay QR, `InstantDiscountPromotion`): the ledger's amount is already net, so the split reads each slip's discount back from it (฿67.68 = ฿72 less ฿4.32) and writes only the Bureau's `เงินคืน…` fields: no `% cb`, no trackers. Before splitting, the sync reads UnionPay's offer page for the month (`quota` in the envelope: `live` with `left`, `used up`, `not started`, `not listed`). The first sync inside the month that finds it `used up` writes that day to `Quotas Exceeded Date`, and from then on nothing is discounted. Warnings name slips whose amount disagrees with the terms (discounted after the pool ran out, or not discounted although the terms give one), and days where which slip took the day's one discount is a guess.
+
+## Campaigns covered
+
+`PROMOTIONS` in `scripts/python/lib/bureau/__init__.py` is the registry; this list mirrors it for reading. When a campaign is added, list it here too.
+
+- **First Choice:** NW3/NW4, ON3/ON4, DLV3, IS3/IS4; the BTS draw (Krungsri VISA + First Choice, lucky-draw rights).
+- **Krungsri Card:** ONQ3, SUP1, PTT2, J Dining, DN, Bangchak/BC3P and from Oct 2026 Bangchak700/BXP, LOTA/LOTB (per card account); Krungsri Lady's LADY'S FASHIONISTA (7% per whole ฿2,000 slip at seven fashion brands).
+- **Lotus's:** LBS3, SMP1, SMT2, SMT3, LAN and QRT4.
+- **ttb:** so smart 1%, and ttb's fuel, hypermarket (BMG/BGO) and MUJI (MUJC) campaigns.
+- **AEON:** AEON Rabbit, AEON World 5% and Everyday with AEON (NTW1).
+- **UOB:** UOB One 10%/5% and 1%, UOB World ×5, EPW538/SPW796 and SPW592 supermarkets; UOB Makro's Gold Mission UMK26 (Makro stores, Makro PRO app per slip, other spend).
+- **UNIQLO:** UNO (UOB), UNQ (Krungsri, per card account), UQN (KBank, per card), UQCB (ttb) and UQC (CardX).
+- **KBank:** MKR at Makro (per card).
+- **CardX:** HY1 at hypermarkets.
+- **Bangkok Bank UnionPay:** 2% on all spend once the month reaches ฿2,000, ฿1,000 a month.
+- **Central The 1:** the invitation-only T1 Invite (฿200 per ฿10,000 over 16 Nov 2026 – 15 Jan 2027, ฿400 a primary account).
+- **UnionPay:** QR 6% on KTC UnionPay (per card number, with UnionPay's monthly pool); MRT 15% off fares on Takumi's AEON UnionPay …2918 (per card number, from Oct 2026).
 
 ## Hard rules
 
