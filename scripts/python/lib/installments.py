@@ -13,6 +13,8 @@ Parallel plans under the same bank-side merchant string (the user often
 runs multiple Shopee installments at once) are disambiguated by per-term
 amount: rows in the same (base, total) group are clustered within a 2%
 tolerance, and each cluster is its own plan with its own term sequence.
+A cluster never holds the same term twice, so two plans closer than 2%
+still separate on their `01/NN` rows.
 
 This module is the single source of truth for the format so that add-,
 populate-, prepare-, and update-bill skills agree on what counts as an
@@ -125,17 +127,38 @@ def cluster_rows_by_plan(rows: list[dict]) -> list[list[dict]]:
 
     clusters: list[list[dict]] = []
     for _key, entries in sorted(groups.items()):
+        # A plan bills each term once, so a cluster never takes a second row
+        # with a term it already holds. Rows are placed in term order and each
+        # joins the closest-amount cluster still missing that term. Added
+        # 2026-11-29: Nuta's two First Choice Shopee 6-term plans (฿731.56 and
+        # ฿737.53 a term, 0.8% apart) both sat inside the 2% window, merged
+        # into one, and populate skipped the second plan's 02/06.
+        ordered = sorted(
+            entries,
+            key=lambda r: (
+                r["_installment"].term,
+                r.get("bill_cycle_date") or "",
+                r.get("transaction_date") or "",
+            ),
+        )
         buckets: list[list[dict]] = []
-        for r in entries:
+        for r in ordered:
             amt = float(r.get("amount") or 0.0)
-            placed = False
+            term = r["_installment"].term
+            best: list[dict] | None = None
+            best_gap = None
             for c in buckets:
-                ref = float(c[0].get("amount") or 0.0)
-                if _amounts_match(amt, ref):
-                    c.append(r)
-                    placed = True
-                    break
-            if not placed:
+                if any(x["_installment"].term == term for x in c):
+                    continue
+                ref = float(c[-1].get("amount") or 0.0)
+                if not _amounts_match(amt, ref):
+                    continue
+                gap = abs(amt - ref)
+                if best is None or gap < best_gap:
+                    best, best_gap = c, gap
+            if best is not None:
+                best.append(r)
+            else:
                 buckets.append([r])
         clusters.extend(buckets)
     return clusters

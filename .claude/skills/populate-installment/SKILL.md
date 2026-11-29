@@ -13,7 +13,7 @@ This is the only sanctioned write path for continuing installments. Together the
 
 Backed by `scripts/python/populate-installment/cli.py`. Pulls every transaction tied to the card, filters to those whose merchant name carries the `NN/NN` installment suffix, groups them by **(base merchant, total terms, per-term amount)**, then for each group decides what to do.
 
-The per-term amount is what distinguishes parallel plans with the same bank-side merchant string (the user often runs several `2C2P *SHOPEE 10`-term plans concurrently, each at a different baht/term). Within a `(base, total)` group, rows are clustered greedily by amount with a 2% tolerance — enough to absorb the small per-term rounding the bank sometimes applies (375.30 → 373.00 across consecutive terms, ~0.6%), yet tight enough to keep genuinely-distinct plans apart (e.g. two Shopee plans at 1,032.60 and 1,079.20 per term, only 4.3% apart, must not merge). Tightened from 5% on 2026-07-26.
+The per-term amount is what distinguishes parallel plans with the same bank-side merchant string (the user often runs several `2C2P *SHOPEE 10`-term plans concurrently, each at a different baht/term). Within a `(base, total)` group, rows are clustered greedily by amount with a 2% tolerance — enough to absorb the small per-term rounding the bank sometimes applies (375.30 → 373.00 across consecutive terms, ~0.6%), yet tight enough to keep genuinely-distinct plans apart (e.g. two Shopee plans at 1,032.60 and 1,079.20 per term, only 4.3% apart, must not merge). Tightened from 5% on 2026-07-26. Since 2026-11-29 a plan also never takes a second row with a term it already holds, so plans closer than 2% stay apart too (see rule 2).
 
 Per-cluster decisions:
 
@@ -96,7 +96,7 @@ Holder → DS, exact card-title match. The script uses `lib.holders.resolve_hold
 
 Two rows in the same `(base, total)` group belong to the same plan when their amounts match within 2%. Bank rounding (a few baht across terms) is absorbed; genuinely separate plans (e.g. one at 1,032.60 baht/term and another at 1,079.20 — 4.3% apart) sit in distinct clusters and advance independently.
 
-If the user wants stricter separation (e.g. two plans at very close amounts) they should disambiguate by adding a unique qualifier to the base name when starting the second plan via [[../add-installment/SKILL.md|/add-installment]].
+**A plan never holds the same term twice** (2026-11-29). Rows are placed in term order, and each joins the closest-amount plan that doesn't have that term yet. So two plans closer than 2% stay apart as long as each has its own `01/NN`: Nuta's First Choice Shopee 6-term plans at ฿731.56 and ฿737.53 (0.8% apart, both `01/06` in the 5 Nov 2026 cycle) had merged, and the 5 Dec run skipped the second plan's `02/06`. Never rename a base to tell plans apart: the merchant string stays verbatim.
 
 ### 3. Next term inherits the previous term's amount
 
