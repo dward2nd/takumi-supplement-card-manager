@@ -19,7 +19,7 @@ The user typed these in from the invitation on 2026-11-26. Invitation-only offer
 
 - **Who:** only cardholders who received the invitation.
 - **Registration:** by SMS, or free in UCHOOSE, on or before the spend day (`ลงทะเบียนก่อนหรือภายในวันที่ทำรายการ`). Only spend after the confirmation SMS counts.
-- **Pooling:** supplement spend counts with the primary account (`ยอดใช้จ่ายจากบัญชีบัตรเสริมจะถูกคำนวณรวมกับบัญชีบัตรหลัก`). On the Central The 1 Redz that means Takumi's rows and Baiboon's: both her supplement rows and her `[บัตรหลัก]` rows on his card.
+- **Pooling:** supplement spend counts with the primary account (`ยอดใช้จ่ายจากบัญชีบัตรเสริมจะถูกคำนวณรวมกับบัญชีบัตรหลัก`). On the Central The 1 Redz that means Takumi's rows, Baiboon's (both her supplement rows and her `[บัตรหลัก]` rows on his card) and Nuta's `[บัตรหลัก]` rows. Nuta has no supplement on this card.
 - **Not counted:**
   - utilities;
   - funds of every kind;
@@ -48,7 +48,9 @@ UCHOOSE's eligible list on 2026-11-26 (user) showed exactly the three rows the B
 |---|---|---|---:|
 | 22 Nov | Takumi | `THE BARISTRO CHIANGMAI TH` | 85.00 |
 | 22 Nov | Baiboon | `[บัตรหลัก] THE BARISTRO CHIANGMAI TH` | 145.00 |
-| 26 Nov | Takumi | `WWW.THAITICKETMAJOR.CO BANGKOK TH` | 6,519.00 |
+| 26 Nov | Nuta | `[บัตรหลัก] WWW.THAITICKETMAJOR.CO BANGKOK TH` | 6,519.00 |
+
+The ticket purchase was first booked to Takumi. On 2026-11-29 it moved to Nuta's ledger as a `[บัตรหลัก]` row on his card (user), and her Cards DB gained a Central The 1 Redz page for it. The pool is unchanged; only who holds that spend moved.
 
 That makes ฿6,749 pooled, so ฿3,251 more reaches the first ฿200. Takumi registered by 22 Nov. The card has no spend from 16 to 21 Nov, so the exact date costs nothing. The `[คะแนนพิเศษ]` ฿0 rows are not purchases and aren't linked.
 
@@ -71,4 +73,4 @@ Compared on 2026-11-26 with First Choice [[first-choice-2026h2|NW4]] (the Krungs
 
 ## Household split
 
-First come, first served by `Transaction Datetime`, as for every ladder ([[../concepts/promotion-bureau|Bureau]]). Only spend inside a paid step earns. Rows on the same day share a step boundary pro rata. Takumi receives the credit on his card and pays Baiboon her share ([[../concepts/promotion-bureau|trackers]]).
+First come, first served by `Transaction Datetime`, as for every ladder ([[../concepts/promotion-bureau|Bureau]]). Only spend inside a paid step earns. Rows on the same day share a step boundary pro rata. Takumi receives the credit on his card and pays Baiboon and Nuta their shares ([[../concepts/promotion-bureau|trackers]]).

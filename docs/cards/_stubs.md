@@ -26,7 +26,7 @@ The two sources diverge most sharply on Nuta: her Bills DB offers **13** card op
 | BBL UnionPay                         | Bangkok Bank      |    ✓    |      |   ✓    |
 | CardX JCB                            | CardX             |         |  ✓   |        |
 | CardX UP2ME                          | CardX             |         |      |   ✓    |
-| Central The 1 Redz                   | Krungsri          |    ✓    |      |   ✓    |
+| Central The 1 Redz                   | Krungsri          |    ✓    |  ✓   |   ✓    |
 | First Choice                         | Krungsri          |    ✓    |  ✓   |        |
 | Grab PayLater                        | Grab              |         |      |   ✓    |
 | KBank JCB                            | KBank             |    ✓    |      |        |

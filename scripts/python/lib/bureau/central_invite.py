@@ -14,8 +14,8 @@ shows the bank's code.
 
 One quota for the whole campaign (`2026M11 — T1 Invite cb ฿400`, 16 Nov –
 15 Jan), counted by transaction date. Supplement spend pools with the primary
-account, so Takumi's Central The 1 Redz rows and Baiboon's (her supplement and
-her `[บัตรหลัก]` rows) share it. Only spend after registration is confirmed
+account, so Takumi's Central The 1 Redz rows, Baiboon's (her supplement and
+her `[บัตรหลัก]` rows) and Nuta's `[บัตรหลัก]` rows (from 2026-11-29) share it. Only spend after registration is confirmed
 counts. UCHOOSE's eligible list started with the 22 Nov THE BARISTRO slips
 (user, 2026-11-26), and the card has no spend from 16 to 21 Nov, so the
 registration date costs nothing.
@@ -93,7 +93,7 @@ class CentralInvitePromotion(LadderPromotion):
     examples: ClassVar = ((9_999, 0), (10_000, 200), (19_999, 200), (20_000, 400), (60_000, 400))
     inclusions: ClassVar = (
         "Spend on the Central The 1 Redz, pooled over the whole campaign (16 Nov 2026 – 15 Jan 2027) "
-        "on Takumi's primary account: Baiboon's supplement spend and her `[บัตรหลัก]` rows count with "
+        "on Takumi's primary account: Baiboon's supplement spend and the friends' `[บัตรหลัก]` rows count with "
         "his. The bank credits the primary account only.",
         "Steps over the campaign, not a smooth 2%: ฿19,999 earns the same ฿200 as ฿10,000.",
         "For invited cardholders only. Register via SMS, or free in UCHOOSE, on or before the spend "
