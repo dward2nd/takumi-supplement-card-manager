@@ -59,3 +59,18 @@ Which food rows those are can't be pinned down without MCCs, so the ledger is le
 
 - **Takumi's …1346:** KTC paid 65 and the ledger gave 101. Leaving out `AIAUN BAKERY CITY THA` ฿940 (3 Oct) gives exactly 65: ฿1,645 ÷ 25. A bakery is MCC 5462, which rule (16) excludes. The row went to `×0` with a Note, and the cycle's `[ปรับคะแนน]` rounding row went from +2 to +1. The card now matches (user, 2026-11-07). `BANGCHAK BGN-CHANGPHUE` ฿940 earned again, so petrol still earns.
 - **Baiboon's …2310:** KTC paid 66. Her rows give 76 one by one and 78 rounded once. Every statement line is in her ledger, so ฿287.53–312.52 of the ฿1,962.52 that earns in the ledger earned nothing at the bank. The four food stalls (`KHAWPEIK` ฿50, `PADTHAIYAYKAEA` ฿50, `MAD ROASTERY` ฿65, `ORGANIC VEGETABLES BAN` ฿50: likely MCC 5814 / 5499 / 5411) make ฿215. Either `BCM BUENG KHONG LONG B` ฿82.72 or `DIRECT MINIMAL` ฿95 would complete it, and the totals can't tell which. Still open, like August and September. Left as it is until the MCCs are known.
+
+## Nov 2026 statements (audited 2026-11-29)
+
+- **Takumi's …1346:** KTC paid 58 and the ledger gives 82. Leaving out `KRISPY KREME SVB1 SAMUTPRAKAN TH` ฿641.08 (3 Nov, 25 points) gives exactly 58: (฿940 + ฿517) ÷ 25, rounded once. A doughnut shop is a bakery (MCC 5462, rule 16), like October's `AIAUN BAKERY`. Both `BSRC-SDA-WAT CHET YOT/YOD` petrol lines earned. The row stays as it is until the user decides. The points box also printed −2,134 adjusted and 0 outstanding: the card's points all moved to …0581, whose box printed +2,635 adjusted. `KTCParser` couldn't read that line, because its expiry column printed `-` as a sixth field. Fixed 2026-11-29.
+- **Takumi's …0581:** 53 printed against 54 from the ledger after rounding. One point, unexplained.
+- **Baiboon's …2310:** 64 printed against 75 (+11). Same open pattern as August to October.
+
+## From 1 Dec 2026 (notice on the 27 Oct statements)
+
+> ตั้งแต่ 1/12/69 1) เคทีซีจะจำกัดยอดใช้จ่ายสูงสุด 20,000 บาท/MCC/บัตร/เดือนหรือรอบบัญชี (ตามแต่ละประเภทบัตร) ที่นำมาคำนวณเพื่อมอบคะแนน KTC/เครดิตเงินคืน สำหรับรายการใช้จ่ายผ่านบัตรเครดิต KTC ในหมวดธุรกิจร้านค้าปลีกสินค้าราคาประหยัด ซูเปอร์มาร์เก็ต ไฮเปอร์มาร์เก็ต และร้านค้าในลักษณะเดียวกัน (MCC 5310, 5333, 5411, 5499) 2) ยกเว้นการให้คะแนน KTC FOREVER สำหรับรายการใช้จ่ายผ่านบัตรเครดิต KTC UNIONPAY ณ ร้านค้าที่จดทะเบียนในประเทศนิวซีแลนด์
+
+1. KTC counts at most ฿20,000 of spend per MCC, per card, per month or statement cycle (depending on the card type) toward KTC points or cashback. This covers discount stores, supermarkets, hypermarkets and similar shops (MCC 5310, 5333, 5411, 5499).
+2. KTC UnionPay earns no KTC FOREVER points at merchants registered in New Zealand.
+
+Neither is in the classifier. The cap needs MCCs the merchant string rarely shows, and UnionPay already earns nothing at supermarkets (rule 16).

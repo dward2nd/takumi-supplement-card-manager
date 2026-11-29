@@ -95,8 +95,10 @@ def parse(text: str) -> Statement:
     )
 
 
-# `KTC FOREVER 53 0 0 1,964 0` = earned, adjusted, redeemed, outstanding, expiring.
-_POINTS = re.compile(r"^KTC FOREVER (-?[\d,]+) (-?[\d,]+) (-?[\d,]+) (-?[\d,]+) (-?[\d,]+)$")
+# `KTC FOREVER 53 0 0 1,964 0` = earned, adjusted, redeemed, outstanding, expiring. The
+# expiry date column can print too: `KTC FOREVER 58 -2,134 0 0 0 -` (…1346, 27 Nov 2026,
+# its points all moved to …0581), so a trailing date or `-` is allowed and ignored.
+_POINTS = re.compile(r"^KTC FOREVER (-?[\d,]+) (-?[\d,]+) (-?[\d,]+) (-?[\d,]+) (-?[\d,]+)(?: \S+)?$")
 
 
 class KTCParser(StatementParser):

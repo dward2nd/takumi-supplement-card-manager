@@ -65,7 +65,18 @@ So the multiplier set is a **lossy projection** of the underlying rules. Where t
   - Only the 5 Oct 2026 JCB has an earning line posted on its statement date. It fits with the deferral and is +77 without it. On every other statement both models give the same figure, so they neither support nor contradict the rule. No statement credits a line posted on its own statement date. The carry-in side has never been testable: no earlier statement had such a line. The 5 Nov 2026 JCB is the first test.
   - Eleven statements match exactly, all those from Sep 2026 on plus NOW Jun–Aug.
   - Three mismatches have nothing to do with timing. JCB Feb 2025 printed 1,842: 1,789 is the upfront points on `2C2P (THAILAND) - SAMSUN` ฿44,736 (`001/010`), and the rest only fits if the `TMN 7-11` lines earned, so the [[krungsri-truemoney-711-exclusion|7-11 exclusion]] postdates it. JCB Apr 2025 printed 129, and only one mix fits: `SPOTIFY STOCKHOLM SWE` ฿219 + `AGODA.COM` ฿2,103.87 + ฿948.29. So foreign merchants in THB earned on JCB then too, except a third Agoda line (฿1,035.23) that got nothing. Lotus's 28 May 2026 (the old cycle) only fits if …6524's Lotus's lines earned double special coins.
-  - Krungsri NOW printed 0 points on all five statements, Jun–Oct 2026, with nothing outstanding, though the classifier gives its non-online lines points (`HTTPS://WWW.MAKRO.PRO/`, `AMP*AIS`). The ledger already has them at `×0`.
+  - Krungsri NOW printed 0 points on all five statements, Jun–Oct 2026, with nothing outstanding, though the classifier gives its non-online lines points (`HTTPS://WWW.MAKRO.PRO/`, `AMP*AIS`). The ledger already has them at `×0`. **5 Nov 2026 printed 0 again (the sixth).** But the new `AMP*AIS SERVICESPaymen BANGKOK TH` ฿500 (8 Oct) was written at `×1`, so it earns 20 in the ledger. As long as the classifier gives NOW points, every new non-online row will drift the same way.
+  - **The 5 Nov 2026 test (/audit-rewards, 2026-11-29).** JCB printed +141 against a ledger of 0. All of Baiboon's charge lines are `×0` there: `BSRC-T C H DEVELOPMENT` ฿1,000 and `SHELL 0732F` ฿1,600 under `KrungsriPetrolCampaign`, and `AGODA.COM INTERNET INT` ฿1,598.85 as foreign-in-THB. Takumi has no charge lines. Two per-line mixes give 141:
+    1. `SHELL` ฿1,600 (64) + `MJT-CPN` ฿980 (39) + `AGODA.COM CHAROEN TH` ฿964.21 (38). This means three things:
+       - the two lines posted on 5 Oct earn on the next statement, so the deferral holds after all;
+       - Shell earns, and only Bangchak is withheld, as the bank's page says;
+       - this month's Agoda earned nothing.
+    2. `BSRC` ฿1,000 (40) + `AGODA.COM INTERNET INT` ฿1,598.85 (63) + `AGODA.COM CHAROEN TH` (38). This means:
+       - Bangchak earns, against the bank's terms and the 5 Sep +0 on `BSRC` ฿800;
+       - MUJI never earns, though CHAROEN, posted the same day, carried.
+
+    Mix 1 also explains October with no unitemized bonus: 161 + 53 + 91 = 305 once both 05/10 lines move to November. Over the two statements the ledger is then 193 short. That is Agoda ฿2,289.43 (91) + Shell (64) + Agoda CHAROEN (38), all Baiboon's `×0` rows. MUJI's 39 is only a matter of timing. Not applied: the rows keep `×0` until the user decides. If mix 1 holds, `KrungsriPetrolCampaign` should withhold Bangchak only (`BCP`, `BANGCHAK`, `BSRC`), and the foreign-in-THB default doesn't fit Agoda on Krungsri JCB.
+- **A cancellation doesn't take points back.** The formula earns only on positive amounts ([[../formulas/points-realized]] rule 6), so a `[ยกเลิก] …` row leaves its charge's points standing. Nuta's CardX JCB, 5 Nov 2026: `OMISE*Lenslineup` ฿20,000 (16 Oct) earns 800 while its `[ยกเลิก]` −฿20,000 takes none back. CardX printed 38, the ฿950 line alone. Ticking `×0` on the cancelled charge clears the gap.
 - **KTC** has the longest exclusion list; see [[../promotions/ktc-forever]].
 
 ## Points transfers between card numbers
