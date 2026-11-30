@@ -54,6 +54,25 @@ Thai narrative, card and code names verbatim. Say where a figure is third-party 
 | `UNIQLO — Oct 2026` | 👕 | 2026-10-05 |
 | `Jampha — Oct 2026` | 🛒 | 2026-10-06 |
 | `CMU Tuition — Nov 2026` | 🎓 | 2026-10-22 |
+| `Makro — Nov 2026` | 🛒 | 2026-11-01 |
+| `GO Wholesale — Nov 2026` | 🧺 | 2026-11-01 |
+| `Shopee — Nov 2026` | 🛍️ | 2026-11-01 |
+| `The 1 — Nov 2026` | 💳 | 2026-11-01 |
+| `Shell — Nov 2026` | 🐚 | 2026-11-01 |
+| `PTT — Nov 2026` | ⛽ | 2026-11-01 |
+| `AIS Bill Payment — Nov 2026` | 📱 | 2026-11-01 |
+| `Bangchak — Nov 2026` | ⛽ | 2026-11-01 |
+| `Makro — Dec 2026` | 🛒 | 2026-12-01 |
+| `GO Wholesale — Dec 2026` | 🧺 | 2026-12-01 |
+| `Shopee — Dec 2026` | 🛍️ | 2026-12-01 |
+| `The 1 — Dec 2026` | 💳 | 2026-12-01 |
+| `UNIQLO — Dec 2026` | 👕 | 2026-12-01 |
+| `AIS Bill Payment — Dec 2026` | 📱 | 2026-12-01 |
+| `Shell — Dec 2026` | 🐚 | 2026-12-01 |
+| `PTT — Dec 2026` | ⛽ | 2026-12-01 |
+| `Bangchak — Dec 2026` | ⛽ | 2026-12-01 |
+| `Caltex — Dec 2026` | ⭐ | 2026-12-01 |
+| `PT — Dec 2026` | ⛽ | 2026-12-01 |
 
 From October the Central The 1 page is **`The 1 — <Mon YYYY>`**. It covers the The 1 membership (points, member-only deals, network coupons in the The 1 app) as well as the Central The 1 credit card, and says where the two differ (user, 2026-10-01: "they overlap mostly but can be different in some aspects").
 
@@ -80,6 +99,16 @@ From October the Central The 1 page is **`The 1 — <Mon YYYY>`**. It covers the
 - **Sriphat posts as a hospital, not as government**, although KTC lists it as a government hospital: its ฿800 (Sep 2026) and CMEx's ฿450 counted in NW3, which was reconciled to UCHOOSE's eligible list. Its MCC isn't published; 8062 is the household's reading.
 - **Hospital earning traps**: every AEON card withholds points at MCC 8062 (from 11 Nov 2025); KTC UnionPay gets no points there either; Central The 1 REDZ and Lotus's earn nothing if a hospital posts as 9399, while Krungsri Card keeps hospitals even under government codes.
 - **Hospital and spa quotas are shared between pages**: HBF and LHB2 / LFS4 pool hospital and spa spend on one account, and the UnionPay QR 6% (฿300 per card a month) is shared with every QR merchant.
+- **The fuel pages are ranked at the household's fill size** (Nov–Dec 2026): ฿300–500 a slip, rarely ฿700–800. So campaigns with a per-slip minimum of ฿900–1,200 (KTC, PaySave II, UOB SPW109, ttb's Shell GO+ ฿50) rank below the small-fill ones. Those are Lotus's invited ดีต่อใจ fuel code, the UnionPay QR 6%, Lotus's Tap & Go 3%, ttb CTG / BCG from ฿600, and Krungsri Bangchak700 per whole ฿700. Several quotas run across all five fuel pages, and each page says so:
+  - ดีต่อใจ fuel pays once a month, whichever station.
+  - Tap & Go allows 4 slips a cycle, pooled across Bangchak, PT and PTT. It needs a contactless tap and doesn't cover Shell or Caltex.
+  - The UnionPay QR allows ฿300 a card a month across every QR merchant.
+  - NW4 counts at most ฿30,000 of fuel a month.
+  - T1 MILLION `OUT1` counts at most ฿10,000 of fuel a month, at any station except PTT.
+- **Fuel dealers can bill under a company name.** `GENSTATION CO.,LTD CHIANGMAI TH` is บจก. เจนสเตชั่น, a Caltex dealer in Chom Thong, on Caltex's own station list (`caltexpayday.html`, Dec 2026). PT stations post as `PT.(<code>)<place>` (Nuta's `PT.(82K)BANGPHRA 1`). `lib.promotions.looks_petrol` catches GENSTATION but not the PT form.
+- **Lotus's coins stopped at every fuel station on 1 Dec 2026.** Lotus's fuel reward is now Tap & Go 3% (Beyond) at Bangchak, PT and PTT, 1 Dec 2026 – 31 Dec 2027, at most ฿700 a slip and 4 slips a cycle.
+- **KBank cards earn nothing at Makro, Makro PRO, MCC 5199, 7-Eleven or TrueMoney from 1 Dec 2026**: no K Point, LINE POINTS or cashback (KBank notice of 19 Oct 2026). Cash campaigns that name Makro (MKR) still pay.
+- **Krungsri NOW's 5% says it can't be combined with other promotions.** A plan counts only one of NOW or a Krungsri merchant campaign (UNQ, Central App) on the same slip, and mentions the stacked figure only as unconfirmed. `UNIQLO — Dec 2026` was corrected on 1 Dec after leading with the stacked 10%.
 - **UNIQLO takes only Visa, Mastercard and JCB** (Oct 2026): no UnionPay online (and none named in store), no QR paid from a credit card, e-wallets not officially supported, full payment only online. So KTC UnionPay, AEON UnionPay, the UnionPay QR 6%, Bangkok Bank's UnionPay 2% and every wallet route are out there.
 - **UNIQLO's bank campaigns pay per slip from ฿3,000 and never add slips up**: ฿150 per ฿3,000 (CardX ฿120, KBank ฿100), then a jump at ฿10,000 (Krungsri ฿700 / ฿800 on JCB, CardX ฿700) or ฿12,000 (UOB, ttb ฿800; KBank ฿600). A ฿100 UNIQLO coupon can pull a slip under a tier. The household's UNIQLO slips have been ฿600–2,000, below every tier.
 - **UNIQLO's Chiang Mai stores post under UNIQLO's own name** (`UNIQLO-C.FESTIVAL CHIA`, `UNIQLO-CENTRAL CHIANGMA`); uniqlo.com posts as `UNIQLO THAILAND CO.,LT Pathum Wan THA` and earned UOB World's online ×5.

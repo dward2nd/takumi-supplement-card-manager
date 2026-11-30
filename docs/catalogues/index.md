@@ -14,6 +14,48 @@ Every [[../databases/promotion-catalogues|Promotion Catalogues]] page (a Thai re
 
 ## Months
 
+### December 2026 — researched 2026-12-01
+
+Pages: `Makro — Dec 2026`, `GO Wholesale — Dec 2026`, `Shopee — Dec 2026`, `The 1 — Dec 2026`, `UNIQLO — Dec 2026` (last written in October), `AIS Bill Payment — Dec 2026`, and five fuel pages: `Shell`, `PTT` and `Bangchak — Dec 2026`, plus two new merchants, **`Caltex — Dec 2026`** and **`PT — Dec 2026`** (PTG Energy's stations). The research ran as nine parallel reports, one per issuer group, plus two for fuel: one for every issuer's fuel campaigns and one for the brands themselves. Most Q4 campaigns end on 31 Dec with no January successor posted yet. [[campaigns#December 2026 (researched 1 Dec)|campaigns.md]] lists them.
+
+- [[2026-12/krungsri-group]]:
+  - Krungsri Card, First Choice, XU and Lotus's.
+  - Lotus's SMT4 (฿200 at ฿2,000, 12–31 Dec) and its new fuel Tap & Go 3% (to Dec 2027).
+  - First Choice's own PaySave II, missed in November.
+  - The ฿0.10 points cash-out (to 14 Jan).
+  - SU1/SU2 on Krungsri's own page; CRC ended.
+  - The 12.12 Shopee codes and the Axtra Club campaigns.
+- [[2026-12/the1]]:
+  - The 1 membership and the Central The 1 card: **T1 MILLION THANKS** (`INS1` / `OUT1` / `TROP` / `TPOT`, 1 Dec – 31 Jan), SE12 / SO12 (the last of the 2026 programmes), and Black Friday (`CBFD` / `RPAYB`).
+  - GO Wholesale's own deals and its bank hub, plus the GO Wang Hin opening.
+  - Caltex × The 1 ended.
+- [[2026-12/kbank-cardx-uob-ttb]]:
+  - MKR, HY1, UMK26, SPW796 and BGO in their last month.
+  - CardX JCB `SD`, `ESB` / `ECT` and `SNW`, all missed in November.
+  - KBank's Central gift cards and its QR-count campaign.
+  - ttb's Shopee minimums corrected.
+- [[2026-12/ktc-aeon-other-banks-networks]]:
+  - Bangkok Bank `BNYB` (BSUP's successor) and the KTC supermarket points cap from 1 Dec.
+  - KTC and AEON 12.12 codes, and AEONTHU on Thursdays.
+  - UnionPay QR `…622`, and ICBC's QR acceptance list.
+- [[2026-12/fuel-banks]]:
+  - Every issuer's fuel campaigns at Shell, PTT, Caltex, PT and Bangchak, with a per-brand payout table at ฿300 / 500 / 700 / 1,000 fills.
+  - Lotus's Bangchak 3% → Tap & Go 3%. KTC × Shell is new. BBL's gas rebate ended. CardX `GAS` was missed in November.
+- [[2026-12/fuel-stations]]:
+  - The five brands themselves: operators, slip descriptors, loyalty programmes (Shell GO+, blueplus+, Caltex's new Kebdao, PT Max Card, Green Miles), own offers, prices and logos.
+  - `GENSTATION CO.,LTD` confirmed as a Caltex dealer.
+- [[2026-12/merchants-wallets]]:
+  - Makro PRO's Q4 partner hub (7 tiles end 31 Dec).
+  - Shopee 12.12 (collect from 9 Dec, use 11–12 Dec).
+  - UNIQLO's Thank You Festival and its bank hub.
+  - LINE Pay wallet limits; 60/40 ended.
+- [[2026-12/ais-bill-payment]]: AIS bills. SMT4 is the best December option, and CardX `ESB` / `ECT` (missed in November) pays ฿200 for a new auto-debit.
+- [[2026-12/all-spend]]:
+  - Offers that name no merchant, and a household card × merchant earning table.
+  - KBank earns nothing at Makro, 7-Eleven, TrueMoney or MCC 5199 from 1 Dec.
+  - ttb's 20 / 30 / 40-slip year-end offer.
+  - NW4's last month.
+
 ### November 2026 — researched 2026-11-01
 
 > **Correction (2026-11-01, after the pages went up):** these reports give `HTTPS://WWW.MAKRO.PRO/` as MCC 5411 and `WWW.MAKRO.PRO` as MCC 5199. That split came from a misreading of the user, and neither string's MCC is known. Krungsri's and KBank's pages call Makro and Makro PRO 5199. Read each "(5411)" / "(5199)" after a Makro PRO string as unknown. MCC points exclusions don't take a slip out of a cashback campaign: AEON World 5% and NTW1 pay on both strings. NW4 now leaves out every Makro channel except `TMN MAKRO` (user). `Makro — Nov 2026` was corrected the same day. See [[../cards/aeon-world-mastercard#AEON's MCC exclusions (from 11 Nov 2025)|AEON World]], [[../promotions/first-choice-2026h2|First Choice 2026 H2]] and [[../cards/lotuss-beyond#Coin exclusions|Lotus's coins]].

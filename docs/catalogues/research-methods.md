@@ -222,3 +222,106 @@ Six researchers in parallel for Makro, GO Wholesale, Shopee, The 1, Shell and PT
 - **An empty CardX category** renders "ขออภัย ไม่พบผลลัพธ์": a reliable sign there's nothing in it.
 - **Look for a per-slip rounding example in the ledger before guessing.** Baiboon's ฿1,000 Krungsri JCB slip at a Bangchak station earned exactly ฿7, which settles "per whole ฿700".
 
+
+## December 2026 (1 Dec)
+
+What changed or worked this month. The detail is under *New site tricks* at the end of each [[2026-12/krungsri-group|December report]].
+
+**Timing**
+- **Reading at 00:00–01:30 on the 1st is too early for some sites.**
+  - Makro PRO and UNIQLO hadn't published December pages.
+  - CardX's catalogue lagged its own "related" boxes by three tiles.
+  - Re-check those later in the day.
+- **Reuse other researchers' dumps**, e.g. `kb_all.json`, `cx_all.json`, the `gcspromotion` dump and `bbl_allpromo.json`. Starting a second headless Chrome on kasikornbank.com hung twice.
+
+**Krungsri, First Choice and Lotus's**
+- **krungsricard.com**: the listing JSON had 595 items.
+  - `DocumentCreatedWhen` is the draft date, not the date the page went live.
+  - Sweep the `reward` items every month. The ฿0.10-a-point cash-out ran from 1 Sep unnoticed.
+  - The NOW page answers curl with `?a=1`.
+- **PaySave II exists three times** (Krungsri Card, First Choice, Lotus's), each with its own SMS number. Check every sister site for a twin.
+- **lotussmoney.com**:
+  - Sort `sitemap.xml` by `lastmod` to find overnight changes and `/announcement-corporate/` notices.
+  - Slugs can mislabel their page (`lotus-money-coin-tmn` is the fuel Tap & Go notice), so compare `<title>`s.
+  - Monthly invited codes (`CGS12`) and add-ons (SMT4 on SMP1's page) are only in the banners.
+- **First Choice**: the `/promotion` tiles parse straight from the HTML.
+
+**Central The 1, GO Wholesale and Caltex**
+- **centralthe1card.com**: the list had 191 items.
+  - One `promotionCode` covered two promotions, so key on the code and the dates together.
+  - Multi-part codes (T1 MILLION's `INS1` / `OUT1` / `TROP` / `TPOT`) are only in the T&C HTML. Grep it for `พิมพ์|รหัสลงทะเบียน`.
+  - Merchant lists are in the attachment PDFs.
+  - The REDZ product page's "สำหรับคุณ" tiles carry `modalId`s.
+- **GO Wholesale**:
+  - Cloudflare blocked headless Chrome outright for one researcher. Another got in-page fetches through from `/promotion/`.
+  - `r.jina.ai/https://centralfoodwholesale.co.th/wp-json/wp/v2/promotions?per_page=…&search=…` returned full JSON.
+  - `/wp-json/wp/v2/types` also lists `e-catalogs`, `highlight` and `landingpage`.
+  - `/promotion/partnership-banking/` is GO's bank hub.
+- **the1.co.th** renamed its Nuxt bundles. Find them from the home page's `_nuxt/*.js` links.
+- **caltex.com** reads with plain curl. Its offer pages print "VALID FROM … to …" and carry the banks' Caltex terms; some are a year old.
+
+**KBank, CardX, UOB and ttb**
+- **CardX's catalogue** had 34 pages and 408 tiles.
+  - Page through it with the visible `button[aria-label="Next page"]`; the number buttons stop at page 3.
+  - The first detail page in a fresh Chrome renders empty, so give it about 25 s.
+  - The fuel category is now "รถยนต์/สถานีน้ำมัน". Click it after about 6 s; November's "empty" reading was a missed click.
+- **Makro PRO's static pages** (`/th/static/<bank-slug>`) carry banks' full terms in `__NEXT_DATA__`.
+  - Flexi pages keep their components in `props.pageProps._flexiPage.components`, and banner names carry the dates.
+  - Probe unknown handles one at a time with `-m 40`; a batch timed out the 2-minute tool limit.
+- **UOB**:
+  - `data-promotion.json` drops ended rows unevenly (MPW838 is gone), so a missing row doesn't mean the campaign never ran.
+  - Some `.json` twins are stubs of about 473 bytes; the rate is then only on the poster.
+- **KBank**:
+  - Announcements read through r.jina.ai.
+  - Card product pages render client-side, and their benefit images return 403.
+  - A page's header and its T&C can disagree on which cards count. Read the T&C's card line last.
+- **ttb**: no warm-up was needed. The `auto` category lists every fuel page. The card's exclusion list is in `__NEXT_DATA__`, not in `innerText`.
+
+**KTC, AEON, Bangkok Bank, GSB and UnionPay**
+- **KTC**:
+  - Single-offer fuel URLs now return the ~103 KB "not found" page. Their T&C live in the hubs (`bangchak-x-jcb`, `ptt-station-cashback`).
+  - Shopee code names are only in the RSC payload. Grep the raw HTML for `\bKTC[A-Z0-9]+\b`.
+  - A hub prints "(สิทธิ์เดือน<month> เต็มจำนวนแล้ว)" when a coupon quota runs out.
+- **aeon.co.th answers curl again** (about 16 s a page), while headless timed out.
+  - Slugs keep the first month's name: AEONDEC lives at `everyday-wow-november-2026`. Read the periods from the tiles.
+- **Bangkok Bank**:
+  - Detail pages need an in-page wait of about 15 s before `innerText`. The merchant list isn't in the feed.
+  - The `allpromo` JSON (`{"cards": [...]}`, 261 items) includes next year's items, so it's the place to look for "announced for January".
+- **GSB**'s sitemap can list a dead page.
+- **UnionPay**:
+  - `getCoupon` returns its fields at the top level; `flushProcess` returns them under `data`.
+  - A China-only 10% offer (`261120113179`) is now in the Thai list, so check `offerContent`.
+  - The only official QR acceptance list found is ICBC (Thai)'s "Recommended Merchants" page (`icbcthai.com/en/page/1193254647641718784.html`).
+  - One researcher's session refused the offer API; another's allowed it.
+- **Visa perks**: an in-page `fetch('/offers/api/portal/portal/perks/', {method:'POST', …})` from the offers page returned all 69 offers.
+- **Still blocked**: Mastercard Priceless (Akamai blocks headless Chrome; curl gets 403; r.jina.ai gets a maintenance page), JCB's `ajax.json` (no connection), KKP (403), and central.co.th (maintenance redirect).
+
+**Fuel brands**
+- **blueplus.com** (OR):
+  - The list is in `__NEXT_DATA__` (`props.pageProps.data`); some tiles are added client-side, so take their IDs from the DOM.
+  - Detail pages (`/news-and-promotion/promotion/detail?id=<uuid>`) need headless Chrome with about 12–15 s. The Blue Day terms carry the fuel earn table.
+  - Run at most two Chromes at once; five hung.
+- **pttor.com**, `orapiweb.pttor.com` and **ptgenergy.co.th** were unreadable on 1 Dec. pttor.com served a CloudFront maintenance page. ptgenergy.co.th was blocked by Cloudflare for every method.
+  - Fall back to blueplus.com, matichon.co.th (headless), and `www.maxme.co.th` / `maxcardonline.com` (curl) for PT.
+- **caltex.com/th**:
+  - Plain curl reads it. The sitemap's `<loc>`s say `chevronlubricants.com/th/th/…`; swap the host to `www.caltex.com`.
+  - Promotion pages carry station tables with operator companies (`caltexpayday.html`, 482 stations). That's how to map a dealer's company-name descriptor to the brand.
+- **Fuel prices**: `gasprice.kapook.com/gasprice.php` (curl, third-party) lists every brand side by side.
+- **Shell GO+ earn rates** are only in 2021 press-release footnotes (`.model.json`). The help centre is an unreadable widget.
+- **Facebook brand pages** through r.jina.ai now hit the login wall.
+- **App Store search** finds each brand's loyalty app and its seller. Kebdao is published by Star Fuels Marketing.
+
+**Merchants and wallets**
+- **Shopee**: the 12.12 dates came from the Google Play page this month (`data-g-id="description"` and the `<title>`). The App Store text dropped its campaign lines.
+  - The Help Center article JSON keeps its text in `content`; the Coins expiry rule is article 80760.
+- **UNIQLO** via r.jina.ai: the first try often returns a 378-byte "Access Denied", and the second, 10–12 s later, works.
+  - `im.uniqlo.com` banners return 403 (wsrv.nl gives 404), so banner-only tiers need another egress or a screenshot.
+  - `special-feature/12-12` shows last year's content until UNIQLO republishes it.
+- **TrueMoney**'s retail pages (`/makro-retail/`) hold standing rules: the Coins rate, and which QR counts for promotions.
+- **LINE Pay**'s notice board (`pay-th.line.me/portal/th/customer/notice`) carries limit changes.
+- **Grab** has no Thai PayLater page.
+
+**General**
+- **Web-search summaries invent terms.** One claimed 10% for KTC's UnionPay QR; the page says 6%. Always open the page.
+- **The ledgers show acceptance.** Baiboon's `[บัตรหลัก] HTTPS://WWW.MAK…` on BBL UnionPay proves Makro PRO takes UnionPay online.
+- **zsh**: a loop variable named `path` overwrites `$PATH`.
