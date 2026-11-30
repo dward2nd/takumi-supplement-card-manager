@@ -302,8 +302,13 @@ _INSTALLMENT_RE = re.compile(r"\b\d{2}/\d{2}\b")
 # `BSRC-SUSCO-MAE SA CHIANGMAI TH`. Added 2026-08-27 after a ttb so smart row
 # classified as the flat 1% tier; the household had already been hand-noting
 # those rows `หมวดหมู่น้ำมัน` (fuel category) since 2025-09.
+#
+# Some dealers bill under their company name with no brand at all:
+# `GENSTATION CO.,LTD CHIANGMAI TH` is a Caltex station (user, 2026-11-30,
+# after Baiboon's ttb so smart row classified as the flat 1% tier).
 _PETROL_TOKENS: tuple[str, ...] = (
     "PTTST", "PTT ", "BCP", "BANGCHAK", "BSRC", "ESSO", "SHELL", "CALTEX",
+    "GENSTATION",
 )
 
 # 7-Eleven / TrueMoney heuristic, for the Krungsri family's *points-only*

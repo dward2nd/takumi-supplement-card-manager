@@ -71,7 +71,10 @@ class TTBCaltexPromotion(_TTBFuel):
     code = "CTG"
     title = "ttb — เติมคุ้มขึ้นที่ปั๊มคาลเท็กซ์"
     source_url = "https://www.ttbbank.com/th/promotion/credit-card/auto/caltex-jul26"
-    station = re.compile(r"CALTEX|คาลเท็กซ์")
+    # `GENSTATION CO.,LTD CHIANGMAI TH` is a Caltex dealer billing under its
+    # company name (user, 2026-11-30). Whether ttb's campaign list knows it is
+    # unconfirmed until a `CB CALTEX …` credit posts for its slip.
+    station = re.compile(r"CALTEX|คาลเท็กซ์|GENSTATION")
     inclusions: ClassVar = (
         "Fuel of ฿600 or more a slip at any Caltex station in Thailand, on any ttb card (supplements "
         "pooled into the primary).",
