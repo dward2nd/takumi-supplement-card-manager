@@ -514,7 +514,7 @@ Look for their successors on 1 Jan.
 - **Rates:** 10% → 3% and 5% → 2%. The 1% base is unchanged.
 - **No cashback at all** on TrueMoney Wallet, public transport and tolls other than BTS/MRT, government services, or Makro PRO and Makro stores (MCC 5199, any channel).
 
-The research reports missed it: the card page lists the new exclusions only as a notice under the 2026 benefits. See [[../promotions/uob-one-2027]]. January's pages should rank UOB One accordingly. Paid through UOB One, Makro PRO, `TMN MAKRO`, any other `TMN …` payment and SRT fares earn nothing.
+The research reports missed it: the card page lists the new exclusions only as a notice under the 2026 benefits. See [[../promotions/uob-one-2027]]. The December pages that said no 2027 terms were out (AIS, GO Wholesale, Makro, PTT, UNIQLO) were corrected the same day (user). January's pages should rank UOB One accordingly. Paid through UOB One, Makro PRO, `TMN MAKRO`, any other `TMN …` payment and SRT fares earn nothing.
 
 ### New, successors, and corrections
 
