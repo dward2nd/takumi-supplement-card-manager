@@ -163,7 +163,7 @@ The payment campaigns found while writing the [[../databases/promotion-catalogue
 | SPW592 | supermarkets ฿50 / ฿150 a month (SMS `SH` monthly; not registered) | 1 Jul – 31 Dec | continues | G T | [[../promotions/uob-spw592]] |
 | UOBSUN | Shopee Sundays ฿300 off ≥ ฿2,500 | 5 Jul – 27 Dec | continues | S | — |
 | Double Day DPW673 | ≥ ฿65,000 on marketplaces in 3 days → a suitcase | — | 9–11 Oct (then 10–12 Nov, 11–13 Dec) | S | — |
-| UOB One 1% · 10%/5% · UOB World ×5 · UOB Makro ×2 on the 16th | standing card benefits; a Makro store paid **through TrueMoney** (`TMN MAKRO`) earns UOB One's 1% (reconciled) and probably UOB World's e-wallet ×5 | standing | continue; UOB World's ×5 follows the network's e-commerce flag, so thaiticketmajor.com earns it (Takumi's 2025 rows are ×5) | M G S H Y E | [[../promotions/uob-one-2026]] · [[../promotions/uob-world-points]] |
+| UOB One 1% · 10%/5% · UOB World ×5 · UOB Makro ×2 on the 16th | standing card benefits; a Makro store paid **through TrueMoney** (`TMN MAKRO`) earns UOB One's 1% (reconciled; nothing from 2027, [[../promotions/uob-one-2027]]) and probably UOB World's e-wallet ×5 | standing | continue; UOB World's ×5 follows the network's e-commerce flag, so thaiticketmajor.com earns it (Takumi's 2025 rows are ×5) | M G S H Y E | [[../promotions/uob-one-2026]] · [[../promotions/uob-world-points]] |
 | **UOB Premier 5% supermarkets** (`PRS`) | Tops, Central Food Hall, Gourmet, Home Fresh Mart, Villa, Foodland: 5% per slip ≥ ฿800, in store, ฿500/month; ×4 points at department stores | all 2026 | continues; **not registered**, since the household rarely shops at those stores (user, 2026-10-01) | T | — |
 | CEN · Central instant discount · RBS | Central / Robinson cashback and points | to 5 Oct / all year | continue | T | — |
 | UNO · **PPF** | UNIQLO per slip ฿150 per ฿3,000 to ฿450, ฿800 from ฿12,000, ฿800 a month per cardholder (household pooled); SMS **every time**; excludes branches inside a department store (no list published; both Chiang Mai stores are mall units); the only UNIQLO campaign whose cashback says "not combinable"; on UNIQLO's site only, not in UOB's JSON · PPF points = slip → 10% (primary World / Premier only) | — | new, 1 Oct 2026 – 28 Feb 2027 | U | [[../promotions/uniqlo-2026]] · `uniqlo.py` |
@@ -502,13 +502,19 @@ These campaigns are in their last month, and none has a published successor as o
 - Krungsri Card: the NOW 5% 2026 terms, PT26 and EVD2.
 - KBank: MKR, DBD (last window 11–13 Dec), Smart Bill Pay sign-ups, and the LINE POINTS on-top.
 - CardX: HY1 / HY2 / HYP, SU1, OSD, the CXSPM / Mall codes, and SNW.
-- UOB: UMK26 (UOB Makro), SPW796, SPW592, YPW847, MPW827, CEN, and the UOB One 2026 cashback terms.
+- UOB: UMK26 (UOB Makro), SPW796, SPW592, YPW847, MPW827 and CEN. (The UOB One 2026 cashback terms were on this list until the user found the 2027 PDF the same day: see below.)
 - ttb: BGO, SPM, MUJC, CTG and BCG.
 - KTC: the 13% supermarket points, VISA Scan to Pay, its Shopee codes, JCB ×2 / ×3 / ×5 at UNIQLO and MUJI, and its Bangchak and Caltex offers.
 - GSB: the supermarket per-slip offer and the Shopee campaigns.
 - Others: Mastercard × Shopee, Central The 1's SE / SO 2026 programmes and TOPS4, TrueMoney Pay Next round 4, and Makro's Q4 partner tiles.
 
 Look for their successors on 1 Jan.
+
+**Found the same day (user, 1 Dec): UOB One 2027** (27CA93; PDF dated 25 Nov 2026, linked from the card page). For spend posted from 1 Jan 2027:
+- **Rates:** 10% → 3% and 5% → 2%. The 1% base is unchanged.
+- **No cashback at all** on TrueMoney Wallet, public transport and tolls other than BTS/MRT, government services, or Makro PRO and Makro stores (MCC 5199, any channel).
+
+The research reports missed it: the card page lists the new exclusions only as a notice under the 2026 benefits. See [[../promotions/uob-one-2027]]. January's pages should rank UOB One accordingly. Paid through UOB One, Makro PRO, `TMN MAKRO`, any other `TMN …` payment and SRT fares earn nothing.
 
 ### New, successors, and corrections
 

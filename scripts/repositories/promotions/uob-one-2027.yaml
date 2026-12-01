@@ -1,0 +1,81 @@
+id: uob-one-2027
+name: UOB One 2027 cashback promotion
+card: UOB One
+# UOB counts by posting date: these terms apply to spend *posted* from 1 Jan
+# 2027 (reference 27CA93, PDF dated 25 Nov 2026). Classifying by transaction
+# date, a charge made 30–31 Dec 2026 that posts in January still reads the
+# 2026 tiers; the Bureau (lib/bureau/uob_one.py) classifies by posting date
+# and corrects its `% cb` on sync. See docs/promotions/uob-one-2027.md.
+effective_start: '2027-01-01'
+effective_end: '2027-12-31'
+status: active
+points_default: "×0"
+
+# Default rule: foreign-in-THB rows earn nothing. The 3%/2% tiers are
+# domestic only, as in 2026.
+foreign_in_thb_policy:
+  default: exclude
+  overrides: []
+
+# Tier classification — first match wins. Order matters: the three `rate: 0`
+# tiers are the exclusions new in 2027, and they come first so TrueMoney at
+# 7-Eleven (`TMN 7-11`) can't fall through to a paying tier.
+#
+# Not matched here, because no merchant string seen on UOB One shows them:
+# government services (MCC 9222 / 9311 / 9399 / 9402 / 9405) and bus lines
+# (MCC 4131) other than BMTA. Mark those by hand. E-wallet top-ups (MCC 6540)
+# were already excluded (since 1 Jan 2025) and stay with the card class
+# (lib/earning UOBCard, `(TOP` / `TOP UP`).
+tiers:
+  - rate: 0
+    label: excluded
+    patterns:
+      - "TMN "
+      - "TMN*"
+    note: TrueMoney Wallet — UOB One pays no cashback on TrueMoney spend posted from 1 Jan 2027 (UOB One 2027 terms, 27CA93).
+  - rate: 0
+    label: excluded
+    patterns:
+      - MAKRO          # MCC 5199: Makro stores *and* Makro PRO, any channel (2026: only in-store was out)
+    note: Makro / Makro PRO (MCC 5199) — UOB One pays no cashback at Makro, in any channel, on spend posted from 1 Jan 2027 (27CA93).
+  - rate: 0
+    label: excluded
+    patterns:          # MCC 4111 (bar BTS / MRT), 4112, 4131, 4784
+      - SRT RED LINE   # earned 1% in 2026 (user, 2026-10-07)
+      - STATE RAILWAY
+      - "ARL. "        # Airport Rail Link, e.g. `ARL. SVB. SAMUTPRAKAN TH`
+      - AIRPORT RAIL
+      - EXPRESSWAY
+      - EASY PASS
+      - M-PASS
+      - MPASS
+      - BMTA
+    note: Public transport or toll (MCC 4111/4112/4131/4784) — UOB One pays no cashback on spend posted from 1 Jan 2027; only BTS (LINE Pay / Rabbit Rewards) and MRT Blue/Purple earn, at 3% (27CA93).
+  - rate: 0.03
+    label: bonus
+    patterns:
+      - BTS            # BTS fares via LINE Pay, packages in the Rabbit Rewards app
+      - MRT            # Blue and Purple lines, tap-to-pay at the gate (not the Airport Rail Link)
+      - AMZ            # Café Amazon (also matches RMAMZ in observed data)
+  - rate: 0.02
+    label: bonus
+    patterns:
+      - "7-11"         # 7-Eleven and ALL ONLINE
+      - WATSON
+      - WWW.GRAB.COM
+      - GRABTAXI
+    exclude_patterns:
+      - "TMN 7-11"     # already caught by the TrueMoney exclusion above; kept as a guard
+  - rate: 0.01
+    label: base
+    patterns: ["*"]
+
+# 1% per installment row, credited per installment (unbilled installment
+# balances are excluded, as in 2026).
+installment_rule:
+  rate: 0.01
+  credited: per_installment
+
+# How UOB credits the cashback (1% per statement cycle, 3%/2% per calendar
+# month, pooled caps) is code: scripts/python/lib/crediting/uob_one.py and
+# scripts/python/lib/bureau/uob_one.py.

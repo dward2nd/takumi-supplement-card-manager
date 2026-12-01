@@ -65,6 +65,10 @@ class Tier:
     label: str | None = None
     patterns: tuple[str, ...] = ()
     exclude_patterns: tuple[str, ...] = ()
+    # The row's `Note` when this tier matches. Meant for a `rate: 0` tier that
+    # carves spend out of the promotion (UOB One 2027's TrueMoney, Makro, rail
+    # and tolls), so the row says why it earns nothing.
+    note: str | None = None
 
 
 @dataclass(frozen=True)
@@ -154,6 +158,7 @@ def _parse_tier(raw: dict[str, Any]) -> Tier:
         label=raw.get("label"),
         patterns=tuple(raw.get("patterns") or ()),
         exclude_patterns=tuple(raw.get("exclude_patterns") or ()),
+        note=raw.get("note"),
     )
 
 
@@ -404,7 +409,7 @@ class Classification:
     note: str | None
     points_override: str | None  # multiplier string ("×0", etc.) or None
     promotion_id: str | None  # which promo fired; None = no active promo
-    reason: str  # short tag: "no-promo", "installment", "foreign-override", "foreign-default-exclude", "uob-petrol", "tier", "no-tier-match"
+    reason: str  # short tag: "no-promo", "installment", "foreign-override", "foreign-default-exclude", "uob-petrol", "tier", "tier-exclusion", "no-tier-match"
 
 
 def classify(

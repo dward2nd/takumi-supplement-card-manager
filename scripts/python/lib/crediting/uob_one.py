@@ -11,7 +11,8 @@ bank's view):
   that count in the cycle and write one negative credit row per tier:
     1%        `UOB ONE CASHBACK 1%`, dated the BC date
     10% / 5%  `UOB ONE CASHBACK 10%` / `5%`, dated the first weekday of the
-              next month
+              next month (3% / 2% from 2027: `UOB ONE CASHBACK 3%` / `2%`,
+              the same dates; uob-one-2027.yaml)
   all billed on that cycle (BC/DD forced to it), ×0, Note with the working.
 
 Which rows count, and the rounding, follow UOB's own rules (user, 2026-09-28:

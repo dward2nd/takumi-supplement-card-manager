@@ -271,6 +271,8 @@ What changed or worked this month. The detail is under *New site tricks* at the 
 - **UOB**:
   - `data-promotion.json` drops ended rows unevenly (MPW838 is gone), so a missing row doesn't mean the campaign never ran.
   - Some `.json` twins are stubs of about 473 bytes; the rate is then only on the poster.
+  - **Next year's card benefits** come as a PDF linked from the card page, e.g. `…/one-cash-back-credit-card/uob-one-cvp-2027-th.pdf` (and `-en.pdf`), not in `data-promotion.json`. The page itself still shows the current year's rates, with the coming exclusions only as a notice in its T&C text. All nine December reports missed UOB One's 2027 terms (user, 1 Dec). For any card with standing benefits, grep its page's hrefs for `.pdf` in November and December.
+  - `pdftotext -layout` reads the poster PDF's terms. The rate table is artwork, so render it with `pdftoppm -r 36` and look.
 - **KBank**:
   - Announcements read through r.jina.ai.
   - Card product pages render client-side, and their benefit images return 403.

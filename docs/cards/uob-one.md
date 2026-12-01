@@ -21,7 +21,9 @@ Cashback comes from the **active promotion**, not from a permanent card policy. 
 
 **Currently active**: [[../promotions/uob-one-2026]] (effective `2026-01-01` → `2026-12-31`; extended from 2025 with identical terms).
 
-The tier table, carve-outs, exclusions, installment rule, and cashback-crediting workflow all live in the promotion note. When the issuer renews for 2027, branch a new promotion note rather than mutating the existing one.
+**From 1 Jan 2027** (by posting date): [[../promotions/uob-one-2027]]. The bonus tiers fall to 3%/2%, and TrueMoney, rail and tolls other than BTS/MRT, government services and Makro PRO earn nothing.
+
+The tier table, carve-outs, exclusions, installment rule, and cashback-crediting workflow all live in the promotion notes.
 
 The `% cb` field is on Baiboon's and Nuta's Transactions DSes (added 2026-05-25 — see [[../databases/baiboon-transactions]] / [[../databases/nuta-transactions]]). Takumi's DS gained `% cb` on 2026-09-28; his older UOB One rows record the tier in `Note` instead.
 
@@ -55,6 +57,7 @@ In the new app ([[../future-app/product-shape]]):
 
 - [[_stubs|Card stub index]]
 - [[../promotions/uob-one-2026]] — the active promotion's full terms.
+- [[../promotions/uob-one-2027]] — the 2027 terms and what changed.
 - [[../concepts/promotions]] — the cross-cutting promotion concept.
 - [[../databases/nuta-transactions]] for the `% cb` / `cashback` schema (Notion-as-built).
 - [[../concepts/points-and-multipliers]] for how `×0` interacts with `คะแนนที่ได้จริง`.

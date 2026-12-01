@@ -27,6 +27,7 @@ A campaign that pays on the primary account's **combined** spend (First Choice N
 | Card           | Promotion                                       | Effective                       |
 |----------------|-------------------------------------------------|---------------------------------|
 | UOB One        | [[../promotions/uob-one-2026]]                  | `2026-01-01` → `2026-12-31`     |
+| UOB One        | [[../promotions/uob-one-2027]]                  | `2027-01-01` → `2027-12-31` (posting date) |
 | First Choice   | [[../promotions/first-choice-nw3]] (pooled; Promotion Bureau) | `2026-07-01` → `2026-09-30`     |
 
 When a new promotion arrives, add it under [[../promotions/]] and link from the card's note.

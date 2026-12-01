@@ -189,6 +189,14 @@ If you want to classify by hand (e.g. to override a heuristic the lib can't yet 
 - **Caps**: ฿500 a calendar month for 10% and 5% together, and ฿2,000 a statement cycle for 1%. Both are shared across the whole account and split first come, first served. `auto_classify` can't see them. The Bureau sync after the write applies them: past the ฿500, a 10%/5% row becomes 1%; past the ฿2,000, `% cb` is unset.
 - Subject to the [general earning exclusions](#general-earning-exclusions) below; the promo does not override either default exclusion.
 
+### UOB One — [[../../docs/promotions/uob-one-2027|UOB One 2027 promotion]] (posting date `2027-01-01` → `2027-12-31`)
+
+UOB's 2027 terms (27CA93) cut the bonus tiers and add exclusions. `uob-one-2027.yaml` encodes them, so `auto_classify` handles rows dated 2027:
+
+- **3%** (was 10%) on BTS / MRT / AMZ; **2%** (was 5%) on 7-11, WATSON, GRAB. Same ฿500 a month for both together, same ฿2,000 a cycle for 1%.
+- **No cashback** (`% cb` unset, the reason in `Note` from the YAML): **every `TMN` charge** (TrueMoney Wallet, so `TMN 7-11` drops from 1% to nothing), **Makro PRO and Makro stores** (MCC 5199), **public transport and tolls other than BTS/MRT** (`SRT RED LINE`, `ARL.`, expressways), and government services (MCC 9222/9311/9399/9402/9405 — no string shows these; mark by hand).
+- **Posting date decides, not the transaction date.** A charge on 30–31 Dec 2026 that posts in January earns the 2027 rate. `auto_classify` reads the transaction date and gives it the 2026 rate; the Bureau sync after the write classifies by posting date and fixes its `% cb` (reported under `fixed`).
+
 When in doubt about whether a particular merchant string falls into a tier, surface the ambiguity to the user — don't try to re-classify by editing the merchant name (that would violate Rule 1).
 
 ### Lotus's Beyond — coins in quarters, `×6` at Lotus's (since 2026-10-05)

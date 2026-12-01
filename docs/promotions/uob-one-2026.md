@@ -6,6 +6,8 @@ tags: [promotion, uob-one]
 
 The UOB One Account spend-and-save tiered-cashback promotion as it applies to UOB One supplement transactions in 2026. Carried over from 2025; the issuer has extended the same shape year-over-year, so the tier table and carve-outs below are stable across the 2025 → 2026 renewal.
 
+> **Superseded from 1 Jan 2027** (posting date) by [[uob-one-2027]]: 3%/2% instead of 10%/5%, and no cashback on TrueMoney, rail and tolls other than BTS/MRT, government services or Makro PRO.
+
 > **Structured source of truth**: `scripts/repositories/promotions/uob-one-2026.yaml`.
 > This page is the *narrative* — effective dates, tiers, exclusions and installment rule all live in the repo YAML, which is what `lib.promotions` and the skills read. Don't duplicate the structured fields here. If the issuer changes anything, update the YAML via [[../../.claude/skills/update-promotion/SKILL.md|/update-promotion]] and only re-summarise here when the *story* changes.
 
@@ -59,6 +61,7 @@ UOB One earns no points — `×0` multiplier on every transaction. This is a **c
 
 - **2025**: original promotion ran with the same tier table.
 - **2026**: extended through `2026-12-31`. Tier table, carve-outs, exclusions, and installment rule unchanged.
+- **2027**: new terms (27CA93, read 2026-12-01), branched as [[uob-one-2027]] (`uob-one-2027.yaml`). This YAML keeps its dates.
 
 If the issuer renews for 2027 with different terms, **branch** a fresh `scripts/repositories/promotions/uob-one-2027.yaml` via [[../../.claude/skills/add-promotion/SKILL.md|/add-promotion]] and set this promo's `effective_end` (if it isn't already past) via [[../../.claude/skills/update-promotion/SKILL.md|/update-promotion]]. Don't mutate the 2026 YAML's effective dates after the fact — preserve the historical reading.
 

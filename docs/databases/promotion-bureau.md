@@ -37,7 +37,8 @@ The page **body** carries the campaign summary: ladder, what counts, exclusions,
 | `2026M9 — NW3 cb 2%` | `NW3Promotion` | [[../promotions/first-choice-nw3]]; synced 2026-09-28 |
 | `2026M9 — UOB World ×5` | `UOBWorldBonus` | points quota, cycle 25 Aug–24 Sep (billed 25 Sep); [[../promotions/uob-world-points]] |
 | `2026M9 — UOB One cb 10%/5%` | `UOBOneBonus` | created 2026-09-28; ฿500 cap, calendar Sep; [[../promotions/uob-one-2026]] |
-| `2026M9 — UOB One cb 1%` | `UOBOneBase` | created 2026-09-28; ฿2,000 cap, cycle 25 Aug–24 Sep (billed 25 Sep) |
+| `2026M9 — UOB One cb 1%` | `UOBOneBase` | created 2026-09-28; ฿2,000 cap, cycle 25 Aug–24 Sep (billed 25 Sep); the class spans 2026 and 2027 |
+| `2027M1 — UOB One cb 3%/2%` | `UOBOneBonus2027` | added 2026-12-01, no row yet: create January's with /sync-promotion, since `follow` only suggests a class's periods once it has a row; [[../promotions/uob-one-2027]] |
 | `2026M9 — EPW538 cb 2%` | `EPW538Promotion` | created 2026-09-28; every UOB card; [[../promotions/uob-epw538]] |
 | `2026M8`–`2026M10 — BTS First Choice 10 rights`, `— BTS Krungsri Card 10 rights` | `BTSFirstChoice`, `BTSKrungsriCard` | created 2026-09-29 (one pool at first, split per company the same day); draw rights; [[../promotions/first-choice-2026h2]] |
 | `2026M9 — ON3 …`, `— DLV3 …`, `— IS3 …` | `ON3Promotion`, `DLV3Promotion`, `IS3Promotion` | created 2026-09-29; First Choice |

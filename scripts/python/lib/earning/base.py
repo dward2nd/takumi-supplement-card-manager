@@ -128,7 +128,9 @@ class Card:
 
         for tier in promo.tiers:
             if promos.matches_tier(merchant, tier):
-                return Classification(tier.rate if tier.rate > 0 else None, None, points, promo.id, "tier")
+                if tier.rate > 0:
+                    return Classification(tier.rate, tier.note, points, promo.id, "tier")
+                return Classification(None, tier.note, points, promo.id, "tier-exclusion")
         return Classification(None, None, points, promo.id, "no-tier-match")
 
     def _fuel_excluded(self, promotion_id: str | None) -> Classification:

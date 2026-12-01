@@ -146,6 +146,14 @@ tiers:
     label: base
     patterns: ["*"]                  # "*" matches everything
 
+# A `rate: 0` tier carves spend out of the promotion; its optional `note`
+# becomes the row's Note (reason `tier-exclusion`). Put it before the tiers
+# it overrides. uob-one-2027.yaml uses three (TrueMoney, Makro, rail/tolls):
+#  - rate: 0
+#    label: excluded
+#    patterns: ["TMN ", "TMN*"]
+#    note: TrueMoney Wallet — UOB One pays no cashback on TrueMoney spend posted from 1 Jan 2027 (…).
+
 # Installment handling. Rows whose merchant name contains NN/NN.
 # Omit the block entirely if installments follow the same tier rules.
 installment_rule:
@@ -162,7 +170,7 @@ When `lib.promotions.classify(card, date, merchant, [is_installment])` runs agai
 1. **Installment rule** wins if the row looks like an installment and the promo declares one.
 2. **Foreign-in-THB** is checked next. Default-exclude promos return no cashback unless a per-merchant `override` matches.
 3. **Petrol exclusion** fires on cards whose family withholds fuel (UOB, ttb). Forces `×0` on **both** axes — it does *not* inherit `points_default` from either the promo or the card, since a petrol row earns nothing by definition. (Fixed 2026-08-20; previously it inherited, which was latent until `UOB World` became the first petrol-excluding card with a non-`×0` default.)
-4. **Tiers** are tried in order; first match wins.
+4. **Tiers** are tried in order; first match wins. A `rate: 0` tier leaves `% cb` unset and writes its `note` (reason `tier-exclusion`).
 5. **No match** → no cashback (`% cb` left unset).
 
 Then the card family's rules are layered **on top of** that result, in this order (`after_rules` in `lib.earning`):

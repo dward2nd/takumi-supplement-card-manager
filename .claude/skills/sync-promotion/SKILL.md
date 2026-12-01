@@ -55,7 +55,7 @@ Always dry-run first and show the user the shares, `flagged`, `unlinked_candidat
 - **Lotus's:** LBS3, SMP1, SMT2, SMT3, LAN and QRT4.
 - **ttb:** so smart 1%, and ttb's fuel, hypermarket (BMG/BGO) and MUJI (MUJC) campaigns.
 - **AEON:** AEON Rabbit, AEON World 5% and Everyday with AEON (NTW1).
-- **UOB:** UOB One 10%/5% and 1%, UOB World ×5, EPW538/SPW796 and SPW592 supermarkets; UOB Makro's Gold Mission UMK26 (Makro stores, Makro PRO app per slip, other spend).
+- **UOB:** UOB One 10%/5% (2026), 3%/2% (from 2027) and 1%, UOB World ×5, EPW538/SPW796 and SPW592 supermarkets; UOB Makro's Gold Mission UMK26 (Makro stores, Makro PRO app per slip, other spend).
 - **UNIQLO:** UNO (UOB), UNQ (Krungsri, per card account), UQN (KBank, per card), UQCB (ttb) and UQC (CardX).
 - **KBank:** MKR at Makro (per card).
 - **CardX:** HY1 at hypermarkets.

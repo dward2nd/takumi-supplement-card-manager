@@ -59,7 +59,7 @@ Modules:
              Dec 2026 — per card account; ×0 on the slips that earn
   uob_makro  UOB Makro Gold Mission UMK26 (MPW823), Oct–Dec 2026: Makro stores (monthly bands), Makro PRO
              (per slip, one campaign quota), other spend (฿300 a month)
-  uob_one    UOB One 10%/5% (monthly) and 1% (per cycle) (credit caps)
+  uob_one    UOB One 10%/5% (2026) and 3%/2% (2027) monthly, and 1% per cycle (credit caps)
   uob_world  UOB World ×5 (a points quota per cycle)
   store      Notion reads/writes for Bureau rows, linked transactions, trackers
   sync       a row's linked rows, candidates and adjustments
@@ -110,7 +110,7 @@ from .spw796 import SPW796Promotion
 from .ttb_campaigns import TTBBangchakPromotion, TTBCaltexPromotion, TTBHypermarketPromotion
 from .ttb_shopping import TTBBigCGoPromotion, TTBMujiPromotion
 from .ttb_so_smart import TTBSoSmartCashback
-from .uob_one import UOBOneBase, UOBOneBonus
+from .uob_one import UOBOneBase, UOBOneBonus, UOBOneBonus2027
 from .uob_world import UOBWorldBonus
 
 PROMOTIONS: tuple[type[BasePromotion], ...] = (
@@ -141,6 +141,8 @@ PROMOTIONS: tuple[type[BasePromotion], ...] = (
     CentralInvitePromotion,
     # 2026-11-26: Takumi's new Bangkok Bank UnionPay (with Baiboon's supplement), 2% all-spend cashback.
     BBLUnionPayCashback,
+    # 2026-12-01: UOB One's 2027 terms (27CA93): 3%/2% from posting 1 Jan 2027; the 1% class spans both years.
+    UOBOneBonus2027,
 )
 
 
@@ -162,5 +164,5 @@ __all__ = ["CASHBACK", "ELIGIBLE", "EXCLUDED", "POINTS", "RIGHTS", "UNCERTAIN", 
            "EPW538Promotion", "IS3Promotion", "IS4Promotion", "InstantDiscountPromotion", "LBS3Promotion", "LadderPromotion", "NTW1Promotion",
            "NW3Promotion", "NW4Promotion", "ON3Promotion", "ON4Promotion", "PROMOTIONS", "Rule", "SlipCountPromotion", "SlipCreditPromotion", "SPW592Promotion", "SPW796Promotion", "TTBBangchakPromotion", "TTBBigCGoPromotion", "TTBCaltexPromotion",
            "TTBHypermarketPromotion", "TTBMujiPromotion",
-           "TTBSoSmartCashback", "Tranche", "Tx", "TxCredit", "UOBOneBase", "UOBOneBonus",
+           "TTBSoSmartCashback", "Tranche", "Tx", "TxCredit", "UOBOneBase", "UOBOneBonus", "UOBOneBonus2027",
            "UOBWorldBonus", "promotion_for"]

@@ -1,4 +1,4 @@
-"""UOB One cashback — two quotas: 10%/5% per calendar month, 1% per statement cycle.
+"""UOB One cashback — two quotas: the bonus tiers per calendar month, 1% per statement cycle.
 
 deterministic + idempotent — declarations and pure functions only.
 
@@ -13,6 +13,21 @@ on 2026-09-28:
    1% — everything else not excluded; ฿2,000 a statement cycle, credited in
         the cycle
 
+**2027 terms** (reference 27CA93; PDF dated 25 Nov 2026, read 2026-12-01 from
+https://www.uob.co.th/assets/web-resources/pdf/personal/credit-cards/cash-back/one-cash-back-credit-card/uob-one-cvp-2027-th.pdf),
+for spend *posted* 1 Jan – 31 Dec 2027:
+
+   3% — the same places as 2026's 10% (BTS via LINE Pay or Rabbit Rewards
+        packages, MRT Blue & Purple tap-to-pay, Café Amazon)
+   2% — the same places as 2026's 5% (7-Eleven and ALL ONLINE, Grab, Watsons)
+        ฿500 of credit a month for 3% and 2% together, per card account
+   1% — unchanged, ฿2,000 a statement cycle
+   none — new exclusions: TrueMoney Wallet; public transport and tolls (MCC
+        4111 bar BTS/MRT, 4112, 4131, 4784); government services (MCC 9222,
+        9311, 9399, 9402, 9405); MCC 5199, which takes in Makro PRO as well as
+        Makro stores, in any channel. They live in uob-one-2027.yaml as
+        `rate: 0` tiers. What changed is listed on UOBOneBonus2027.changes.
+
 Two caps, two periods, so the Bureau keeps two rows a month:
 `2026M9 — UOB One cb 10%/5%` (1–30 Sep) and `2026M9 — UOB One cb 1%` (the
 cycle closing 25 Sep). Both caps are shared by everyone on the account and
@@ -21,10 +36,13 @@ the month's remaining 10%/5% spend earns 1% instead (user, 2026-09-28): such
 a row is marked `% cb` 1%, and the 1% quota counts it from that mark.
 
 Which tier a row falls in is not decided here: it comes from the card's
-promotion YAML (`scripts/repositories/promotions/uob-one-2026.yaml`) through
-`lib.promotions.classify`, the same classifier /add-transaction uses. This
-module adds only what the classifier can't see: the pooled caps, and which
-period a row counts in.
+promotion YAML (`uob-one-2026.yaml`, `uob-one-2027.yaml` in
+`scripts/repositories/promotions/`) through `lib.promotions.classify`, the
+same classifier /add-transaction uses, asked about the row's **posting date**
+(UOB's terms change by posting date: a charge of 31 Dec 2026 posted 2 Jan 2027
+earns the 2027 rate). /add-transaction classifies by the transaction date, so
+the sync corrects such a row's `% cb`. This module adds only what the
+classifier can't see: the pooled caps, and which period a row counts in.
 
 **UOB counts by posting date, and rounds per line** (reproduced to the satang
 from the Aug/Sep 2026 statements; user, 2026-09-28: the household's credits
@@ -56,6 +74,8 @@ from .capped import CreditCapPromotion
 # catch-all 1% tier doesn't know that. Makro PRO online (`MAKRO.PRO`) earns.
 _MAKRO_IN_STORE = re.compile(r"^MAKRO_")
 BASE_RATE = Decimal("0.01")
+BONUS_2026 = frozenset({Decimal("0.1"), Decimal("0.05")})
+BONUS_2027 = frozenset({Decimal("0.03"), Decimal("0.02")})
 _DAY = dt.timedelta(days=1)
 
 
@@ -97,7 +117,8 @@ class _UOBOne(CreditCapPromotion):
         return tier if tier in self.tiers else None
 
     def _tier(self, tx: Tx) -> Decimal | None:
-        c = promotions.classify(self.cards[0], tx.day, tx.name)
+        """The row's tier under the terms in force on its posting date."""
+        c = promotions.classify(self.cards[0], posted_on(tx), tx.name)
         return None if c.cashback_percent is None else Decimal(str(c.cashback_percent))
 
     # UOB counts by posting date, so a row's place is settled by it: an edit or a
@@ -121,7 +142,7 @@ class _UOBOne(CreditCapPromotion):
 class UOBOneBonus(_UOBOne):
     name_pattern = r"\bUOB One cb 10%/5%"
     headline = "10%/5%"
-    tiers = frozenset({Decimal("0.1"), Decimal("0.05")})
+    tiers = BONUS_2026
     cap = Decimal(500)
 
     # The Bureau row keeps the calendar month's dates (1–30 Sep); the rows in it
@@ -169,12 +190,74 @@ class UOBOneBonus(_UOBOne):
     )
 
 
+class UOBOneBonus2027(UOBOneBonus):
+    """The 2027 terms' bonus tiers: 3%/2%, the same ฿500 a month, counted and
+    credited as in 2026. `2027M1 — UOB One cb 3%/2%` onwards."""
+    name_pattern = r"\bUOB One cb 3%/2%"
+    headline = "3%/2%"
+    campaign = (dt.date(2027, 1, 1), dt.date(2027, 12, 31))  # uob-one-2027.yaml
+    source_url = ("https://www.uob.co.th/assets/web-resources/pdf/personal/credit-cards/cash-back/"
+                  "one-cash-back-credit-card/uob-one-cvp-2027-th.pdf")
+    # A row posted on 31 Dec 2026 counts in January (a month's last day belongs to
+    # the next), at the 2026 rate it posted under.
+    tiers = BONUS_2027 | BONUS_2026
+
+    ladder_rows = (
+        ("BTS via LINE Pay or Rabbit Rewards packages; MRT Blue & Purple (tap-to-pay at the gate); "
+         "Café Amazon", "3%"),
+        ("7-Eleven and ALL ONLINE; Grab; Watsons and Watsons online", "2%"),
+        ("Cap", "฿500 a calendar month, 3% and 2% together, per card account"),
+        ("Past the cap", "the rest of the month's 3%/2% spend earns 1% (the household's 2026 reading, kept)"),
+    )
+    inclusions = (
+        "Counted per calendar month by the bank's post date (31 Dec 2026 – 30 Jan 2027 for January).",
+        "Domestic spend only.",
+        "Everyone on the account shares the ฿500 (Takumi's card and the supplements).",
+    )
+    rules = (
+        Rule("TrueMoney Wallet, from 1 Jan 2027: `TMN 7-11` and every other `TMN` charge earn nothing "
+             "(1% in 2026)"),
+        Rule("Public transport and tolls other than BTS and MRT (MCC 4111, 4112, 4131, 4784): the Airport "
+             "Rail Link, SRT Red Line, expressways"),
+        Rule("Government services (MCC 9222, 9311, 9399, 9402, 9405)"),
+        Rule("Makro PRO and Makro stores (MCC 5199), any channel; utility bills (MCC 4900) and e-wallet "
+             "top-ups (MCC 6540) as before"),
+        Rule("Refunds are deducted from the cashback; a refund in a later cycle comes off the next cycle's"),
+    )
+
+    predecessor = "UOB One 10%/5% (2026)"
+    changes = (
+        "Rates: 10% → 3% at BTS (LINE Pay fares, Rabbit Rewards packages), MRT Blue/Purple and Café Amazon; "
+        "5% → 2% at 7-Eleven / ALL ONLINE, Grab and Watsons. The 1% base is unchanged.",
+        "Cap: still ฿500 a month for the two bonus tiers together, now worded per card account (2026: per "
+        "cardmember, 500 บาท/สมาชิกบัตร); the household already pooled it per account.",
+        "TrueMoney Wallet: 2026 paid 1% on TrueMoney spend (`TMN 7-11` fell through to 1%); 2027 pays nothing.",
+        "Public transport and tolls (MCC 4111 bar BTS/MRT, 4112, 4131, 4784): 2026 paid 1% (SRT Red Line, "
+        "Airport Rail Link); 2027 pays nothing.",
+        "Government services (MCC 9222/9311/9399/9402/9405): not on 2026's exclusion list; 2027 pays nothing.",
+        "Makro: 2026 excluded Makro stores only (Makro PRO online earned 1%); 2027 excludes MCC 5199, Makro PRO "
+        "and every Makro store, in any channel.",
+        "The 1% exclusion list now names LTF and RMF beside funds and unit-linked insurance.",
+        "Refunds: the 2027 terms state only the per-cycle deduction; 2026's page also deducted 10%/5% refunds "
+        "per month.",
+        "Unchanged: counting by posting date; bonus credited on the month's last day (next business day), with "
+        "last-day postings counted next month; 1% credited in the cycle, with statement-date postings counted "
+        "next cycle; bonus tiers domestic only; PayAnything 1% to ฿100,000 a cycle; Pay Bills 1% except "
+        "MEA/PEA/MWA; supplements pooled with the primary.",
+    )
+
+
 class UOBOneBase(_UOBOne):
     name_pattern = r"\bUOB One cb 1%(?!\d)"
     headline = "1%"
     period_basis = "bill_cycle"
     tiers = frozenset({BASE_RATE})
     cap = Decimal(2_000)
+    # One class for both years: the 1% quota, its cap and its counting didn't change,
+    # and the cycle closing 25 Jan 2027 straddles the switch. Which rows earn 1%
+    # does change (TrueMoney, transport, Makro PRO): the YAML of the row's posting
+    # date decides, through `_tier`.
+    campaign = (dt.date(2026, 1, 1), dt.date(2027, 12, 31))  # uob-one-2026.yaml + uob-one-2027.yaml
 
     # Start = the previous statement date, End = the day before this one: the
     # Bureau row's dates are the posting window itself.
@@ -197,13 +280,13 @@ class UOBOneBase(_UOBOne):
         `% cb` 1% (UOBOneBonus.expected asks for that mark)."""
         if super().rate(tx) is not None:
             return BASE_RATE
-        overflowed = self._tier(tx) in UOBOneBonus.tiers and tx.cb == BASE_RATE
+        overflowed = self._tier(tx) in BONUS_2026 | BONUS_2027 and tx.cb == BASE_RATE
         return BASE_RATE if overflowed and not _MAKRO_IN_STORE.match(tx.merchant) else None
 
     ladder_rows = (
         ("Everything else that isn't excluded, including e-wallet payments and each billed "
          "installment term", "1%"),
-        ("10%/5% spend past that month's ฿500 cap (marked `% cb` 1%)", "1%"),
+        ("10%/5% (3%/2% from 2027) spend past that month's ฿500 cap (marked `% cb` 1%)", "1%"),
         ("Cap", "฿2,000 a statement cycle, per account"),
     )
     inclusions = (
@@ -218,6 +301,9 @@ class UOBOneBase(_UOBOne):
         Rule("Petrol stations and Makro in-store (Makro PRO online still earns)"),
         Rule("MEA/PEA electricity and MWA water bills; utility bills and anything under MCC 4900; "
              "top-ups into an e-wallet"),
+        Rule("Posted from 1 Jan 2027 (uob-one-2027.yaml): TrueMoney Wallet; public transport and tolls bar "
+             "BTS/MRT (MCC 4111/4112/4131/4784); government services (MCC 9222/9311/9399/9402/9405); "
+             "Makro PRO as well as Makro stores (MCC 5199); LTF and RMF"),
         Rule("Baht charges at foreign merchants or foreign-registered sites"),
         Rule("Interest, fees and penalties; cancelled charges; business spend; spend over twice "
              "the credit limit; UOB i-Plan at participating schools"),
