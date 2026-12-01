@@ -174,7 +174,7 @@ Rates are on a full-payment card slip. The "≈ ฿" column is for one ฿3,000 
 
 ## 3. The stacking question — does "ใช้ร่วมกับโปรโมชั่นอื่นไม่ได้" kill a card's own cashback?
 
-**Short answer: no official clarification exists, but the clause appears in fewer places than assumed. The household's own statements show the banks paying both.** Plan on the card's base rate arriving on top, and flag one real risk: Krungsri NOW's 5% with UNQ.
+**Short answer: no official clarification exists, but the clause appears in fewer places than assumed. The household's own statements show the banks paying both.** Plan on the card's base rate arriving on top, and flag one real risk: Krungsri NOW's 5% with UNQ. (Withdrawn 2026-12-02: the household expects NOW and UNQ to stack too; see §3.5.)
 
 ### 3.1 What each UNIQLO-named campaign actually says (read today)
 
@@ -219,7 +219,7 @@ This corrects [[../../promotions/uniqlo-2026]], which says "UOB, Krungsri and KB
 | UQCB + ttb so smart 1% | both | neither has a clause |
 | UQN + KBank PLUSTINUM ×3 bonus / LINE Points 1% | both | neither has a clause; UQN itself adds K Point on top |
 | UNQ + Krungsri points | both, except on the NOW card's online rows (no points there anyway) | UNQ's cashback section has no clause |
-| **UNQ + Krungsri NOW 5% online** | **risk: maybe only one** | NOW's own clause; both are Krungsri Card per-slip credits on the same slip. Household precedent (NOW + SUP1, Sep 2026) says both paid. If only one pays, they tie at ฿3,000 and ฿6,000 (฿150, ฿300), and UNQ wins from ฿9,000 (฿450, then ฿700 at ฿10,000, against NOW's ฿300 monthly cap) |
+| **UNQ + Krungsri NOW 5% online** | **both** (user, 2026-12-02; was "risk: maybe only one") | NOW's own clause; both are Krungsri Card per-slip credits on the same slip. Household precedent (NOW + SUP1, Sep 2026) says both paid. If only one pays, they tie at ฿3,000 and ฿6,000 (฿150, ฿300), and UNQ wins from ฿9,000 (฿450, then ฿700 at ฿10,000, against NOW's ฿300 monthly cap) |
 | UNQ vs ONQ3 | n/a | ONQ3 counts only marketplaces and card payments through wallets. A uniqlo.com card payment is neither, so ONQ3 never pays at UNIQLO |
 | Any UNIQLO campaign + First Choice NW4 | n/a | no UNIQLO campaign takes First Choice. NW4 alone on First Choice |
 

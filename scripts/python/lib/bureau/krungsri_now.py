@@ -18,12 +18,19 @@ From November 2026 neither Makro nor TrueMoney earns it (user, 2026-11-06). The
 page read again on 2026-11-06 adds MCC 5199 to the exclusions, along with
 utilities, public transport, fuel, government, charities, fees and easyBills.
 Krungsri files Makro and Makro PRO under 5199 (NW4's page and the points notice
-from 1 Nov 2026). The page doesn't name TrueMoney; that exclusion is the user's
-word. Neither the page nor the user gives a start date. The October reading
+from 1 Nov 2026). The page didn't name TrueMoney then; that exclusion was the
+user's word. Read again on 2026-12-02, it lists "every spend, card binding and
+top-ups through TrueMoney Wallet". Neither the page nor the user gives a start date. The October reading
 didn't list 5199. The household's NOW slips at Makro PRO earned through
 September (`CB HTTPS://WWW.MAKRO.PRO/ BANGKOK` −฿200, 7 Sep) and its `TMN …` slips
 earned in 2025. It has no Makro or TrueMoney slip on NOW in October, so the
 rules below start on 1 Nov 2026, the day Krungsri's Makro points notice began.
+
+The 5% box ends "รายการส่งเสริมการขายนี้ไม่สามารถใช้ร่วมกับรายการส่งเสริมการขายอื่นๆ ได้"
+(not combinable with other promotions). It doesn't stop Krungsri's own campaigns
+paying on the same slip (user, 2026-12-02): SUP1 and NOW both paid on Baiboon's
+฿4,159 Makro PRO slip in September 2026. The household expects UNQ and the Central
+App discount to stack the same way.
 """
 
 from __future__ import annotations
@@ -88,7 +95,8 @@ class KrungsriNOWOnline(SlipCreditPromotion):
              "advertising", _TRAVEL_ETC.pattern),
         Rule("MCC 5199, which Krungsri says covers Makro and Makro PRO (from Nov 2026)", r"MAKRO",
              test=lambda tx: tx.date[:10] >= _FROM_NOV_2026),
-        Rule("Card payments through TrueMoney (from Nov 2026; user, 2026-11-06)", r"^TMN[ *]",
+        Rule("Card payments and top-ups through TrueMoney (from Nov 2026; user, 2026-11-06; on the page "
+             "by 2026-12-02)", r"^TMN[ *]",
              test=lambda tx: tx.date[:10] >= _FROM_NOV_2026),
         Rule("Utilities, public transport, fuel, government, charities, fees, easyBills"),
         Rule("QR-code payments", r"^TMN\*?PROMPTPAY|PROMPTPAY|\bQR\b", level=UNCERTAIN,

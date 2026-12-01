@@ -147,7 +147,8 @@ class KrungsriUniqloPromotion(_UniqloSlips):
     )
     crediting: ClassVar = (
         "Within 30 days after each month-end, to the primary card account.",
-        "Not combinable with other promotions. Krungsri JCB Platinum also earns 3× points at UNIQLO "
+        "No \"not combinable\" line in the cashback terms; it sits in the points offers only. "
+        "Krungsri JCB Platinum also earns 3× points at UNIQLO "
         "(no registration, at most 400 bonus points a month): bank bonus points, not tracked here.",
     )
 
