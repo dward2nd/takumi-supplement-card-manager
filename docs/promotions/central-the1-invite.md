@@ -54,12 +54,12 @@ The ticket purchase was first booked to Takumi. On 2026-11-29 it moved to Nuta's
 
 That makes ฿6,749 pooled, so ฿3,251 more reaches the first ฿200.
 
-**The first ฿200 was reached on 4 Dec 2026** (pooled ฿10,371 by that day's end). The step ended inside that day's rows, which share its boundary pro rata:
-- the ฿1,974 UNIQLO slip, shared by Takumi (฿1,187.42) and Baiboon (`[บัตรหลัก]` ฿786.58, [[uniqlo-2026#Readings|split bill]]);
-- two LINE MAN orders (Takumi, ฿45 + ฿50);
-- Baiboon's `[บัตรหลัก] DAISO SANGYO -C.FESTIV CHIANGMAI TH` ฿240.
+**The first ฿200 was reached on 4 Dec 2026, at 18:53, by the UNIQLO slip** (pooled ฿10,371 by that day's end). The order of that day (user, 2026-12-04):
+1. Takumi's two LINE MAN orders (฿45 + ฿50), before 18:53. Each earns its full 2%. Their times aren't known, so the rows stay date-only, and the Bureau places date-only rows first, which is right here. Its warning about the day's mixed timed and date-only rows is settled.
+2. 18:53, the ฿1,974 UNIQLO slip, shared by Takumi (฿1,187.42) and Baiboon (`[บัตรหลัก]` ฿786.58, [[uniqlo-2026#Readings|split bill]]). Its first ฿1,843 completes the step, shared pro rata: Takumi ฿22.17, Baiboon ฿14.69.
+3. 20:46, Baiboon's `[บัตรหลัก] DAISO SANGYO -C.FESTIV CHIANGMAI TH` ฿240, after the step.
 
-Their ฿371 past ฿10,000 counts toward the second ฿200 at ฿20,000. Shares: Takumi ฿49.49, Baiboon ฿20.13, Nuta ฿130.38. Of that, the UNIQLO rows earn ฿19.93 + ฿13.20 and DAISO ฿4.03. Each later row booked on 4 Dec moves the day's shares a little, since it joins the boundary. Takumi registered by 22 Nov. The card has no spend from 16 to 21 Nov, so the exact date costs nothing. The `[คะแนนพิเศษ]` ฿0 rows are not purchases and aren't linked.
+The ฿371 past ฿10,000 (UNIQLO's last ฿131 and DAISO's ฿240) counts toward the second ฿200 at ฿20,000. Shares: Takumi ฿52.03, Baiboon ฿17.59, Nuta ฿130.38. Only the day the step ends needs times, and the UNIQLO and DAISO rows carry theirs in `Transaction Datetime`. Takumi registered by 22 Nov. The card has no spend from 16 to 21 Nov, so the exact date costs nothing. The `[คะแนนพิเศษ]` ฿0 rows are not purchases and aren't linked.
 
 ## Changes from NW4 and GWSE
 
