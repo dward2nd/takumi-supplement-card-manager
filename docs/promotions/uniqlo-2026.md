@@ -26,6 +26,15 @@ All five run 1 Oct 2026 – 28 Feb 2027. Each campaign cap is 5 × the monthly o
 - **ttb counts only registered card numbers** (re-read 2026-10-05): each card used, supplements included, must be registered with `UQCB`; the cashback goes to the primary card with the highest spend.
 - **ttb reads like its hypermarket campaign.** The page's boilerplate speaks of "the highest slip per round". It's read as each slip earning its own tier, as the household read BMG ([[ttb-2026]]).
 - **Not combinable — only UNO says it** (corrected 2026-10-05; [[../catalogues/2026-10/all-spend-uniqlo|research]] §3). UOB's UNO carries "ไม่สามารถใช้ร่วมกับรายการส่งเสริมการขายอื่นๆ ได้". On UNIQLO's Krungsri page the line sits only in the points boxes (points → 10%, JCB 3×/5×), not in UNQ's cashback box. KBank's UQN and ttb's UQCB have no such line. No bank says whether a card's own cashback (UOB One 1%, ttb so smart 1%) is withheld; the household's statements show banks paying both on other campaigns, so the plan counts the card's rate on top. Krungsri NOW's 5% carries the clause too, but the household expects it to stack with UNQ on an online slip (user, 2026-12-02): NOW's clause didn't stop SUP1 in September 2026 ([[krungsri-card-2026]], *Stacking*).
+- **One bill, two cards, two holders** (user, 2026-12-04). A UNIQLO store lets one bill be paid on several cards, so the household pays each card up to the tier it wants. The ฿4,974 bill at `UNIQLO-C.FESTIVAL CHIA CHIANGMAI TH` on 4 Dec 2026 went:
+  - ฿3,000 on Takumi's Krungsri JCB, UNQ's ฿150 tier;
+  - ฿1,974 on his Central The 1 Redz, for [[central-the1-invite|T1 Invite]].
+
+  Takumi bought ฿2,992 of it and Baiboon ฿1,982, so each card's slip is shared in that ratio:
+  - Krungsri JCB: Takumi ฿1,804.58 + Baiboon `[บัตรหลัก]` ฿1,195.42;
+  - Redz: Takumi ฿1,187.42 + Baiboon `[บัตรหลัก]` ฿786.58.
+
+  The Bureau reads each pair as one slip ([[../concepts/promotion-bureau#Who gets how much: first come, first served|shared slips]]). So `2026M12 — UNQ Krungsri JCB cb ฿150–800` pays ฿150: Takumi ฿90.23 and Baiboon ฿59.77, each with a tracker.
 - **Lotus's SMP1 names UNIQLO** in its fashion category (not registered), and the household's First Choice NW4 counts fashion; neither is a UNIQLO campaign.
 - **The Chiang Mai stores** (Central Chiangmai, ex-Festival, and Central Chiangmai Airport) are mall units with their own rooms, not counters inside a department store, so UNO's department-store exclusion shouldn't bite there (a reading; UOB publishes no list). UNIQLO takes only Visa, Mastercard and JCB, so no UnionPay card or wallet route applies ([[../catalogues/2026-10/uniqlo]]).
 

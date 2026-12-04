@@ -345,6 +345,11 @@ class BasePromotion(ABC):
                 return rule.level, f"{rule.label} — {rule.hint}" if rule.hint else rule.label
         return ELIGIBLE, None
 
+    def see(self, txs: list[Tx]) -> None:
+        """Look at the period's rows, linked or not, before any is screened. Default:
+        nothing. A per-slip campaign groups a charge split across ledgers into one
+        slip here (`SlipCreditPromotion`)."""
+
     # -- the household split ----------------------------------------------
 
     def allocate(self, txs: list[Tx]) -> Allocation:

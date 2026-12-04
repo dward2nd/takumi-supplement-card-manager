@@ -76,6 +76,7 @@ def collect(row: BureauRow, promo: BasePromotion, cards: dict[str, dict[str, str
     candidates: list[dict] = []
     adjustments: list[Tx] = []
     warnings: list[str] = []
+    unlinked: list[tuple[Tx, list[str]]] = []
     for h in HOLDERS.values():
         linked = store.linked_txs(row, h)
         txs += linked
@@ -83,14 +84,17 @@ def collect(row: BureauRow, promo: BasePromotion, cards: dict[str, dict[str, str
         if total != row.rollups[h.key]:
             warnings.append(f"{store.rollup_prop(h)} shows ฿{row.rollups[h.key]:,.2f} but the linked "
                             f"rows sum to ฿{total:,.2f}")
-        for tx, existing in store.unlinked_txs(row, h, list(cards[h.key].values()), promo):
-            if not (tx.is_card_purchase or tx.is_refund):
-                adjustments.append(tx)
-                continue
-            level, reason = promo.screen(tx)
-            if level == ELIGIBLE and link:
-                write(f"link {line(tx)}", store.link_tx, tx.id, existing, row.id)
-                txs.append(tx)
-            elif level == ELIGIBLE or promo.qualifies(tx.as_charge if tx.is_refund else tx):
-                candidates.append({"id": tx.id, "row": line(tx), "level": level, "reason": reason})
+        unlinked += store.unlinked_txs(row, h, list(cards[h.key].values()), promo)
+    # Every holder's rows first: a slip split across ledgers is screened whole.
+    promo.see(txs + [tx for tx, _ in unlinked])
+    for tx, existing in unlinked:
+        if not (tx.is_card_purchase or tx.is_refund):
+            adjustments.append(tx)
+            continue
+        level, reason = promo.screen(tx)
+        if level == ELIGIBLE and link:
+            write(f"link {line(tx)}", store.link_tx, tx.id, existing, row.id)
+            txs.append(tx)
+        elif level == ELIGIBLE or promo.qualifies(tx.as_charge if tx.is_refund else tx):
+            candidates.append({"id": tx.id, "row": line(tx), "level": level, "reason": reason})
     return txs, candidates, adjustments, warnings

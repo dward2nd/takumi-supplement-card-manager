@@ -45,6 +45,10 @@ class CreditCapPromotion(CashbackPromotion):
         what it recognises, and trusts a row the household linked by hand."""
         return self.qualifies(tx)
 
+    def counted(self, txs: list[Tx]) -> list[Tx]:
+        """The linked rows that earn here (`counts_linked`)."""
+        return [t for t in txs if self.counts_linked(t)]
+
     def split(self, txs: list[Tx]) -> Allocation:
         left = [self.cap]
 
@@ -56,6 +60,6 @@ class CreditCapPromotion(CashbackPromotion):
             share = granted / total if total else Decimal(0)
             return [TxCredit(t, t.amount * share, want[t.id] * share) for t in grp]
 
-        rows, boundary, warnings = self._walk([t for t in txs if self.counts_linked(t)], take)
+        rows, boundary, warnings = self._walk(self.counted(txs), take)
         credit = sum((r.credit for r in rows), Decimal(0)).quantize(SATANG, rounding=ROUND_HALF_UP)
         return self._allocation(rows, boundary, warnings, credit=credit)
