@@ -106,7 +106,7 @@ Household cards in this scope: Takumi's KTC Digital VISA (Visa Signature), KTC J
 **B. Bangkok Bank UnionPay 2% (all spend): continues, 1 Jul 2026 – 30 Jun 2027** · V (card page re-read today)
 - **2%** back once the month's spend on the card (principal + supplements combined) reaches **฿2,000**, anywhere except China, online or offline; **≤ ฿1,000 a customer a month**, ≤ ฿12,000 over the programme; **no registration**. (4% on ≥ ฿5,000 a month in CNY in China, same caps.)
 - Exclusions: Alipay/WeChat Pay, China, funds (6211), insurance (5960/6300/6381/6399), cash advance, interest, fines, tax, fees, Be Smart installments, cancelled/refunded charges, foreign-currency purchase, tax refunds. **Supermarkets, wholesale and fuel aren't excluded.**
-- **Makro PRO takes it online**: the ledger has `[บัตรหลัก] HTTPS://WWW.MAK BANGKOK TH` ฿5,725 on Baiboon's share of the card, 30 Nov 2026. (V, ledger)
+- **Makro PRO takes it online**: the ledger has `[บัตรหลัก] HTTPS://WWW.MAKRO.PRO/ BANGKOK TH` (booked from the app as `HTTPS://WWW.MAK BANGKOK TH`, renamed to the posted name on 4 Dec) ฿5,725 on Baiboon's share of the card, 30 Nov 2026. (V, ledger)
 - Makro stores: Makro's in-store QR credit payment launched with Visa and Mastercard only (news, Jun 2026 · T); whether the store terminals take a UnionPay card swipe isn't published. (U)
 - https://www.bangkokbank.com/th/personal/cards/credit-cards/bangkok-bank-unionpay-credit-card · tracked in `lib/bureau/bbl_unionpay.py`
 
@@ -435,4 +435,4 @@ Pages: **M** Makro · **G** GO Wholesale · **S** Shopee · **T** The 1 · **U**
 - **Priceless is Akamai-blocked for headless Chrome** ("Access Denied", reference on errors.edgesuite.net), on top of curl 403 and r.jina.ai's maintenance page. Try a non-headless browser or the issuers' copies (KTC, AEON) instead.
 - **Web-search summaries invent terms**: one summary claimed KTC's UnionPay QR page offered 10%; the page (`unionpay-x-qr-to-pay-1`) says 6%. Always open the page.
 - **GSB's sitemap can list a dead page**: `credit11-11-69` (lastmod 9 Nov) returns "ขออภัยไม่พบข้อมูลดังกล่าว".
-- **The ledger shows network acceptance online too**: Baiboon's `[บัตรหลัก] HTTPS://WWW.MAK BANGKOK TH` on the BBL UnionPay card (30 Nov) shows Makro PRO takes BBL UnionPay. `fetch-transactions` with `card: "BBL UnionPay"` lists them.
+- **The ledger shows network acceptance online too**: Baiboon's `[บัตรหลัก] HTTPS://WWW.MAKRO.PRO/ BANGKOK TH` on the BBL UnionPay card (30 Nov) shows Makro PRO takes BBL UnionPay. `fetch-transactions` with `card: "BBL UnionPay"` lists them.
