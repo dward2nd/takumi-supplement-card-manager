@@ -54,7 +54,12 @@ The ticket purchase was first booked to Takumi. On 2026-11-29 it moved to Nuta's
 
 That makes ฿6,749 pooled, so ฿3,251 more reaches the first ฿200.
 
-**The first ฿200 was reached on 4 Dec 2026** (pooled ฿10,131). The step ended inside that day's rows: the ฿1,974 UNIQLO slip, shared by Takumi (฿1,187.42) and Baiboon (`[บัตรหลัก]` ฿786.58, [[uniqlo-2026#Readings|split bill]]), plus two LINE MAN orders. Their ฿131 past ฿10,000 is shared pro rata and counts toward the second ฿200 at ฿20,000. Shares: Takumi ฿51.98, Baiboon ฿17.64, Nuta ฿130.38. The UNIQLO rows' part is ฿22.24 + ฿14.74. Takumi registered by 22 Nov. The card has no spend from 16 to 21 Nov, so the exact date costs nothing. The `[คะแนนพิเศษ]` ฿0 rows are not purchases and aren't linked.
+**The first ฿200 was reached on 4 Dec 2026** (pooled ฿10,371 by that day's end). The step ended inside that day's rows, which share its boundary pro rata:
+- the ฿1,974 UNIQLO slip, shared by Takumi (฿1,187.42) and Baiboon (`[บัตรหลัก]` ฿786.58, [[uniqlo-2026#Readings|split bill]]);
+- two LINE MAN orders (Takumi, ฿45 + ฿50);
+- Baiboon's `[บัตรหลัก] DAISO SANGYO -C.FESTIV CHIANGMAI TH` ฿240.
+
+Their ฿371 past ฿10,000 counts toward the second ฿200 at ฿20,000. Shares: Takumi ฿49.49, Baiboon ฿20.13, Nuta ฿130.38. Of that, the UNIQLO rows earn ฿19.93 + ฿13.20 and DAISO ฿4.03. Each later row booked on 4 Dec moves the day's shares a little, since it joins the boundary. Takumi registered by 22 Nov. The card has no spend from 16 to 21 Nov, so the exact date costs nothing. The `[คะแนนพิเศษ]` ฿0 rows are not purchases and aren't linked.
 
 ## Changes from NW4 and GWSE
 
