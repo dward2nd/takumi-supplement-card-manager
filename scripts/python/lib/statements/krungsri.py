@@ -3,7 +3,7 @@
 deterministic + idempotent — pure function of the extracted text.
 
 One PDF per card account (First Choice, Krungsri NOW / Visa / JCB / Lady,
-Central The 1 Redz, Lotus's Beyond — layouts seen on the 5 Sep 2026
+Central The 1, Lotus's Beyond — layouts seen on the 5 Sep 2026
 statements), bundling the primary and every supplement. The blocks, anchored
 on their English captions:
 

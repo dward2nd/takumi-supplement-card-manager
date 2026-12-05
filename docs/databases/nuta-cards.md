@@ -43,7 +43,7 @@ Same shape as Baiboon's: `คะแนนสะสม` (sum of `คะแนน�
 
 Nuta-only: `AEON UnionPay`, `CardX JCB`. Baiboon-only: `Krungsri NOW`, `Lotus's Beyond`, `ttb so smart`. See [[../cards/_stubs]] for the full union.
 
-`Central The 1 Redz` was added on 2026-11-29 (user-approved), when her `[บัตรหลัก] WWW.THAITICKETMAJOR.CO BANGKOK TH` ฿6,519 (26 Nov) moved over from Takumi's ledger. She holds no supplement on it: the row sits on Takumi's primary card …2611, like her AEON UnionPay rows. The page copies Baiboon's (Mastercard, `ธรรมดา (Platinum)`, `บาทต่อ 1 คะแนน` 25) and has no icon until the user sets the logo.
+`Central The 1` (named `Central The 1 Redz` until 2026-12-05) was added on 2026-11-29 (user-approved), when her `[บัตรหลัก] WWW.THAITICKETMAJOR.CO BANGKOK TH` ฿6,519 (26 Nov) moved over from Takumi's ledger. She holds no supplement on it: the row sits on Takumi's primary card …2611, like her AEON UnionPay rows. The page copies Baiboon's (Mastercard, `ธรรมดา (Platinum)`, `บาทต่อ 1 คะแนน` 25) and has no icon until the user sets the logo.
 
 ## Views
 

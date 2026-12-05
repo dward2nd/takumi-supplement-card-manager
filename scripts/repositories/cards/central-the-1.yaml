@@ -1,4 +1,4 @@
-name: Central The 1 Redz
+name: Central The 1
 issuer: Krungsri
 brand: Central The 1
 bill_cycle_pattern: krungsri
@@ -38,6 +38,13 @@ points_excluded_merchants:
     effective_from: 2026-11-01
     note: "Makro — no The 1 points at Makro, every branch and channel including online, nor on MCC 5199, from 1 Nov 2026 (Central The 1). Points only: cashback campaigns are separate."
 notes: |
+  Product: Central The 1 REDZ (Mastercard; Central The 1's entry tier, below
+  LUXE / BLACK / THE BLACK). Named `Central The 1 Redz` until 2026-12-05, when
+  the user renamed it on every Cards DB and here: the household holds one
+  Central The 1 card, so the tier needn't be in the name (cf. Krungsri JCB,
+  KTC Mastercard). The tier still decides which The 1 offers apply, so
+  catalogue pages keep saying REDZ.
+
   Held by BOTH Takumi and Baiboon — the only card outside the UOB/AEON sets
   with that shape. Missing from `docs/cards/_stubs.md` until 2026-09-23.
   Nuta's Cards DB gained a page for it on 2026-11-29 for her `[บัตรหลัก]`

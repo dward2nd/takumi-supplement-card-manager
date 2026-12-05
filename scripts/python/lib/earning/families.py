@@ -56,7 +56,7 @@ class CashCard(Card):
 
 
 class KrungsriFamilyCard(Card):
-    """Krungsri's own cards: First Choice, Krungsri JCB/Lady/NOW/Visa, Central The 1 Redz.
+    """Krungsri's own cards: First Choice, Krungsri JCB/Lady/NOW/Visa, Central The 1.
 
     Two rules on top of any promotion:
       - An installment purchase's points and cashback are paid in full at

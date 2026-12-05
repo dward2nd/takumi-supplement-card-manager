@@ -69,7 +69,7 @@ All sixteen of Takumi's cards, each row named `Reset ยอดใช้จ่า
 | Krungsri JCB | `-5455.6` | `2426` | 2026-10-05 | 2026-10-25 |
 | Krungsri VISA | `-3864.3` | `2051` | 2026-10-05 | 2026-10-25 |
 | Krungsri NOW | `-4222.29` | `22` | 2026-10-05 | 2026-10-25 |
-| Central The 1 Redz | `-25` | `336` | 2026-10-05 | 2026-10-25 |
+| Central The 1 | `-25` | `336` | 2026-10-05 | 2026-10-25 |
 | AEON Primo | `-2855` | `1504` | 2026-10-10 | 2026-11-02 |
 | AEON Rabbit | `-485.42` | `871` | 2026-10-10 | 2026-11-02 |
 | AEON Next Gen | `-598` | *(empty)* | 2026-10-10 | 2026-11-02 |
@@ -81,7 +81,7 @@ Points to read off this table:
 - **A positive amount means the card was overpaid.** Three of Takumi's four hand-written rows were positive, which reads backwards until you internalise the sign flip. His ledger had no activity after 2025-06-11 and had drifted net-overpaid on the UOB cards.
 - **`KTC Mastercard` carries amount `0`.** Its balance was already zero but it held 536 points, so the row exists purely to run `ใช้คะแนน`. Amount `0` fails the `> 0` gate, so it earns nothing — exactly what's wanted.
 - **`-727.999999999996` is float noise** from negating an accumulated sum. Harmless, and evidence the figure was computed rather than typed. `AEON Next Gen` leaves a comparable ~2×10⁻¹² residue for the same reason.
-- **No bill-cycle dates** (user, 2026-10-06: "to avoid confusion … I want to use the sum aggregation to see if every bill cycle ends up with 0 Baht of balance"). The rows were first written with the card's open cycle (`lib.bill_cycle.active_cycle`), which put the reset amount into that cycle's sum. Grab PayLater, for example, had a cycle holding nothing but its reset row. On 2026-10-06 all 14 rows had `Bill Cycle Date` and `Due Date` cleared, and every closed cycle in Takumi's ledger then summed to ฿0.00. Card balances and points are unaffected, being unfiltered sums. The points scripts treat a `Reset …` row as before every statement whatever its dates (`lib.points_balance`). One side effect: the Cards DB's `วันตัดรอบบิล` / `วันครบกำหนดชำระ` rollups (latest date, read by `/summarize-overview`) fall back to the newest real row: AEON Next Gen and AEON Primo show 2025-06-10, Grab PayLater 2025-03-31, Central The 1 Redz 2026-09-05. A new reset row is written without dates.
+- **No bill-cycle dates** (user, 2026-10-06: "to avoid confusion … I want to use the sum aggregation to see if every bill cycle ends up with 0 Baht of balance"). The rows were first written with the card's open cycle (`lib.bill_cycle.active_cycle`), which put the reset amount into that cycle's sum. Grab PayLater, for example, had a cycle holding nothing but its reset row. On 2026-10-06 all 14 rows had `Bill Cycle Date` and `Due Date` cleared, and every closed cycle in Takumi's ledger then summed to ฿0.00. Card balances and points are unaffected, being unfiltered sums. The points scripts treat a `Reset …` row as before every statement whatever its dates (`lib.points_balance`). One side effect: the Cards DB's `วันตัดรอบบิล` / `วันครบกำหนดชำระ` rollups (latest date, read by `/summarize-overview`) fall back to the newest real row: AEON Next Gen and AEON Primo show 2025-06-10, Grab PayLater 2025-03-31, Central The 1 2026-09-05. A new reset row is written without dates.
 
 ### Two rows needed correcting
 

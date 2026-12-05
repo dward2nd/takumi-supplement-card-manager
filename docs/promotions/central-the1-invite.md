@@ -19,7 +19,7 @@ The user typed these in from the invitation on 2026-11-26. Invitation-only offer
 
 - **Who:** only cardholders who received the invitation.
 - **Registration:** by SMS, or free in UCHOOSE, on or before the spend day (`ลงทะเบียนก่อนหรือภายในวันที่ทำรายการ`). Only spend after the confirmation SMS counts.
-- **Pooling:** supplement spend counts with the primary account (`ยอดใช้จ่ายจากบัญชีบัตรเสริมจะถูกคำนวณรวมกับบัญชีบัตรหลัก`). On the Central The 1 Redz that means Takumi's rows, Baiboon's (both her supplement rows and her `[บัตรหลัก]` rows on his card) and Nuta's `[บัตรหลัก]` rows. Nuta has no supplement on this card.
+- **Pooling:** supplement spend counts with the primary account (`ยอดใช้จ่ายจากบัญชีบัตรเสริมจะถูกคำนวณรวมกับบัญชีบัตรหลัก`). On Central The 1 that means Takumi's rows, Baiboon's (both her supplement rows and her `[บัตรหลัก]` rows on his card) and Nuta's `[บัตรหลัก]` rows. Nuta has no supplement on this card.
 - **Not counted:**
   - utilities;
   - funds of every kind;
@@ -50,7 +50,7 @@ UCHOOSE's eligible list on 2026-11-26 (user) showed exactly the three rows the B
 | 22 Nov | Baiboon | `[บัตรหลัก] THE BARISTRO CHIANGMAI TH` | 145.00 |
 | 26 Nov | Nuta | `[บัตรหลัก] WWW.THAITICKETMAJOR.CO BANGKOK TH` | 6,519.00 |
 
-The ticket purchase was first booked to Takumi. On 2026-11-29 it moved to Nuta's ledger as a `[บัตรหลัก]` row on his card (user), and her Cards DB gained a Central The 1 Redz page for it. The pool is unchanged; only who holds that spend moved.
+The ticket purchase was first booked to Takumi. On 2026-11-29 it moved to Nuta's ledger as a `[บัตรหลัก]` row on his card (user), and her Cards DB gained a Central The 1 page for it. The pool is unchanged; only who holds that spend moved.
 
 That makes ฿6,749 pooled, so ฿3,251 more reaches the first ฿200.
 

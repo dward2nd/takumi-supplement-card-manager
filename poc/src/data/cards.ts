@@ -280,9 +280,9 @@ export const CARDS: Record<CardId, Card> = {
     brandColors: ["#3a3346", "#14111b"],
     blurb: "1 pt per ฿30 · 5% at partner supermarkets (pooled, ฿500/cycle)",
   },
-  "central-the-1-redz": {
-    id: "central-the-1-redz",
-    name: "Central The 1 Redz",
+  "central-the-1": {
+    id: "central-the-1",
+    name: "Central The 1",
     // Krungsri Consumer product; the Bureau files it under the "Central The 1" brand.
     issuer: "Krungsri",
     holderLast4: { takumi: "1428", baiboon: "5067" },

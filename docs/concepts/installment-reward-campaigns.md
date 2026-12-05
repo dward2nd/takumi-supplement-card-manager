@@ -37,7 +37,7 @@ earlier term. See [[#how-inheritance-works]].
 
 ### Krungsri pays installment rewards upfront
 
-On the Krungsri family's cards (First Choice, JCB, Lady, NOW, Visa, Central The 1 Redz), the points and cashback for an installment
+On the Krungsri family's cards (First Choice, JCB, Lady, NOW, Visa, Central The 1), the points and cashback for an installment
 purchase are granted **in full at the moment of purchase**, not spread across the
 terms (user, 2026-08-10). Each `NN/NN` term therefore earns nothing on its own —
 the reward already landed on the original charge, and crediting the terms too

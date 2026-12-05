@@ -39,7 +39,7 @@ export type CardId =
   | "krungsri-lady"
   | "krungsri-now"
   | "krungsri-visa"
-  | "central-the-1-redz"
+  | "central-the-1"
   | "cardx-jcb"
   | "ktc-digital-visa"
   | "ktc-jcb"
