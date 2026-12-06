@@ -55,6 +55,7 @@ Modules:
   central_invite  Central The 1 "T1 Invite" (by invitation): ฿200 per whole ฿10,000 over 16 Nov 2026 – 15 Jan 2027,
              ฿400 per primary account (one campaign quota)
   kbank_makro  KBank MKR at Makro (฿100/240 bands, and ฿1,500 per ฿300,000), Oct–Dec 2026 — per card
+  b2s        Central The 1 B2SN1 at B2S: ฿30 on a ฿600 slip once a month, +฿100 per ฿3,500 a slip, Dec 2026
   lady_fashionista  Krungsri Lady's LADY'S FASHIONISTA, ฿140 per whole ฿2,000 slip at seven fashion brands, Jan 2025 –
              Dec 2026 — per card account; ×0 on the slips that earn
   uob_makro  UOB Makro Gold Mission UMK26 (MPW823), Oct–Dec 2026: Makro stores (monthly bands), Makro PRO
@@ -85,6 +86,7 @@ from .aeon_unionpay import AEONUnionPayCashback
 from .aeon_world import AEONWorldCashback
 from .base import (CASHBACK, ELIGIBLE, EXCLUDED, POINTS, RIGHTS, UNCERTAIN, Allocation, BasePromotion,
                    CashbackPromotion, Rule, Tx, TxCredit)
+from .b2s import B2SN1Promotion
 from .bbl_unionpay import BBLUnionPayCashback
 from .bts import BTSDrawPromotion
 from .capped import CreditCapPromotion
@@ -143,6 +145,8 @@ PROMOTIONS: tuple[type[BasePromotion], ...] = (
     BBLUnionPayCashback,
     # 2026-12-01: UOB One's 2027 terms (27CA93): 3%/2% from posting 1 Jan 2027; the 1% class spans both years.
     UOBOneBonus2027,
+    # 2026-12-06: Central The 1 at B2S (B2SN1), joined by Baiboon's 6 Dec slip (user); bank dates 1 May – 31 Dec.
+    B2SN1Promotion,
 )
 
 

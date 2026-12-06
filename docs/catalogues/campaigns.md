@@ -92,7 +92,7 @@ The payment campaigns found while writing the [[../databases/promotion-catalogue
 | TWD4 (+ UCHOOSE e-coupons) | Thai Watsadu 3% off + daily cashback; ฿200 / ฿100 coupons | 25 Sep – 7 Jan | continues | T | — |
 | PWB3 → **PWB4** | Power Buy | to 7 Oct | PWB4 from 8 Oct, **terms not published yet** | T | — |
 | **MJT2** · **GG2** · **CGT2** | Muji · good goods · gift-card cashback | — | new, Oct–Dec / to 15 Jan | T | — |
-| B2SN · OFMN · CMK2 · BDN · IBR · STC | B2S · OfficeMate · Matsukiyo · buffets · iberry · Starbucks | running | continue | T | — |
+| **B2SN1** · OFMN · CMK2 · BDN · IBR · STC | B2S · OfficeMate · Matsukiyo · buffets · iberry · Starbucks | running | continue; **B2SN1 registered** by 6 Dec (user) | T | [[../promotions/central-the1-b2s]] · `b2s.py` |
 | SO-code (Starbucks e-coupon) | ≥ ฿100 at Starbucks in Central malls → ฿100 coupon; new code monthly | not on the Sep page | **SO10** | T | — |
 | SE9 → **SE10** | Shell ≥ ฿100 → ฿100, monthly code, first 1,500 | SE9 | SE10 | T | — |
 | EAT · CPN dining · PTT · EVT2 · TNL | dining · Central Chiangmai plaza dining · PTT · EV · online ladder | to 31 Oct | last month (CPN has a fresh Oct pool) | T | — |
