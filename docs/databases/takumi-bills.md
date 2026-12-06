@@ -45,6 +45,8 @@ The friends' bills are drafted when a cycle closes. Takumi asked for his own to 
 
 UOB Makro 2026-10 was ฿0.00 in the app (user: the waived fee and the points). The waived `CR CARD MEMBERSHIP FEE - INC OF VAT` −฿2,033.00 and Baiboon's `PWP: MAKRO_CHIANGMAI 2` −฿171.43 print on this statement, but both had already paid the 2026-09 bill (see *Payments*). The ledger estimate gave −฿2,204.43 because it counts those credits again. It skips their `[ยกยอดมาจาก 2026-09]` cancelling rows as household brackets. The draft was set to the app's ฿0.00.
 
+Lotus's Beyond 2026-12 is the same case. The app showed ฿2,486.00 for Takumi's …3471 and ฿5,298.00 for the card, so …6524 is ฿2,812.00 (user, 2026-12-06). The ledger estimate gave ฿4,014.00: it skips `[ยกยอดมาจาก 2026-11]` +฿1,284.00 but counts the annual-fee waivers it cancels (−฿1,200.00, −฿84.00). The draft was set to the app's ฿5,298.00.
+
 **The 25 Nov 2026 UOB statements** (due 18 Dec) were audited and recorded on 2026-11-27. All 164 of Takumi's lines were already in his ledger, so nothing was created:
 
 | Bill | Printed | Split | Estimate | Off by |
