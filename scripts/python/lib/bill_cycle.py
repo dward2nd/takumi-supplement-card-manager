@@ -13,6 +13,10 @@ bill-cycle date is the next one on or after that date (the cut-off the bill
 is accumulating toward). On the cut-off day itself that day is still the
 active cycle's BC; the day after rolls forward to next month.
 
+A *purchase* is different (`for_purchase`, user 2026-12-06): one made on the
+cut-off day posts after the cut, so it goes on the next statement. AEON is
+the exception (`cutoff_day_spend_on_closing_statement`).
+
 UOB's two shifts are computed independently from the nominal dates:
 - the bill cycle (nominal day 25) shifts *earlier* to the closest
   preceding workday;
@@ -69,6 +73,11 @@ class BillCycle(ABC):
     key: ClassVar[str]
     description: ClassVar[str]
     bill_day: ClassVar[int]
+    # Whether the statement cut on the bill-cycle day bills purchases made that day.
+    # Default no (user, 2026-12-06: "that's probably every card's default"): Takumi's
+    # two Central The 1 charges of 5 Dec 2026 missed the 5 Dec statement, and UOB bills
+    # BC-day spend on the next one too.
+    cutoff_day_spend_on_closing_statement: ClassVar[bool] = False
 
     @abstractmethod
     def due_from_nominal_bc(self, bc: dt.date) -> dt.date:
@@ -98,6 +107,14 @@ class BillCycle(ABC):
         if today <= bc:
             return bc, dd
         return self.cycle(*_add_months(today.year, today.month, 1))
+
+    def for_purchase(self, tx_date: dt.date) -> tuple[dt.date, dt.date]:
+        """The cycle that will bill a purchase made on `tx_date`: the first BC after
+        it, or on it for an issuer whose statement includes cut-off-day spend. A
+        guess until a statement prints the charge; the statement decides."""
+        if self.cutoff_day_spend_on_closing_statement:
+            return self.active(tx_date)
+        return self.active(tx_date + dt.timedelta(days=1))
 
     def nearest(self, d: dt.date, within: int) -> tuple[dt.date, dt.date] | None:
         """The cycle whose BC date is closest to `d`, if no more than `within` days
@@ -162,6 +179,9 @@ class TTBCycle(DueAfterDays):
 class AEONCycle(DueOnDayOfNextMonth):
     key, bill_day, due_day = "aeon", 10, 2
     description = "AEON — bill cycle day 10, due day 2 of next month"
+    # Nuta's AEON UnionPay `Alipay Shanghai` ฿2,525.40 of 10 Nov 2026 printed on the
+    # 10 Nov statement (docs/concepts/bill-cycle-patterns.md).
+    cutoff_day_spend_on_closing_statement = True
 
 
 class KBankCycle(DueOnDayOfNextMonth):
@@ -260,6 +280,12 @@ def cycle_for_month(pattern: BillCycle, year: int, month: int) -> tuple[dt.date,
 def active_cycle(card_name: str, today: dt.date | None = None) -> tuple[dt.date, dt.date]:
     """(bill_cycle_date, due_date) for the cycle currently active on the card."""
     return pattern_for_card(card_name).active(today or dt.date.today())
+
+
+def cycle_for_purchase(card_name: str, tx_date: dt.date) -> tuple[dt.date, dt.date]:
+    """(bill_cycle_date, due_date) for the statement likely to bill a purchase made
+    on `tx_date` (see `BillCycle.for_purchase`)."""
+    return pattern_for_card(card_name).for_purchase(tx_date)
 
 
 def most_recent_closed_cycle(card_name: str, today: dt.date | None = None) -> tuple[dt.date, dt.date]:

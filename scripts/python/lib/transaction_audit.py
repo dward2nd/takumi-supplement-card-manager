@@ -13,7 +13,8 @@ of week + Thai-holidays only). For all other issuers the shift is
 identity.
 
 When BC is missing we infer the *expected* BC from the transaction date
-via `bill_cycle.active_cycle`; the user can then decide whether that's
+via `bill_cycle.cycle_for_purchase` (a purchase on the cut-off day goes on
+the next statement); the user can then decide whether that's
 the right cycle (back-fills sometimes belong to a closed older cycle).
 """
 
@@ -55,7 +56,7 @@ def diagnose(
 
     if bc is None and due is None:
         exp_bc, exp_due = (
-            bill_cycle.active_cycle(card_name, transaction_date)
+            bill_cycle.cycle_for_purchase(card_name, transaction_date)
             if transaction_date is not None
             else (None, None)
         )
@@ -66,7 +67,7 @@ def diagnose(
         # Due's month (the next/prev rollover for things like AEON is
         # awkward to invert). Best-effort: use transaction_date if given.
         exp_bc, exp_due = (
-            bill_cycle.active_cycle(card_name, transaction_date)
+            bill_cycle.cycle_for_purchase(card_name, transaction_date)
             if transaction_date is not None
             else (None, None)
         )

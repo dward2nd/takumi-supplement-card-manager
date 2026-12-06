@@ -26,9 +26,11 @@ Input schema:
     "bill_cycle":  "2026-05-29",                    // optional ISO date, applied to
                                                     //   the whole batch; if omitted
                                                     //   (together with due_date),
-                                                    //   inferred from the card's
-                                                    //   bank pattern — see
-                                                    //   lib/bill_cycle.py
+                                                    //   inferred per row from the
+                                                    //   card's bank pattern: today's
+                                                    //   cycle, or the next one for a
+                                                    //   purchase on/after the cut-off
+                                                    //   day — see lib/bill_cycle.py
     "due_date":    "2026-06-15",                    // optional ISO date, paired with
                                                     //   bill_cycle (both or neither)
     "processed":   true,                            // optional, default true
@@ -95,7 +97,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lib import notion_client, promotions
-from lib.bill_cycle import active_cycle
+from lib.bill_cycle import active_cycle, cycle_for_purchase
 from lib.bureau import follow
 from lib.cards import find_card
 from lib.holders import resolve_holder
@@ -110,14 +112,20 @@ def run(spec: dict, *, dry_run: bool = False) -> dict:
     card = find_card(holder.cards_ds, spec["card"])
     card_page_id = card["id"]
 
-    bill_cycle = spec.get("bill_cycle")
-    due_date = spec.get("due_date")
-    if not bill_cycle or not due_date:
-        # Validation guarantees both-or-neither; only the neither path
-        # reaches here. Infer from the card's bank pattern.
-        bc, dd = active_cycle(spec["card"], _dt.date.today())
-        bill_cycle = bc.isoformat()
-        due_date = dd.isoformat()
+    explicit_cycle = (spec.get("bill_cycle"), spec.get("due_date")) if spec.get("bill_cycle") else None
+    today_cycle = None if explicit_cycle else active_cycle(spec["card"], _dt.date.today())
+
+    def row_cycle(tx_date: str) -> tuple[str, str]:
+        """The row's (Bill Cycle Date, Due Date). Explicit in the spec: as given.
+        Inferred (validation guarantees both-or-neither): the cycle accumulating
+        today, or the later one that will bill the purchase, so a purchase made
+        on the cut-off day goes on the next statement (user, 2026-12-06)."""
+        if explicit_cycle:
+            return explicit_cycle
+        bc, dd = max(today_cycle, cycle_for_purchase(spec["card"], _dt.date.fromisoformat(tx_date[:10])))
+        return bc.isoformat(), dd.isoformat()
+
+    cycles = [row_cycle(tx["date"]) for tx in spec["transactions"]]
 
     processed = spec.get("processed", True)
     batch_multiplier = spec.get("multiplier")
@@ -128,7 +136,7 @@ def run(spec: dict, *, dry_run: bool = False) -> dict:
     created: list[dict] = []
     classifications: list[dict] = []
     written: list[follow.Written] = []
-    for tx in spec["transactions"]:
+    for tx, (bill_cycle, due_date) in zip(spec["transactions"], cycles):
         # Per-transaction spec wins over batch defaults wins over auto-classified values.
         tx_multiplier = tx.get("multiplier", batch_multiplier)
         tx_cashback = tx.get("cashback_percent", batch_cashback)
@@ -180,6 +188,7 @@ def run(spec: dict, *, dry_run: bool = False) -> dict:
                 "amount": float(tx["amount"]),
                 "date": tx["date"],
             }
+        entry["bill_cycle"] = bill_cycle
         if classification_info is not None:
             entry["classification"] = classification_info
             classifications.append({"name": tx["name"], **classification_info})
@@ -189,8 +198,9 @@ def run(spec: dict, *, dry_run: bool = False) -> dict:
         "holder": holder.key,
         "card": spec["card"],
         "card_page_id": card_page_id,
-        "bill_cycle": bill_cycle,
-        "due_date": due_date,
+        # One cycle for the batch, as before; None when inference split it.
+        "bill_cycle": cycles[0][0] if len(set(cycles)) == 1 else None,
+        "due_date": cycles[0][1] if len(set(cycles)) == 1 else None,
         "processed": processed,
         "count": len(created),
         "created": created,
@@ -200,8 +210,8 @@ def run(spec: dict, *, dry_run: bool = False) -> dict:
         out["classifications"] = classifications
     if spec.get("sync_promotions", True):
         if dry_run:
-            written = [follow.Written.of(None, holder.key, card_page_id, tx["date"], bill_cycle, name=tx["name"])
-                       for tx in spec["transactions"]]
+            written = [follow.Written.of(None, holder.key, card_page_id, tx["date"], bc, name=tx["name"])
+                       for tx, (bc, _) in zip(spec["transactions"], cycles)]
         out["promotions"] = follow.follow_safely(written, dry_run=dry_run)
     return out
 
