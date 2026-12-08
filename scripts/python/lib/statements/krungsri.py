@@ -231,9 +231,11 @@ _POINTS = re.compile(r"^([\d,]+) \+([\d,]+) -([\d,]+) ([\d,]+)$")
 _FIRST_CHOICE_POINTS = re.compile(
     r"^\+([\d,]+) \+([\d,]+) \+([\d,]+) ([+-][\d,]+) ([+-][\d,]+) ([\d,]+) [\d,]+ [\d,]+$")
 # Central The 1, the line after its The 1 card number (16 digits) and the as-of / expiry
-# dates: `+earned ±adjusted total expiring` (5 Nov 2026: `+15 +0 2,446 2,446`).
+# dates: `+earned ±adjusted total expiring` (5 Nov 2026: `+15 +0 2,446 2,446`), or with
+# special points after the earned ones, `+earned +special ±adjusted total expiring`
+# (5 Dec 2026: `+410 +9 +0 1,477 1,477`; 410 = Σ floor(line / 25) exactly).
 _THE1_NUMBER = re.compile(r"^\d{16}$")
-_THE1_POINTS = re.compile(r"^\+([\d,]+) ([+-][\d,]+) ([\d,]+) [\d,]+$")
+_THE1_POINTS = re.compile(r"^\+([\d,]+) (?:\+([\d,]+) )?([+-][\d,]+) ([\d,]+) [\d,]+$")
 _COINS = re.compile(r"^\+([\d,]+\.\d\d) \+([\d,]+\.\d\d) ([+-][\d,]+\.\d\d) \+([\d,]+\.\d\d) \+[\d,]+\.\d\d [\d,]+$")
 
 
@@ -268,9 +270,9 @@ class KrungsriParser(StatementParser):
             if _THE1_NUMBER.match(ln):
                 for nxt in lines[i + 1:i + 4]:
                     if (m := _THE1_POINTS.match(nxt)):
-                        n = [parse_amount(g.lstrip("+")) for g in m.groups()]
+                        n = [parse_amount(g.lstrip("+")) if g else 0.0 for g in m.groups()]
                         return (RewardSummary(number=number, program="The 1 points", earned=n[0],
-                                              adjusted=n[1], outstanding=n[2]),)
+                                              bonus=n[1], adjusted=n[2], outstanding=n[3]),)
         return ()
 
     def parse_text(self, text: str) -> Statement:
