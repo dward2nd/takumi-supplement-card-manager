@@ -119,7 +119,7 @@ They're dated on the slip and billed on that day's cycle; the Note gives the app
 First pair: 51 points, …0581 → …2310, 2 Nov 2026 02:44, ref 099657559. Earlier transfers (2,000 points …0581 → …5549 and 22 points …1346 → …2310, Sep 2026; [[../promotions/ktc-forever|ktc-forever]]) have no rows: `/sync-points-balance` absorbed them into each card's statement balance.
 
 
-Second pair (2026-11-29): all 2,134 points of KTC UnionPay …1346 to KTC Digital VISA …0581, dated on the 27 Nov statement (date and ref unknown). …0581's +2,635 also holds 552 points of unknown origin; see [[../promotions/ktc-forever#Nov 2026 statements (audited 2026-11-29)]].
+Second pair (2026-11-29): all 2,134 points of KTC UnionPay …1346 to KTC Digital VISA …0581, dated on the 27 Nov statement (date and ref unknown). Third and fourth pairs (2026-12-08): 517 points KTC Mastercard …5549 → …0581 and 35 points KTC JCB …0059 → …0581 (27 Nov), which were the 552 the audit couldn't place in …0581's +2,635. A transfer made on the cut-off day can land in different cycles on the two cards: the JCB's leg is billed on its 27 Dec cycle while …0581's 27 Nov statement already counts it. See [[../promotions/ktc-forever#Nov 2026 statements (audited 2026-11-29)]].
 
 ## Statement balance rows
 
