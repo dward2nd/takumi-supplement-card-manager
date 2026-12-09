@@ -38,7 +38,7 @@ Read on 2026-12-06 from centralthe1card.com's promotion list (`gcspromotion`, it
 
 The month's ฿30 right goes to its first slip of ฿600 or more, first come, first served by `Transaction Datetime`. The (4) credit has no monthly limit, so the class sets the month's cap at ฿30 plus whatever its slips earn under (4). The ฿5,000 campaign-wide cap isn't enforced: the household's B2S slips are far below ฿3,500. The class starts in December 2026, when the household joined. There was no B2S slip of ฿600 or more before then.
 
-First slip: Baiboon's `[บัตรหลัก] CENTRAL-B2S CHIANGMAI TH` ฿784 on 6 Dec 2026, on Takumi's card. It takes December's ฿30 right, and her tracker `B2SN1 ฿30 1—31 Dec` expects ฿30. Takumi receives the credit on his card and pays her share ([[../concepts/promotion-bureau|trackers]]).
+First slip: Baiboon's `[บัตรหลัก] CENTRAL-B2S CHIANGMAI TH` ฿784 on 6 Dec 2026, on Takumi's card. It takes December's ฿30 right, and her tracker `B2SN1 ฿30 1—31 Dec` expects ฿30. The bank credited it on 8 Dec as `CB B2S PROMOTION 1DEC26-31DEC26` −฿30 on Takumi's card. Since it is hers, it sits on her ledger as `[บัตรหลัก] CB B2S PROMOTION 1DEC26-31DEC26` (user, 2026-12-09), linked to her tracker through `Slip Transaction`; the tracker ticks once the month ends ([[../concepts/promotion-bureau|trackers]]).
 
 ## Compared with OFMN
 
