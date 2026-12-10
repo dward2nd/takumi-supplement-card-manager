@@ -34,7 +34,7 @@ All five run 1 Oct 2026 – 28 Feb 2027. Each campaign cap is 5 × the monthly o
   - Krungsri JCB: Takumi ฿1,804.58 + Baiboon `[บัตรหลัก]` ฿1,195.42;
   - Central The 1: Takumi ฿1,187.42 + Baiboon `[บัตรหลัก]` ฿786.58.
 
-  The Bureau reads each pair as one slip ([[../concepts/promotion-bureau#Who gets how much: first come, first served|shared slips]]). So `2026M12 — UNQ Krungsri JCB cb ฿150–800` pays ฿150: Takumi ฿90.23 and Baiboon ฿59.77, each with a tracker.
+  The Bureau reads each pair as one slip ([[../concepts/promotion-bureau#Who gets how much: first come, first served|shared slips]]). So `2026M12 — UNQ Krungsri JCB cb ฿150–800` pays ฿150: Takumi ฿90.23 and Baiboon ฿59.77, each with a tracker. **Credited 9 Dec 2026**, five days after the slip, as `CB21_FASHION UNIQLO 01OCT26-28FEB27` −฿150 on Takumi's Krungsri JCB (user, 2026-12-11). It's booked as Takumi's −฿90.23 plus Baiboon's `[บัตรหลัก] CB21_FASHION UNIQLO 01OCT26-28FEB27` −฿59.77, the same split as the slip. Both are linked to their December trackers, which tick once the month ends.
 - **Lotus's SMP1 names UNIQLO** in its fashion category (not registered), and the household's First Choice NW4 counts fashion; neither is a UNIQLO campaign.
 - **The Chiang Mai stores** (Central Chiangmai, ex-Festival, and Central Chiangmai Airport) are mall units with their own rooms, not counters inside a department store, so UNO's department-store exclusion shouldn't bite there (a reading; UOB publishes no list). UNIQLO takes only Visa, Mastercard and JCB, so no UnionPay card or wallet route applies ([[../catalogues/2026-10/uniqlo]]).
 
