@@ -61,6 +61,8 @@ That makes ฿6,749 pooled, so ฿3,251 more reaches the first ฿200.
 
 The ฿371 past ฿10,000 (UNIQLO's last ฿131 and DAISO's ฿240) counts toward the second ฿200 at ฿20,000. Shares: Takumi ฿52.03, Baiboon ฿17.59, Nuta ฿130.38. Only the day the step ends needs times, and the UNIQLO and DAISO rows carry theirs in `Transaction Datetime`. Takumi registered by 22 Nov. The card has no spend from 16 to 21 Nov, so the exact date costs nothing. The `[คะแนนพิเศษ]` ฿0 rows are not purchases and aren't linked.
 
+**The second ฿200, and with it the ฿400 cap, was reached on 10 Dec 2026 by one ฿7,175 slip at `CELLULAR CHIANGMAI TH`**, shared by Takumi (฿175) and Baiboon (`[บัตรหลัก]` ฿7,000). The pool stood at ฿15,427.17 before it, so its first ฿4,572.83 completes the step. The user asked for that slice to be shared pro rata by contribution (2026-12-10). Both rows are dated 10 Dec with no time, so the Bureau treats them as one same-time group and does exactly that: Takumi ฿111.53 (฿2.23), Baiboon ฿4,461.30 (฿89.23). The last ฿2,602.17 of the slip earns nothing, so neither row carries a `% cb`; every earlier row is now fully paid at 2%. Final shares: Takumi ฿99.28, Baiboon ฿170.34, Nuta ฿130.38 (฿400). Any other Central The 1 purchase dated 10 Dec needs a time against the slip's, or it joins the pro-rata group. From here to 15 Jan 2027 the card earns nothing more from this campaign.
+
 ## Changes from NW4 and GWSE
 
 Compared on 2026-11-26 with First Choice [[first-choice-2026h2|NW4]] (the Krungsri group's own ฿200-per-฿10,000 ladder) and with **GWSE**, the Central The 1 card's own one-off threshold (+฿300 at ฿50,000 at GO Wholesale, 14 Oct – 24 Nov; [[../catalogues/2026-11/the1|The 1 research]] §3.1):
