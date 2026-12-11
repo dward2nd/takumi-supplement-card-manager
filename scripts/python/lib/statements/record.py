@@ -49,7 +49,7 @@ from .. import notion_blocks as nb
 from ..bill_cycle import PatternNotFoundError, cycle_for_month, pattern_for_card
 from ..bill_draft import DRAFT_PREFIX, existing_bill
 from ..cards import CardNotFoundError, find_card
-from ..bills import STATEMENT_PDF, card_relation
+from ..bills import DUE_DATE, STATEMENT_PDF, card_relation, due_date_property
 from ..icons.bills import bill_icon
 from .. import holders
 from ..bureau import follow
@@ -387,6 +387,7 @@ def record(statement: Statement, *, pdf: str | Path | None = None, dry_run: bool
                 "Card": card_relation(takumi_card),
                 "วันตัดรอบบิล": {"date": {"start": statement.statement_date}},
                 "ยอดชำระ": {"number": plan.total},
+                DUE_DATE: due_date_property(printed.due_date),
                 "จ่ายแล้ว": {"checkbox": False},
                 "Note": {"rich_text": nb.text(bill_note(statement, plan, printed))},
             })
@@ -401,10 +402,14 @@ def record(statement: Statement, *, pdf: str | Path | None = None, dry_run: bool
             notion_client.update_page_properties(bill["id"], {
                 "title": {"title": [{"text": {"content": final_title}}]},
                 "ยอดชำระ": {"number": plan.total},
+                DUE_DATE: due_date_property(printed.due_date),
                 "Note": {"rich_text": nb.text(bill_note(statement, plan, printed))},
             }, icon=bill_icon(final_title))
             counts["bills_completed"] += 1
             entry["bill"] = {"status": "draft completed", "id": bill["id"], "ยอดชำระ": plan.total, **estimate}
+        elif "properties" in bill and not ((bill["properties"].get(DUE_DATE) or {}).get("date") or {}).get("start"):
+            # A final bill from before the column existed (2026-12-11): fill in the printed due date.
+            notion_client.update_page_properties(bill["id"], {DUE_DATE: due_date_property(printed.due_date)})
         if pdf is not None:
             names = {f.get("name") for f in bill["properties"].get(STATEMENT_PDF, {}).get("files", [])} if "properties" in bill else set()
             if Path(pdf).name not in names:

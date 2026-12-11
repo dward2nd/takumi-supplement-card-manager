@@ -96,9 +96,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lib import installments, notion_client, notion_files, payments
 from lib import notion_blocks as nb
-from lib.bill_draft import DRAFT_PREFIX, draft_bill, draft_statement_bill, reestimate_primary_bill
+from lib.bill_draft import (DRAFT_PREFIX, draft_bill, draft_statement_bill, primary_ledger_due_date,
+                            reestimate_primary_bill)
 from lib.icons.bills import bill_icon
-from lib.bills import STATEMENT_PDF, BillNotFoundError, explain_cycle, find_bill
+from lib import card_repo
+from lib.bills import (DUE_DATE, STATEMENT_PDF, BillNotFoundError, due_date_property, explain_cycle, find_bill,
+                       ledger_due_date)
+from lib.statements import printed_due_date
 from lib.ledger import amount_due, cycle_rows, is_bill_payment_row, title_text
 from lib.cards import CardNotFoundError, find_card
 from lib.holders import HOLDERS, resolve_holder
@@ -210,8 +214,8 @@ def _in_progress_for(holder_key: str | None, card_name: str | None) -> list[dict
 
 def _refresh_from_transactions(
     holder_key: str, card_name: str, bill_cycle: str
-) -> tuple[float, int, str | None] | None:
-    """Recompute (total, tx_count, auto_note) from the cycle's transactions.
+) -> tuple[float, int, str | None, str] | None:
+    """Recompute (total, tx_count, auto_note, due date) from the cycle's transactions.
 
     Returns None when the (holder, card, bill_cycle) trio can't resolve a
     card page (e.g. user passed only `id`). Otherwise scans every row on
@@ -233,7 +237,7 @@ def _refresh_from_transactions(
     # payments included.
     total = amount_due(projected)
     note = explain_cycle(projected)
-    return total, len(projected), note
+    return total, len(projected), note, ledger_due_date(projected, card_name, bill_cycle)
 
 
 def _collect_files(spec: dict, single_key: str, plural_key: str) -> list[str]:
@@ -299,6 +303,14 @@ def run(spec: dict, *, dry_run: bool = False) -> dict:
             raise ValueError("properties escape-hatch must be an object")
         simple_props.update(raw)
         actions.extend(k for k in raw if k not in actions)
+
+    # `วันครบกำหนดชำระ` (user, 2026-12-11): an explicit `due_date` wins; else the
+    # statement attached in this call gives the printed date; else a draft's
+    # refresh gives the ledger's (both below).
+    due_date_explicit = spec.get("due_date")
+    if due_date_explicit is not None:
+        simple_props[DUE_DATE] = due_date_property(str(due_date_explicit))
+        actions.append(DUE_DATE)
 
     resolvable = bool(holder_key and card and bill_cycle)
 
@@ -370,6 +382,10 @@ def run(spec: dict, *, dry_run: bool = False) -> dict:
             actions.append("Note (auto)")
         refreshed = {"ยอดชำระ": est.total, "split": est.split, "tx_count": est.lines,
                      "auto_note": est.note()}
+        if due_date_explicit is None:
+            refreshed[DUE_DATE] = primary_ledger_due_date(card, bill_cycle)
+            simple_props[DUE_DATE] = due_date_property(refreshed[DUE_DATE])
+            actions.append(f"{DUE_DATE} (ledger)")
     elif refresh:
         if not (holder_key and card and bill_cycle):
             raise ValueError(
@@ -383,15 +399,32 @@ def run(spec: dict, *, dry_run: bool = False) -> dict:
                 f"refresh_from_transactions: could not resolve "
                 f"holder={holder_key!r}/card={card!r}/cycle={bill_cycle!r}"
             )
-        total, tx_count, auto_note = rf
+        total, tx_count, auto_note, ledger_due = rf
         simple_props["ยอดชำระ"] = {"number": total}
         actions.append("ยอดชำระ (refreshed)")
+        if due_date_explicit is None and _current_title(page_id).startswith(DRAFT_PREFIX):
+            simple_props[DUE_DATE] = due_date_property(ledger_due)
+            actions.append(f"{DUE_DATE} (ledger)")
         # Auto-generated Note loses to a user-supplied `note` — that's already
         # in simple_props from the earlier branch; only fill in when blank.
         if auto_note and "Note" not in simple_props:
             simple_props["Note"] = {"rich_text": nb.text(auto_note)}
             actions.append("Note (auto)")
-        refreshed = {"ยอดชำระ": total, "tx_count": tx_count, "auto_note": auto_note}
+        refreshed = {"ยอดชำระ": total, "tx_count": tx_count, "auto_note": auto_note, DUE_DATE: ledger_due}
+
+    # A statement attached in this call: its printed due date is the bill's.
+    due_date_note: str | None = None
+    if statements and due_date_explicit is None and card:
+        repo = card_repo.get(card)
+        try:
+            if repo is None:
+                raise ValueError(f"no card repository for {card!r}")
+            printed = printed_due_date(statements[0], repo.issuer)
+            simple_props[DUE_DATE] = due_date_property(printed)
+            actions[:] = [a for a in actions if a != f"{DUE_DATE} (ledger)"] + [f"{DUE_DATE} (statement)"]
+        except Exception as e:   # no parser for the issuer (ttb …), or an unreadable PDF
+            due_date_note = (f"{DUE_DATE} not read from the statement ({e}); pass `due_date` "
+                             f"with the printed date")
 
     # Evidence-gated auto-paid (see `auto_close` above). Skipped when the spec
     # sets `paid` explicitly — the caller's choice wins.
@@ -585,6 +618,8 @@ def run(spec: dict, *, dry_run: bool = False) -> dict:
         out["auto_paid"] = auto_paid
     if payment is not None:
         out["payment"] = payment
+    if due_date_note:
+        out["warnings"] = [due_date_note]
     return out
 
 

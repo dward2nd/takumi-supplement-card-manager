@@ -68,6 +68,12 @@ def load_pdf(path: str | Path, issuer: str) -> Statement:
     return parser.parse(read_pdf(path, parser.issuer))
 
 
+def printed_due_date(path: str | Path, card_issuer: str) -> str:
+    """The due date printed on a statement PDF (before any mapping onto the card's
+    cycle), for a Bills row's `วันครบกำหนดชำระ`. Raises when the issuer has no parser."""
+    return load_card_pdf(path, card_issuer)[0].due_date
+
+
 def load_card_pdf(path: str | Path, card_issuer: str) -> tuple[Statement, StatementParser]:
     """Parse a PDF knowing only the card repository's issuer: the parser whose
     signature the text carries — the most specific class when several do

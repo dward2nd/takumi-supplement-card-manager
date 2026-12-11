@@ -33,6 +33,34 @@ CARD = "Card"
 OLD_CARD_SELECT = "Card (old select)"
 # A bill not yet final: drafted from transactions, or a placeholder awaiting the statement.
 DRAFT_PREFIX = "[DRAFT] "
+# The bill's due date (user, 2026-12-11): a draft's comes from the ledger (`ledger_due_date`),
+# a final bill's is the one printed on the statement (`lib.statements.printed_due_date`).
+DUE_DATE = "วันครบกำหนดชำระ"
+
+
+def due_date_property(iso: str | None) -> dict:
+    """The `วันครบกำหนดชำระ` property value for an ISO date (None clears it)."""
+    return {"date": {"start": iso[:10]} if iso else None}
+
+
+def ledger_due_date(rows: list[dict], card_name: str, bill_cycle: str) -> str:
+    """The cycle's due date as the ledger records it: the `Due Date` most of the
+    cycle's rows carry (projected rows or raw pages), else the card's bank pattern."""
+    from collections import Counter
+    import datetime as _dt
+    from .bill_cycle import due_date_for
+
+    def due(r: dict) -> str | None:
+        if "properties" in r:
+            d = ((r["properties"].get("Due Date") or {}).get("date") or {}).get("start")
+        else:
+            d = r.get("due_date")
+        return d[:10] if d else None
+
+    counts = Counter(d for r in rows if (d := due(r)))
+    if counts:
+        return counts.most_common(1)[0][0]
+    return due_date_for(card_name, _dt.date.fromisoformat(bill_cycle)).isoformat()
 from .holders import Holder
 
 

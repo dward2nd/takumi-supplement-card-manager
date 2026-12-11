@@ -23,6 +23,7 @@ Schema is identical to [[baiboon-bills]], except that `Card` relates to Nuta's o
 | `Card`              | relation → [[nuta-cards]] | One-way (no back-link column on Cards). A relation since 2026-09-30; before that a SELECT. See [[../concepts/known-divergences]] #1. |
 | `Card (old select)` | select   | **Legacy.** The former `Card` SELECT, renamed and kept so existing views grouped/filtered by it still work. To be deleted once the views move to the relation. Scripts ignore it. |
 | `วันตัดรอบบิล`        | date     |  |
+| `วันครบกำหนดชำระ`     | date     | Due date: the ledger's on a draft, the statement's on a final bill (2026-12-11; see [[baiboon-bills#Due date]]). |
 | `ยอดชำระ`            | number (baht) |  |
 | `จ่ายแล้ว`            | checkbox |  |
 | `ใบแจ้งยอด (PDF)`     | files    |  |

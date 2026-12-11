@@ -21,11 +21,20 @@ One row per monthly **statement** issued by a card for Baiboon's spending. This 
 | `Card`              | relation → [[baiboon-cards]] | One-way (no back-link column on Cards). The card this bill is for. A relation since 2026-09-30; before that a SELECT. See [[../concepts/known-divergences]] #1. |
 | `Card (old select)` | select   | **Legacy.** The SELECT that `Card` used to be, renamed and kept so existing views grouped/filtered by it still work. To be deleted once the views move to the relation. Scripts ignore it. |
 | `วันตัดรอบบิล`        | date     | Statement cut-off date |
+| `วันครบกำหนดชำระ`     | date     | Due date (added 2026-12-11). A `[DRAFT]` bill's comes from the ledger: the `Due Date` its cycle's rows carry, else the card's bank pattern. A final bill's is the one printed on the statement. See [[#Due date]]. |
 | `ยอดชำระ`            | number (baht) | Total amount due on the statement |
 | `จ่ายแล้ว`            | checkbox | Whether the bill has been paid |
 | `ใบแจ้งยอด (PDF)`     | files    | Attached PDF statement(s) |
 | `หลักฐานการชำระ`      | files    | Payment evidence (transfer slips, screenshots) |
 | `Note`              | text     |  |
+
+### Due date
+
+`วันครบกำหนดชำระ` (due date) was added to all three Bills DBs on 2026-12-11, at the user's request: "For draft bills, they are derived from the ledger. For the finalized bills, they are the one on the statements."
+
+- **Drafts.** `/prepare-bill` writes the `Due Date` most of the cycle's rows carry (`lib.bills.ledger_due_date`), or the card's bank pattern when the cycle has no rows. Takumi's drafts read his own rows first, then the friends' (`lib.bill_draft.primary_ledger_due_date`). `/update-bill`'s `refresh_from_transactions` re-derives it on a draft.
+- **Final bills.** The date printed on the statement, before any paper-shift mapping (`lib.statements.printed_due_date`). `/update-bill` reads it from a statement PDF attached in the same call, and `/record-statement` writes it on Takumi's bill. A statement the scripts can't read (ttb has no parser) leaves the field to an explicit `due_date`, and the response warns.
+- **By hand.** `/update-bill` takes `due_date` and it wins over both.
 
 ### One transfer, several bills; Takumi paying ahead
 

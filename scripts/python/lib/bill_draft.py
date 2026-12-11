@@ -28,7 +28,8 @@ from . import notion_blocks as nb
 from .bill_cycle import (PatternNotFoundError, active_cycle, cycle_for_month, due_date_for,
                          most_recent_closed_cycle, pattern_for_card)
 from .bill_estimate import BillEstimateError, estimate, previous_bill_warning
-from .bills import DRAFT_PREFIX, bills_for, card_relation, explain_cycle, require_bills_ds
+from .bills import (DRAFT_PREFIX, DUE_DATE, bills_for, card_relation, due_date_property, explain_cycle,
+                    ledger_due_date, require_bills_ds)
 from .cards import CardAmbiguousError, CardNotFoundError, card_title_text, card_titles_by_id, find_card
 from .holders import HOLDERS, resolve_holder
 from .ledger import PRIMARY_PREFIX, amount_due, cycle_pages, cycle_rows, title_text
@@ -85,6 +86,17 @@ def _on_pattern(card: str, bill_cycle: str) -> None:
         raise BillDraftError(str(e)) from e
     if not on_pattern:
         raise BillDraftError(f"{bill_cycle} isn't a cycle date of {card!r}'s bank pattern")
+
+
+def primary_ledger_due_date(card: str, bill_cycle: str) -> str:
+    """A statement-driven bill's due date before its statement: the `Due Date` on the
+    primary's rows for the card's cycle, else on the friends' rows, else the card's pattern."""
+    primary = [h for h in HOLDERS.values() if h.statement_bills]
+    for group in (primary, [h for h in HOLDERS.values() if not h.statement_bills]):
+        rows = [r for h in group if h.transactions_ds for r in _cycle_rows_by_name(h, card, bill_cycle)]
+        if rows:
+            return ledger_due_date(rows, card, bill_cycle)
+    return ledger_due_date([], card, bill_cycle)
 
 
 def _primary_estimate(bills_ds: str, card_page: dict, bill_cycle: str, unmonitored: float | None):
@@ -144,8 +156,9 @@ def draft_primary_bill(spec: dict, *, dry_run: bool = False) -> dict:
         raise BillDraftError(f"no statement lines for {name} cycle {bill_cycle} in any ledger — nothing to bill")
 
     title = f"{DRAFT_PREFIX}{name} {bill_cycle[:7]}"
+    due = primary_ledger_due_date(name, bill_cycle)
     out = {"holder": holder.key, "card": name, "bill_cycle": bill_cycle, "title": title,
-           "ยอดชำระ": est.total, "split": est.split, "tx_count": est.lines, "note": est.note()}
+           "ยอดชำระ": est.total, DUE_DATE: due, "split": est.split, "tx_count": est.lines, "note": est.note()}
     if est.warnings:
         out["warnings"] = est.warnings
     if dry_run:
@@ -155,6 +168,7 @@ def draft_primary_bill(spec: dict, *, dry_run: bool = False) -> dict:
         "Card": card_relation(card_page["id"]),
         "วันตัดรอบบิล": {"date": {"start": bill_cycle}},
         "ยอดชำระ": {"number": est.total},
+        DUE_DATE: due_date_property(due),
         "จ่ายแล้ว": {"checkbox": False},
         "Note": {"rich_text": nb.text(est.note())},
     })
@@ -187,14 +201,16 @@ def draft_statement_bill(holder, card: str, bill_cycle: str, *, dry_run: bool = 
     title = f"{DRAFT_PREFIX}{name} {bill_cycle[:7]}"
     note = ("Drafted from the payment slip before the statement arrived. "
             "ยอดชำระ and the split come from the statement (/record-statement completes this row).")
+    due = primary_ledger_due_date(name, bill_cycle)
     out = {"holder": holder.key, "card": name, "bill_cycle": bill_cycle, "title": title,
-           "statement_pending": True}
+           DUE_DATE: due, "statement_pending": True}
     if dry_run:
         return {**out, "id": None, "dry_run": True}
     page = notion_client.create_page(ds, {
         "title": {"title": [{"text": {"content": title}}]},
         "Card": card_relation(card_page["id"]),
         "วันตัดรอบบิล": {"date": {"start": bill_cycle}},
+        DUE_DATE: due_date_property(due),
         "จ่ายแล้ว": {"checkbox": False},
         "Note": {"rich_text": nb.text(note)},
     })
@@ -325,11 +341,13 @@ def draft_bill(spec: dict, *, dry_run: bool = False) -> dict:
         projected = [project_transaction(r) for r in rows]
         auto_note = explain_cycle(projected)
 
+    due = ledger_due_date(rows, card_name, bill_cycle)
     properties = {
         "title": {"title": [{"text": {"content": title}}]},
         "Card": card_relation(card["id"]),
         "วันตัดรอบบิล": {"date": {"start": bill_cycle}},
         "ยอดชำระ": {"number": total},
+        DUE_DATE: due_date_property(due),
         "จ่ายแล้ว": {"checkbox": False},
     }
     if auto_note:
@@ -346,6 +364,7 @@ def draft_bill(spec: dict, *, dry_run: bool = False) -> dict:
         "bill_cycle": bill_cycle,
         "title": title,
         "ยอดชำระ": total,
+        DUE_DATE: due,
         "tx_count": tx_count,
     })
     if installments_summary is not None:
