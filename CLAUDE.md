@@ -52,26 +52,7 @@ All fourteen databases are shared as of 2026-09-30 (Takumi's Bills DB joined 202
 
 ### The fourteen databases
 
-All under parent page **Personal Monetary Policy** (`b1989406427a4fb7b4c5ec1805bdbed8`):
-
-| Owner   | Role         | Collection ID                              |
-|---------|--------------|--------------------------------------------|
-| Takumi  | Cards        | `1aacb755-f0f1-818a-a284-000b17d155de`     |
-| Takumi  | Transactions | `1aacb755-f0f1-81dc-8e9f-000b20891025`     |
-| Takumi  | Bills        | `63dcb755-f0f1-83df-aaa8-871bb9069dae`     |
-| Baiboon | Cards        | `99bb5ba6-79b1-47e2-9b8f-fa3102d5b294`     |
-| Baiboon | Transactions | `181cb755-f0f1-8167-b5b6-000bc6d47469`     |
-| Baiboon | Bills        | `192cb755-f0f1-8064-9075-000be05ba72d`     |
-| Nuta    | Cards        | `2a1cb755-f0f1-8188-9b00-000b5fa448b8`     |
-| Nuta    | Transactions | `2a1cb755-f0f1-8110-9795-000bf7d48b4f`     |
-| Nuta    | Bills        | `2a1cb755-f0f1-8193-982d-000bd4e3156c`     |
-| Takumi  | Cashback tracker | `96bcb755-f0f1-83ef-a5b9-079f9ba3ae98` |
-| Baiboon | Cashback tracker | `374cb755-f0f1-80b2-97cc-000b0105e43e` |
-| Nuta    | Cashback tracker | `2e4cb755-f0f1-838a-9317-877c67577916` |
-| (all)   | Promotion Bureau | `3e7cb755-f0f1-80f0-8c78-000b1d9f44cb` |
-| (all)   | Promotion Catalogues | `3ebcb755-f0f1-80d5-a580-000bf9448d23` |
-
-These IDs are data source IDs for the 2025-09-03 API: `GET /v1/data_sources/{id}` for the schema (formula bodies included, inline as `expression`), `POST /v1/data_sources/{id}/query` for rows. `lib/holders.py` mirrors this table — edit both together.
+All under parent page **Personal Monetary Policy** (`b1989406427a4fb7b4c5ec1805bdbed8`): per holder Cards, Transactions, Bills and a cashback tracker, plus the shared Promotion Bureau and Promotion Catalogues. Their IDs live in `scripts/python/lib/holders.py`; they are data source IDs for the 2025-09-03 API: `GET /v1/data_sources/{id}` for the schema (formula bodies included, inline as `expression`), `POST /v1/data_sources/{id}/query` for rows.
 
 Notable schema quirks worth knowing before you touch the data:
 
@@ -96,42 +77,6 @@ Since 2026-10-06 Claude also runs in Anthropic's cloud, not only on Takumi's Mac
 - **Network.** The default cloud policy is an allowlist (Notion API and file storage, PyPI, npm, GitHub) that denies bank and merchant sites, Wikimedia Commons, r.jina.ai and wsrv.nl. Takumi widened *Network access* on 2026-10-06, so bank sites, Wikimedia and r.jina.ai answer; archive.org resets the connection. If a host is denied again (curl prints `000`), name it to the user; they change *Network access* in the environment's settings.
 - **Mac-only skills.** `/show-poc` opens Chrome on macOS: here, screenshot the POC with Playwright's Chromium (`/opt/pw-browsers`) and send the image instead. Don't run `/release` here: it tags and pushes the current branch, which is the session's `claude/…` branch, not `main`.
 - **Linux tools.** `timeout` exists, `sips` doesn't (use ImageMagick's `convert`), and catalogue covers fall back from Sukhumvit Set to the Loma Thai font (`lib/catalogue/cover.py`), so they look a little different from Mac-rendered ones.
-
-## Repo layout
-
-```
-.
-├── .claude/                 # skills + settings.json (env, cloud SessionStart hook)
-├── CLAUDE.md                # this file
-├── README.md
-├── docs/                    # Obsidian-native knowledge vault (open this folder as a vault)
-│   ├── index.md             # MOC / entry point
-│   ├── people/              # one note per cardholder
-│   ├── databases/           # one note per Notion database (the three cashback trackers share one)
-│   ├── concepts/            # cross-cutting concepts (multipliers, billing cycle, etc.)
-│   ├── cards/               # stub list now; individual notes promoted lazily
-│   ├── formulas/            # Notion formula decodings
-│   └── future-app/          # phase-2 target: product-shape.md (canonical) + data-model + migration
-└── scripts/                 # sandboxed deterministic automation
-    ├── install_pkgs.sh      # cloud SessionStart hook (no-op on the Mac)
-    ├── typescript/          # Bun runtime
-    └── python/              # uv runtime
-```
-
-## Scripts sandbox
-
-`scripts/` is allowed for **reusable, deterministic, idempotent** automation against the Notion HTTP API — the kind of unit task an agent might invoke. Organized **by language**, not by script name:
-
-- `scripts/typescript/` — runtime: **Bun** (latest stable). One shared `package.json` for all TS scripts. Init with `bun init -y` only when the first TS script is written.
-- `scripts/python/` — runtime: **uv** (latest stable, current Python). One shared `pyproject.toml` + `uv.lock`. Init with `uv init` only when the first Python script is written.
-
-Rules:
-
-1. **Never** place a dependency manifest at the repo root.
-2. Each language folder has exactly one manifest, shared across all scripts in that language.
-3. Scripts target the Notion HTTP API directly (the MCP server is a Claude-side integration, not importable by standalone scripts).
-4. Isolate Notion access in one client module per language. Python: `scripts/python/lib/notion_client.py`. If TypeScript is ever introduced, mirror the pattern under `scripts/typescript/lib/`. Business logic must remain portable to the future app.
-5. Mark each script's header with a one-line declaration of what it does and that it is deterministic + idempotent.
 
 ## Working conventions
 

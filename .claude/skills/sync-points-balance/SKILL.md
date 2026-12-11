@@ -1,6 +1,7 @@
 ---
 name: sync-points-balance
-description: Set each card's running points balance (`คะแนนสะสม`) to the outstanding points its latest bank statement prints — statement total = Takumi's points + his friends' points — by writing one `[ปรับคะแนน] ยอดคะแนนคงเหลือตามใบแจ้งยอด <BC>` row per card per statement on the account holder's ledger. Idempotent: a re-run updates the row in place. Covers UOB, KBank, KTC, Krungsri, CardX and Lotus's coins (fractions kept, since 2026-10-05). Use when the user says "adjust my points to the statements", "bring the points balances up to date", "set every card's points to the bank's figure", or after /record-statement when /audit-rewards shows a balance the ledger doesn't hold.
+description: >-
+  Set each card's running points balance (`คะแนนสะสม`) to the outstanding points its latest bank statement prints — statement total = Takumi's points + his friends' points — by writing one `[ปรับคะแนน] ยอดคะแนนคงเหลือตามใบแจ้งยอด <BC>` row per card per statement on the account holder's ledger. Idempotent: a re-run updates the row in place. Covers UOB, KBank, KTC, Krungsri, CardX and Lotus's coins (fractions kept, since 2026-10-05). Use when the user says "adjust my points to the statements", "bring the points balances up to date", "set every card's points to the bank's figure", or after /record-statement when /audit-rewards shows a balance the ledger doesn't hold.
 ---
 
 # sync-points-balance
@@ -64,7 +65,7 @@ For each printed points summary, one row on the **account holder's** ledger:
 - `unmapped`: the card number isn't in any card YAML's `statement_numbers`. Add it first.
 - `no-outstanding`: the summary prints no balance.
 
-Statements that print no points (AEON, First Choice, Central The 1) produce no accounts. Neither do issuers with no parser (ttb, Grab, Shopee).
+First Choice, Central The 1 and AEON print points too; their readers date from 2026-11-29 (the box's headings don't extract, so it is read by shape). Issuers with no parser (ttb, Grab, Shopee) produce no accounts. **Don't write AEON World Mastercard's row** until AEON explains the 10 Nov 2026 statement's −526 (user is asking AEON, 2026-11-29), nor AEON Rabbit's (Takumi adjusts it by hand).
 
 ## Relations
 

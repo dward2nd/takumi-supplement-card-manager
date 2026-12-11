@@ -1,6 +1,7 @@
 ---
 name: fetch-transactions
-description: Query a cardholder's Notion Transactions database with structured conditions (card, date range, amount, merchant substring, flags) and return matched rows. Optionally aggregate with `summary: true` to get count / Σ ยอดชำระ / Σ cashback. Use when the user asks "what are the recent / last N / biggest / unpaid / etc. transactions on …" or aggregate questions like "total spend at <merchant> this cycle" or "cumulative cashback this cycle". Read-only.
+description: >-
+  Query a cardholder's Notion Transactions database with structured conditions (card, date range, amount, merchant substring, flags) and return matched rows. Optionally aggregate with `summary: true` to get count / Σ ยอดชำระ / Σ cashback. Use when the user asks "what are the recent / last N / biggest / unpaid / etc. transactions on …" or aggregate questions like "total spend at <merchant> this cycle" or "cumulative cashback this cycle". Read-only.
 ---
 
 # fetch-transactions

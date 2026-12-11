@@ -2,7 +2,7 @@
 
 deterministic + idempotent — safe to re-run.
 
-Source of truth for these IDs is /CLAUDE.md. If you edit one, edit both.
+This module is the source of truth for these IDs.
 Takumi (เว็บ) is the primary card holder; Baiboon (ใบบุญ) and Nuta (นุตา)
 are supplement holders. Each has their own Cards and Transactions data
 sources, and a Bills data source. Takumi is a `PrimaryHolder` — his Bills
