@@ -19,9 +19,9 @@ the exception (`cutoff_day_spend_on_closing_statement`).
 
 UOB's two dates are computed independently from the nominal day 25:
 - the bill cycle shifts *earlier* to the closest preceding workday;
-- the due date, from the cycle closing in Jan 2027 on, is the 18th of the
+- the due date, from the cycle closing in Dec 2026 on, is the 18th of the
   next month moved to the nearest workday (user, 2026-12-11, from two years
-  of printed due dates). Cycles up to Dec 2026 keep the old rule (day 25 + 20,
+  of printed due dates). Cycles up to Nov 2026 keep the old rule (day 25 + 20,
   shifted *later* to the closest following workday), which their ledger rows
   were written with.
 """
@@ -233,7 +233,8 @@ class UOBCycle(BillCycle):
     The due date is the 18th of the next month, moved to the nearest workday (user,
     2026-12-11). That matches 17 of the 22 due dates printed Feb 2025 – Nov 2026; the
     other five were 1–3 days off (16 Jun 2025, 16 Jan / 17 Feb / 19 May / 17 Nov 2026).
-    Cycles closing up to Dec 2026 keep the old rule, nominal day 25 + 20 days pulled
+    The 25 Dec 2026 cycle's rows were moved to it the same day. Cycles closing up to
+    Nov 2026 keep the old rule, nominal day 25 + 20 days pulled
     *later* off a non-workday, because their ledger rows carry it and
     `/audit-transaction-dates` checks them against it.
     """
@@ -241,10 +242,10 @@ class UOBCycle(BillCycle):
     key, bill_day = "uob", 25
     due_day = 18
     old_due_days = 20
-    due_day_from = (2027, 1)   # the first cycle (year, month) on the 18th rule
+    due_day_from = (2026, 12)  # the first cycle (year, month) on the 18th rule
     description = ("UOB — bill cycle day 25 (shift earlier on weekend/Thai holiday), "
                    "due the 18th of next month, moved to the nearest workday "
-                   "(cycles to Dec 2026: +20 days, shifted later)")
+                   "(cycles to Nov 2026: +20 days, shifted later)")
 
     def bill_cycle_shift(self, d: dt.date) -> dt.date:
         while not _is_workday(d):

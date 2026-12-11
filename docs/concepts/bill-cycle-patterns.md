@@ -41,7 +41,7 @@ For UOB this comparison uses the *shifted* bill-cycle date (see UOB below), not 
 | SPayLater                 | day **15**      | bill cycle **+ 10 days**          | consistent, no shifts          |
 | Grab                      | day **1**       | bill cycle **+ 6 days** (⇒ day 7) | Takumi-only; labelled a day *after* the bank's cut — see below |
 | Bangkok Bank (BBL)        | day **10**      | bill cycle **+ 15 days** (⇒ day 25) | user, 2026-11-26, before the first statement; shifts unknown |
-| UOB                       | day **25**      | the **18th** of next month (cycles from Jan 2027; before: bill cycle **+ 20 days**) | see *UOB exceptions* below     |
+| UOB                       | day **25**      | the **18th** of next month (cycles from Dec 2026; before: bill cycle **+ 20 days**) | see *UOB exceptions* below     |
 
 ### Card → pattern mapping (by name prefix, case-insensitive)
 
@@ -103,8 +103,8 @@ The nominal cycle is **day 25**. If it falls on a Saturday, Sunday or Thai publi
 
 The due date has two rules, by the cycle's month (user, 2026-12-11: "you should since you are quite confident with the pattern"):
 
-- **Cycles from January 2027 on: the 18th of the next month**, moved to the **nearest** workday when it isn't one, the earlier on a tie. So a Saturday 18th becomes Friday the 17th, and a Sunday 18th Monday the 19th. This is what UOB printed on 17 of the 22 statements from Feb 2025 to Nov 2026 (see below). The open cycle when the rule changed, 25 Dec 2026, keeps the old rule (due 14 Jan 2027), because its 90 rows were already written with it.
-- **Cycles up to December 2026: nominal day 25 + 20 days** (day 14 or 15 of the next month), shifted **later** to the closest following workday. The ledger rows of those cycles carry this date, and `/audit-transaction-dates` checks them against it.
+- **Cycles from December 2026 on: the 18th of the next month**, moved to the **nearest** workday when it isn't one, the earlier on a tie. So a Saturday 18th becomes Friday the 17th, and a Sunday 18th Monday the 19th. This is what UOB printed on 17 of the 22 statements from Feb 2025 to Nov 2026 (see below). The cycle open when the rule changed, 25 Dec 2026, takes it too: its 90 rows across the three ledgers were moved from 14 Jan to 18 Jan 2027 on 2026-12-11, at the user's request.
+- **Cycles up to November 2026: nominal day 25 + 20 days** (day 14 or 15 of the next month), shifted **later** to the closest following workday. The ledger rows of those cycles carry this date, and `/audit-transaction-dates` checks them against it.
 
 Either way, a shifted bill cycle date doesn't change the due date: it is worked out from the nominal day 25's month (`UOBCycle` in `lib/bill_cycle.py`).
 
@@ -128,7 +128,7 @@ The 18th moved to the nearest workday matches 17 of the 22. The five misses, all
 | 24 Apr 2026 | 19 May (Tue) | 18 May (Mon) |
 | 22 Oct 2026 | 17 Nov (Tue) | 18 Nov (Wed) |
 
-No count of days or working days after the cut-off fits better (21–26 days, 13–18 working days). The user chose the 18th rule on 2026-12-11, from the January 2027 cycle on.
+No count of days or working days after the cut-off fits better (21–26 days, 13–18 working days). The user chose the 18th rule on 2026-12-11, from the December 2026 cycle on.
 
 ## Worked examples
 
@@ -144,7 +144,7 @@ Today is **2026-05-21** (the date this note was written). Active cycle by patter
 | SPayLater      |  15 | 2026-05-15        | after → advance     | 2026-06-15        | 2026-06-25      |
 | UOB            |  25 | 2026-05-25 (Mon)  | before → keep       | 2026-05-25        | 2026-06-14 (Sun) → **2026-06-15** |
 
-The UOB row shows the old rule's right-side shift: 2026-06-14 is a Sunday, so the due date is pushed to Monday 2026-06-15. Under the 18th rule (cycles from January 2027) the same cycle would be due Thursday 18 Jun.
+The UOB row shows the old rule's right-side shift: 2026-06-14 is a Sunday, so the due date is pushed to Monday 2026-06-15. Under the 18th rule (cycles from December 2026) the same cycle would be due Thursday 18 Jun.
 
 ## See also
 
