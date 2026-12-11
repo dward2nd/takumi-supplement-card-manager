@@ -114,6 +114,8 @@ Thai public holidays are sourced from the [`holidays`](https://pypi.org/project/
 
 The UOB statement dated 25 Aug 2026 printed a due date of **18 Sep 2026** — 24 days after the bill cycle, where the pattern gives 14 Sep (+20; a Monday, not a holiday). Every UOB row in that cycle, across all three holders, was set to 18 Sep on 2026-09-27 at Takumi's request. One statement isn't enough to change the pattern, so it still says +20 and `/audit-transaction-dates` will flag these rows. If later UOB statements also print +24, change the pattern instead.
 
+**Two years of UOB statements (read 2026-12-11, filling the Bills DBs' `วันครบกำหนดชำระ`):** every UOB statement from Feb 2025 to Nov 2026 printed a due date on the **16th–19th** of the next month, 21–26 days after the cycle date (e.g. 25 Nov 2026 → 18 Dec, 22 Oct 2026 → 17 Nov, 24 Apr 2026 → 19 May). The +20 pattern gives the 14th–15th, so most UOB ledger rows from 2026 carry a due date 1–5 days earlier than the bank's. The printed dates follow no clean rule (the 18th, but with weekends shifted both ways), so the pattern hasn't been changed. Final bills carry the printed date in `วันครบกำหนดชำระ`, and the ledger rows' `Due Date` is left as written.
+
 ## Worked examples
 
 Today is **2026-05-21** (the date this note was written). Active cycle by pattern:
