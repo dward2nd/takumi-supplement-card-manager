@@ -23,6 +23,7 @@ One row per monthly **statement** issued by a card for Baiboon's spending. This 
 | `วันตัดรอบบิล`        | date     | Statement cut-off date |
 | `วันครบกำหนดชำระ`     | date     | Due date (added 2026-12-11). A `[DRAFT]` bill's comes from the ledger: the `Due Date` its cycle's rows carry, else the card's bank pattern. A final bill's is the one printed on the statement. See [[#Due date]]. |
 | `ยอดชำระ`            | number (baht) | Total amount due on the statement |
+| `ยอดคงค้าง`           | number (baht) | Outstanding amount (added 2026-12-11): what's still unpaid, drafts included. 0 once `จ่ายแล้ว`; otherwise `ยอดชำระ` less the cycle's payment rows. Written by the scripts. See [[#Outstanding amount]]. |
 | `จ่ายแล้ว`            | checkbox | Whether the bill has been paid |
 | `ใบแจ้งยอด (PDF)`     | files    | Attached PDF statement(s) |
 | `หลักฐานการชำระ`      | files    | Payment evidence (transfer slips, screenshots) |
@@ -35,6 +36,15 @@ One row per monthly **statement** issued by a card for Baiboon's spending. This 
 - **Drafts.** `/prepare-bill` writes the `Due Date` most of the cycle's rows carry (`lib.bills.ledger_due_date`), or the card's bank pattern when the cycle has no rows. Takumi's drafts read his own rows first, then the friends' (`lib.bill_draft.primary_ledger_due_date`). `/update-bill`'s `refresh_from_transactions` re-derives it on a draft.
 - **Final bills.** The date printed on the statement, before any paper-shift mapping (`lib.statements.printed_due_date`). `/update-bill` reads it from a statement PDF attached in the same call, and `/record-statement` writes it on Takumi's bill. A statement the scripts can't read (ttb has no parser) leaves the field to an explicit `due_date`, and the response warns.
 - **By hand.** `/update-bill` takes `due_date` and it wins over both.
+
+### Outstanding amount
+
+`ยอดคงค้าง` (outstanding amount) was added to all three Bills DBs on 2026-12-11. Baiboon suggested it, so that she and Nuta can see how much they still owe Takumi, on draft bills too.
+
+- **The rule** (`lib.bills.outstanding_amount`): a bill marked `จ่ายแล้ว` owes **0**. Otherwise it's `ยอดชำระ` less the cycle's bill-payment rows on the holder's own ledger (`ชำระ…` / `จ่าย…` / `AUTO DEBIT`, `lib.ledger.is_bill_payment_row`). On a friend's bill those rows are her transfers to Takumi. On Takumi's, they're his payments to the bank. A negative figure means more was paid than the bill. A bill with no `ยอดชำระ` yet (a placeholder awaiting its statement) leaves it empty.
+- **Why paid bills read 0 rather than the sum.** 38 of the 256 bills marked paid on 2026-12-11 had payment rows that don't sum to the bill: Baiboon's 2025 bills from before payment rows were recorded, transfers that covered the next cycle too, overpayments. They're settled, so they owe nothing.
+- **Kept in step by the scripts.** `/prepare-bill` writes it on the draft. `/update-bill` recomputes it at the end of every call, after the slip, payment rows, `ยอดชำระ` and `จ่ายแล้ว`. `/record-payment`, Takumi's payment rows (`lib.payments.record_primary_payment`) and `/add-transaction` (when it writes a `ชำระ…` row) recompute the paid cycle's bill. `/record-statement` sets it on Takumi's bill. An edit made in Notion by hand, or a payment row changed with `/update-transaction` or archived, isn't followed: any `/update-bill` call on that bill puts it right.
+- **First fill** (2026-12-11): all 256 bills. 12 were unpaid with something owed, none in credit: Takumi ฿43,678.36 on 6 bills, Baiboon ฿13,806.00 on 2, Nuta ฿25,687.81 on 4.
 
 ### One transfer, several bills; Takumi paying ahead
 

@@ -99,8 +99,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import notion_client, promotions
 from lib.bill_cycle import active_cycle, cycle_for_purchase
 from lib.bureau import follow
+from lib.bills import refresh_outstanding_for
 from lib.cards import find_card
 from lib.holders import resolve_holder
+from lib.ledger import is_bill_payment_row
 from lib.transaction_write import build_transaction_properties
 
 from validation import validate_spec
@@ -213,6 +215,14 @@ def run(spec: dict, *, dry_run: bool = False) -> dict:
             written = [follow.Written.of(None, holder.key, card_page_id, tx["date"], bc, name=tx["name"])
                        for tx, (bc, _) in zip(spec["transactions"], cycles)]
         out["promotions"] = follow.follow_safely(written, dry_run=dry_run)
+    # A bill-payment row (`ชำระ…`, negative) changes its bill's ยอดคงค้าง.
+    paid_cycles = sorted({e["bill_cycle"] for e in created if not dry_run
+                          and is_bill_payment_row({"name": e["name"], "amount": e["amount"]})})
+    if paid_cycles:
+        try:
+            out["outstanding"] = [o for bc in paid_cycles for o in refresh_outstanding_for(holder, card_page_id, bc)]
+        except Exception as e:  # the rows are written; /update-bill on the bill recomputes it
+            out["outstanding"] = f"ยอดคงค้าง not refreshed: {e}"
     return out
 
 

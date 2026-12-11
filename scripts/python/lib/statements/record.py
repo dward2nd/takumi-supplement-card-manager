@@ -49,7 +49,7 @@ from .. import notion_blocks as nb
 from ..bill_cycle import PatternNotFoundError, cycle_for_month, pattern_for_card
 from ..bill_draft import DRAFT_PREFIX, existing_bill
 from ..cards import CardNotFoundError, find_card
-from ..bills import DUE_DATE, STATEMENT_PDF, card_relation, due_date_property
+from ..bills import DUE_DATE, OUTSTANDING, STATEMENT_PDF, card_relation, due_date_property, refresh_outstanding
 from ..icons.bills import bill_icon
 from .. import holders
 from ..bureau import follow
@@ -410,6 +410,13 @@ def record(statement: Statement, *, pdf: str | Path | None = None, dry_run: bool
         elif "properties" in bill and not ((bill["properties"].get(DUE_DATE) or {}).get("date") or {}).get("start"):
             # A final bill from before the column existed (2026-12-11): fill in the printed due date.
             notion_client.update_page_properties(bill["id"], {DUE_DATE: due_date_property(printed.due_date)})
+        # ยอดคงค้าง: the printed total less his payment rows already on the cycle.
+        try:
+            o = refresh_outstanding(takumi, bill)
+            if isinstance(entry.get("bill"), dict):
+                entry["bill"][OUTSTANDING] = o["value"]
+        except Exception as e:  # the bill is filed; /update-bill on it recomputes this
+            entry.setdefault("warnings", []).append(f"{OUTSTANDING} not refreshed: {e}")
         if pdf is not None:
             names = {f.get("name") for f in bill["properties"].get(STATEMENT_PDF, {}).get("files", [])} if "properties" in bill else set()
             if Path(pdf).name not in names:

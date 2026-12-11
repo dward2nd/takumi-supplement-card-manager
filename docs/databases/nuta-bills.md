@@ -24,6 +24,7 @@ Schema is identical to [[baiboon-bills]], except that `Card` relates to Nuta's o
 | `Card (old select)` | select   | **Legacy.** The former `Card` SELECT, renamed and kept so existing views grouped/filtered by it still work. To be deleted once the views move to the relation. Scripts ignore it. |
 | `วันตัดรอบบิล`        | date     |  |
 | `วันครบกำหนดชำระ`     | date     | Due date: the ledger's on a draft, the statement's on a final bill (2026-12-11; see [[baiboon-bills#Due date]]). |
+| `ยอดคงค้าง`           | number (baht) | Outstanding amount: 0 once paid, else `ยอดชำระ` less the cycle's payment rows, drafts included (2026-12-11; see [[baiboon-bills#Outstanding amount]]). |
 | `ยอดชำระ`            | number (baht) |  |
 | `จ่ายแล้ว`            | checkbox |  |
 | `ใบแจ้งยอด (PDF)`     | files    |  |

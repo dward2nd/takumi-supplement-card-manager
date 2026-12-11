@@ -23,7 +23,7 @@ from collections import defaultdict
 
 from . import installments, notion_client
 from .cards import CardAmbiguousError, CardNotFoundError, find_card
-from .ledger import is_bill_payment_row, is_cashback_row
+from .ledger import cycle_rows, is_bill_payment_row, is_cashback_row
 
 # The Bills property that holds the bank statement PDF(s).
 STATEMENT_PDF = "ใบแจ้งยอด (PDF)"
@@ -81,6 +81,73 @@ def bills_for(bills_ds: str, card_page_id: str, bill_cycle: str) -> list[dict]:
         {"property": CARD, "relation": {"contains": card_page_id}},
         {"property": "วันตัดรอบบิล", "date": {"equals": bill_cycle}},
     ]})
+
+
+# --------------------------------------------------------------------------
+# ยอดคงค้าง — what is still unpaid on a bill
+# --------------------------------------------------------------------------
+
+OUTSTANDING = "ยอดคงค้าง"
+
+
+def outstanding_amount(amount: float | None, paid: bool, rows: list[dict]) -> float | None:
+    """`ยอดคงค้าง` (outstanding amount): what is still unpaid on a bill (Baiboon's
+    suggestion, 2026-12-11), drafts included.
+
+    A bill marked `จ่ายแล้ว` owes nothing. Otherwise it's the bill's `ยอดชำระ`
+    less the cycle's bill-payment rows (`ชำระ…` / `จ่าย…` / `AUTO DEBIT`) on the
+    holder's own ledger: on a friend's bill, what they've transferred to Takumi;
+    on Takumi's, what he's paid the bank. Negative = paid more than the bill.
+    None when the bill has no `ยอดชำระ` yet (a placeholder awaiting its statement).
+    """
+    if paid:
+        return 0.0
+    if amount is None:
+        return None
+    payments = -sum(r.get("amount") or 0.0 for r in rows if is_bill_payment_row(r))
+    return round(float(amount) - payments, 2)
+
+
+def outstanding_property(value: float | None) -> dict:
+    return {"number": value}
+
+
+def refresh_outstanding(holder: Holder, bill: dict) -> dict:
+    """Recompute one bill's `ยอดคงค้าง` from its own `ยอดชำระ` / `จ่ายแล้ว` and its
+    cycle's payment rows, and write it when it changed. `bill` is the Bills page
+    (re-read here, so a caller that just patched it needn't). Returns
+    {"value", "was", "changed"}."""
+
+    page = notion_client.get_client().pages.retrieve(page_id=bill["id"])
+    props = page["properties"]
+    card_id = bill_card_id(page)
+    bc = ((props.get("วันตัดรอบบิล") or {}).get("date") or {}).get("start")
+    rows = cycle_rows(holder.transactions_ds, card_id, bc[:10]) if card_id and bc else []
+    value = outstanding_amount((props.get("ยอดชำระ") or {}).get("number"),
+                               bool((props.get("จ่ายแล้ว") or {}).get("checkbox")), rows)
+    was = (props.get(OUTSTANDING) or {}).get("number")
+    changed = was != value
+    if changed:
+        notion_client.update_page_properties(page["id"], {OUTSTANDING: outstanding_property(value)})
+    return {"value": value, "was": was, "changed": changed}
+
+
+def holder_of_bill(page_id: str) -> Holder | None:
+    """The holder whose Bills DB holds this page (for callers given only its ID)."""
+    from .holders import HOLDERS
+
+    parent = notion_client.get_client().pages.retrieve(page_id=page_id).get("parent") or {}
+    ds = (parent.get("data_source_id") or "").replace("-", "")
+    return next((h for h in HOLDERS.values() if h.bills_ds and h.bills_ds.replace("-", "") == ds), None)
+
+
+def refresh_outstanding_for(holder: Holder, card_page_id: str, bill_cycle: str) -> list[dict]:
+    """`refresh_outstanding` on every bill for (card, cycle) — none if it isn't drafted
+    yet. For writers of payment rows, which know the cycle but not the bill."""
+    if not holder.bills_ds:
+        return []
+    return [{"bill": b["id"], **refresh_outstanding(holder, b)}
+            for b in bills_for(holder.bills_ds, card_page_id, bill_cycle)]
 
 
 class BillNotFoundError(RuntimeError):

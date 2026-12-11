@@ -91,6 +91,7 @@ Rows in the window with no `Card` relation are counted under `unassigned_rows` �
    - `วันตัดรอบบิล`: BC date.
    - `ยอดชำระ`: the computed sum, rounded to 2dp.
    - `วันครบกำหนดชำระ` (due date, since 2026-12-11): the `Due Date` most of the cycle's rows carry, else the card's bank pattern. Takumi's drafts read his rows first, then the friends'. The statement's printed date replaces it when the bill is finalized ([[../../../docs/databases/baiboon-bills#Due date|baiboon-bills]]).
+   - `ยอดคงค้าง` (outstanding amount, since 2026-12-11): `ยอดชำระ` less the cycle's payment rows already recorded (an advance), so it equals `ยอดชำระ` when nothing is paid yet ([[../../../docs/databases/baiboon-bills#Outstanding amount|baiboon-bills]]).
    - `จ่ายแล้ว`: unchecked.
 
 ## Installment handling

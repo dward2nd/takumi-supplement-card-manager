@@ -28,7 +28,7 @@ from . import notion_blocks as nb
 from .bill_cycle import (PatternNotFoundError, active_cycle, cycle_for_month, due_date_for,
                          most_recent_closed_cycle, pattern_for_card)
 from .bill_estimate import BillEstimateError, estimate, previous_bill_warning
-from .bills import (DRAFT_PREFIX, DUE_DATE, bills_for, card_relation, due_date_property, explain_cycle,
+from .bills import (DRAFT_PREFIX, DUE_DATE, OUTSTANDING, outstanding_amount, outstanding_property, bills_for, card_relation, due_date_property, explain_cycle,
                     ledger_due_date, require_bills_ds)
 from .cards import CardAmbiguousError, CardNotFoundError, card_title_text, card_titles_by_id, find_card
 from .holders import HOLDERS, resolve_holder
@@ -157,8 +157,11 @@ def draft_primary_bill(spec: dict, *, dry_run: bool = False) -> dict:
 
     title = f"{DRAFT_PREFIX}{name} {bill_cycle[:7]}"
     due = primary_ledger_due_date(name, bill_cycle)
+    # His payment rows already on the cycle (an advance) come off the outstanding amount.
+    outstanding = outstanding_amount(est.total, False, cycle_rows(holder.transactions_ds, card_page["id"], bill_cycle))
     out = {"holder": holder.key, "card": name, "bill_cycle": bill_cycle, "title": title,
-           "ยอดชำระ": est.total, DUE_DATE: due, "split": est.split, "tx_count": est.lines, "note": est.note()}
+           "ยอดชำระ": est.total, DUE_DATE: due, OUTSTANDING: outstanding,
+           "split": est.split, "tx_count": est.lines, "note": est.note()}
     if est.warnings:
         out["warnings"] = est.warnings
     if dry_run:
@@ -169,6 +172,7 @@ def draft_primary_bill(spec: dict, *, dry_run: bool = False) -> dict:
         "วันตัดรอบบิล": {"date": {"start": bill_cycle}},
         "ยอดชำระ": {"number": est.total},
         DUE_DATE: due_date_property(due),
+        OUTSTANDING: outstanding_property(outstanding),
         "จ่ายแล้ว": {"checkbox": False},
         "Note": {"rich_text": nb.text(est.note())},
     })
@@ -342,12 +346,15 @@ def draft_bill(spec: dict, *, dry_run: bool = False) -> dict:
         auto_note = explain_cycle(projected)
 
     due = ledger_due_date(rows, card_name, bill_cycle)
+    # An advance the friend already transferred comes off the outstanding amount.
+    outstanding = outstanding_amount(total, False, [project_transaction(r) for r in rows])
     properties = {
         "title": {"title": [{"text": {"content": title}}]},
         "Card": card_relation(card["id"]),
         "วันตัดรอบบิล": {"date": {"start": bill_cycle}},
         "ยอดชำระ": {"number": total},
         DUE_DATE: due_date_property(due),
+        OUTSTANDING: outstanding_property(outstanding),
         "จ่ายแล้ว": {"checkbox": False},
     }
     if auto_note:
@@ -365,6 +372,7 @@ def draft_bill(spec: dict, *, dry_run: bool = False) -> dict:
         "title": title,
         "ยอดชำระ": total,
         DUE_DATE: due,
+        OUTSTANDING: outstanding,
         "tx_count": tx_count,
     })
     if installments_summary is not None:

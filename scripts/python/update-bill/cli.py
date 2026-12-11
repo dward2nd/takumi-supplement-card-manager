@@ -100,8 +100,8 @@ from lib.bill_draft import (DRAFT_PREFIX, draft_bill, draft_statement_bill, prim
                             reestimate_primary_bill)
 from lib.icons.bills import bill_icon
 from lib import card_repo
-from lib.bills import (DUE_DATE, STATEMENT_PDF, BillNotFoundError, due_date_property, explain_cycle, find_bill,
-                       ledger_due_date)
+from lib.bills import (DUE_DATE, OUTSTANDING, STATEMENT_PDF, BillNotFoundError, due_date_property, explain_cycle,
+                       find_bill, holder_of_bill, ledger_due_date, refresh_outstanding)
 from lib.statements import printed_due_date
 from lib.ledger import amount_due, cycle_rows, is_bill_payment_row, title_text
 from lib.cards import CardNotFoundError, find_card
@@ -620,6 +620,16 @@ def run(spec: dict, *, dry_run: bool = False) -> dict:
         out["payment"] = payment
     if due_date_note:
         out["warnings"] = [due_date_note]
+    # ยอดคงค้าง last: every write above (ยอดชำระ, จ่ายแล้ว, payment rows) can move it.
+    try:
+        owner = resolve_holder(holder_key) if holder_key else holder_of_bill(page_id)
+        if owner is not None:
+            o = refresh_outstanding(owner, {"id": page_id})
+            out["outstanding"] = o["value"]
+            if o["changed"]:
+                actions.append(OUTSTANDING)
+    except Exception as e:  # the bill is written; a stale ยอดคงค้าง is put right by the next call
+        out.setdefault("warnings", []).append(f"{OUTSTANDING} not refreshed: {e}")
     return out
 
 

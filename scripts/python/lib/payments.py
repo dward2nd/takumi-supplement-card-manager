@@ -106,6 +106,17 @@ def _due_date_for_cycle(
     return due_date_for(card_name, _dt.date.fromisoformat(bill_cycle)).isoformat()
 
 
+def _refresh_outstanding(holder: Holder, card_page_id: str, bill_cycle: str) -> list[dict] | str:
+    """Bring the paid cycle's bill `ยอดคงค้าง` in step after a payment row is written.
+    The row is already written, so a failure here only comes back as a message."""
+    from lib.bills import refresh_outstanding_for
+
+    try:
+        return refresh_outstanding_for(holder, card_page_id, bill_cycle)
+    except Exception as e:
+        return f"ยอดคงค้าง not refreshed: {e}"
+
+
 def _payment_summary(payments: list[dict]) -> list[dict]:
     return [
         {"id": p.get("id"), "name": p.get("name"), "amount": p.get("amount")}
@@ -221,6 +232,7 @@ def record_payment(
     page = notion_client.create_page(holder.transactions_ds, props)
     out["id"] = page["id"]
     out["url"] = page.get("url")
+    out["outstanding"] = _refresh_outstanding(holder, card_page_id, bill_cycle)
     return out
 
 
@@ -294,5 +306,6 @@ def record_primary_payment(
             multiplier=w.get("multiplier"))
         w["id"] = notion_client.create_page(holder.transactions_ds, props)["id"]
     out["rows"] = [{k: v for k, v in w.items() if v is not None} for w in writes]
+    out["outstanding"] = _refresh_outstanding(holder, card_page_id, bill_cycle)
     return out
 

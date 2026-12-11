@@ -111,7 +111,7 @@ Most of the time you arrive here **via [[../update-bill/SKILL.md|/update-bill]]*
 
 ## What this skill does NOT do
 
-- Does **not** patch the Bills row (`จ่ายแล้ว`, slip/statement files, Note). That's [[../update-bill/SKILL.md|/update-bill]] — which can *delegate here* on slip upload.
+- Does **not** patch the Bills row (`จ่ายแล้ว`, slip/statement files, Note). That's [[../update-bill/SKILL.md|/update-bill]] — which can *delegate here* on slip upload. The one exception: after writing the row it recomputes the paid cycle's bill `ยอดคงค้าง` (outstanding amount, since 2026-12-11; `outstanding` in the response).
 - Does **not** attach the slip file. The slip is bill evidence (Bills `หลักฐานการชำระ`); this skill records the ledger movement.
 - Does **not** add charges or installment terms — see [[../add-transaction/SKILL.md|/add-transaction]] / [[../add-installment/SKILL.md|/add-installment]].
 - Does **not** edit existing transactions — see [[../update-transaction/SKILL.md|/update-transaction]].
