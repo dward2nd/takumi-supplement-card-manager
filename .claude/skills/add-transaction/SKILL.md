@@ -228,7 +228,7 @@ A **points** card, not a cashback one — leave `% cb` unset on every row, alway
 - **`×5`** — the standing bonus ([[../../docs/promotions/uob-world-points|uob-world-points]], effective `2025-01-01` → open-ended).
 - **`×2`** — the card's *base* Thailand rate and the post-quota fallback (`points_default` on the card YAML). Note it is `×2`, not `×1`: an unboosted row still earns double.
 - **`×0`** — petrol and e-wallet top-ups (`… (TOP` / `TOP UP`; both UOB-wide, `UOBCard`, no cashback either), and foreign-merchant-in-THB.
-- **No 7-11 / TrueMoney exclusion.** That is Krungsri-family only, so `TMN 7-11` and `TMN ISERVICECCP` earn the full `×5` here. Don't copy the First Choice treatment across.
+- **No 7-11 / TrueMoney exclusion until 31 Dec 2026**, so `TMN 7-11` and `TMN ISERVICECCP` earn the full `×5` through December. From spend posted 1 Jan 2027, TrueMoney, 7-Eleven, transport (BTS/MRT included) and Makro earn `×0`: see *UOB Makro & Makro merchants* above.
 
 **The ≈฿20,000 per-cycle bonus quota is the Bureau's job, not `auto_classify`'s.** `lib.promotions.classify` is a pure function of (card, date, merchant). It can't see cycle-to-date spend, so it always returns `×5`. The Bureau sync after the write fixes that when the cycle has a `<year>M<month> — UOB World ×5` row. A row wholly past the quota becomes `×2` with the quota Note. The row the quota ends in keeps `×5` and gives the over-quota points back through `ใช้คะแนน` (`UOBWorldBonus`). If the cycle has no Bureau row, `promotions.missing` says so. See [[../../docs/cards/uob-world|UOB World card note]].
 
