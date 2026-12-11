@@ -41,7 +41,7 @@ For UOB this comparison uses the *shifted* bill-cycle date (see UOB below), not 
 | SPayLater                 | day **15**      | bill cycle **+ 10 days**          | consistent, no shifts          |
 | Grab                      | day **1**       | bill cycle **+ 6 days** (⇒ day 7) | Takumi-only; labelled a day *after* the bank's cut — see below |
 | Bangkok Bank (BBL)        | day **10**      | bill cycle **+ 15 days** (⇒ day 25) | user, 2026-11-26, before the first statement; shifts unknown |
-| UOB                       | day **25**      | bill cycle **+ 20 days**          | see *UOB exceptions* below     |
+| UOB                       | day **25**      | the **18th** of next month (cycles from Jan 2027; before: bill cycle **+ 20 days**) | see *UOB exceptions* below     |
 
 ### Card → pattern mapping (by name prefix, case-insensitive)
 
@@ -99,12 +99,14 @@ The printed `STATEMENT DATE` / `PAYMENT DUE DATE` aren't always the cycle's. UOB
 
 ## UOB exceptions — weekend / Thai public holiday shifts
 
-The nominal cycle is **day 25** with a due date **20 days later**. Both dates are then shifted independently if they land on a non-working day:
+The nominal cycle is **day 25**. If it falls on a Saturday, Sunday or Thai public holiday, the bill cycle date is shifted **earlier** to the closest preceding workday.
 
-- If **day 25** falls on a Saturday, Sunday, or Thai public holiday → bill cycle date is shifted **earlier** to the closest preceding workday.
-- If the **due date** falls on a Saturday, Sunday, or Thai public holiday → due date is shifted **later** to the closest following workday.
+The due date has two rules, by the cycle's month (user, 2026-12-11: "you should since you are quite confident with the pattern"):
 
-The shifts are independent — a shifted bill cycle date does **not** change how the due date is computed (the due date still starts from the nominal day 25 + 20 days = day 14 of the next month, then gets its own shift if needed).
+- **Cycles from January 2027 on: the 18th of the next month**, moved to the **nearest** workday when it isn't one, the earlier on a tie. So a Saturday 18th becomes Friday the 17th, and a Sunday 18th Monday the 19th. This is what UOB printed on 17 of the 22 statements from Feb 2025 to Nov 2026 (see below). The open cycle when the rule changed, 25 Dec 2026, keeps the old rule (due 14 Jan 2027), because its 90 rows were already written with it.
+- **Cycles up to December 2026: nominal day 25 + 20 days** (day 14 or 15 of the next month), shifted **later** to the closest following workday. The ledger rows of those cycles carry this date, and `/audit-transaction-dates` checks them against it.
+
+Either way, a shifted bill cycle date doesn't change the due date: it is worked out from the nominal day 25's month (`UOBCycle` in `lib/bill_cycle.py`).
 
 The "active cycle" comparison from the top of this note uses the *shifted* bill cycle date for UOB. So if day 25 has been pulled back to day 22 (because 23–25 are all non-working), then on day 22 onwards we're already in the next cycle.
 
@@ -112,9 +114,21 @@ Thai public holidays are sourced from the [`holidays`](https://pypi.org/project/
 
 ### Observed exception — cycle 2026-08-25 due 18 Sep
 
-The UOB statement dated 25 Aug 2026 printed a due date of **18 Sep 2026** — 24 days after the bill cycle, where the pattern gives 14 Sep (+20; a Monday, not a holiday). Every UOB row in that cycle, across all three holders, was set to 18 Sep on 2026-09-27 at Takumi's request. One statement isn't enough to change the pattern, so it still says +20 and `/audit-transaction-dates` will flag these rows. If later UOB statements also print +24, change the pattern instead.
+The UOB statement dated 25 Aug 2026 printed a due date of **18 Sep 2026** — 24 days after the bill cycle, where the pattern gives 14 Sep (+20; a Monday, not a holiday). Every UOB row in that cycle, across all three holders, was set to 18 Sep on 2026-09-27 at Takumi's request. One statement wasn't enough to change the pattern, so `/audit-transaction-dates` flags these rows against the old +20 rule.
 
-**Two years of UOB statements (read 2026-12-11, filling the Bills DBs' `วันครบกำหนดชำระ`):** every UOB statement from Feb 2025 to Nov 2026 printed a due date on the **16th–19th** of the next month, 21–26 days after the cycle date (e.g. 25 Nov 2026 → 18 Dec, 22 Oct 2026 → 17 Nov, 24 Apr 2026 → 19 May). The +20 pattern gives the 14th–15th, so most UOB ledger rows from 2026 carry a due date 1–5 days earlier than the bank's. The printed dates follow no clean rule (the 18th, but with weekends shifted both ways), so the pattern hasn't been changed. Final bills carry the printed date in `วันครบกำหนดชำระ`, and the ledger rows' `Due Date` is left as written.
+**Two years of UOB statements (read 2026-12-11, filling the Bills DBs' `วันครบกำหนดชำระ`):** every UOB statement from Feb 2025 to Nov 2026 printed a due date on the **16th–19th** of the next month, 21–26 days after the cycle date (e.g. 25 Nov 2026 → 18 Dec, 22 Oct 2026 → 17 Nov, 24 Apr 2026 → 19 May). The +20 pattern gives the 14th–15th, so most UOB ledger rows from 2026 carry a due date 1–5 days earlier than the bank's. Final bills carry the printed date in `วันครบกำหนดชำระ`, and the ledger rows' `Due Date` is left as written.
+
+The 18th moved to the nearest workday matches 17 of the 22. The five misses, all within three days:
+
+| Cycle | Printed | 18th rule |
+|---|---|---|
+| 25 May 2025 | 16 Jun (Mon) | 18 Jun (Wed) |
+| 25 Dec 2025 | 16 Jan (Fri) | 19 Jan (Mon) |
+| 23 Jan 2026 | 17 Feb (Tue) | 18 Feb (Wed) |
+| 24 Apr 2026 | 19 May (Tue) | 18 May (Mon) |
+| 22 Oct 2026 | 17 Nov (Tue) | 18 Nov (Wed) |
+
+No count of days or working days after the cut-off fits better (21–26 days, 13–18 working days). The user chose the 18th rule on 2026-12-11, from the January 2027 cycle on.
 
 ## Worked examples
 
@@ -130,7 +144,7 @@ Today is **2026-05-21** (the date this note was written). Active cycle by patter
 | SPayLater      |  15 | 2026-05-15        | after → advance     | 2026-06-15        | 2026-06-25      |
 | UOB            |  25 | 2026-05-25 (Mon)  | before → keep       | 2026-05-25        | 2026-06-14 (Sun) → **2026-06-15** |
 
-The UOB row shows the right-side shift: 2026-06-14 is a Sunday, so the due date is pushed to Monday 2026-06-15.
+The UOB row shows the old rule's right-side shift: 2026-06-14 is a Sunday, so the due date is pushed to Monday 2026-06-15. Under the 18th rule (cycles from January 2027) the same cycle would be due Thursday 18 Jun.
 
 ## See also
 
