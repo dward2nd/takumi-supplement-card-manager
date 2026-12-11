@@ -27,6 +27,11 @@ One row per monthly **statement** issued by a card for Baiboon's spending. This 
 | `หลักฐานการชำระ`      | files    | Payment evidence (transfer slips, screenshots) |
 | `Note`              | text     |  |
 
+### One transfer, several bills; Takumi paying ahead
+
+- **One transfer for several bills.** When one transfer to Takumi settles several bills, the same slip goes on each bill, and each bill gets its own `ชำระบิลเต็มจำนวน` (paid in full) row for its own `ยอดชำระ`. The gate for `จ่ายแล้ว` is that the slip equals the bills' sum exactly. Each bill's Note names the slip and the bills it covers. First case, 11 Dec 2026: ฿2,517 (memo "Ktc") = KTC Digital VISA ฿640 + KTC UnionPay ฿1,877, and ฿418 (memo "UOB one makro") = UOB One ฿156 + UOB Makro ฿262.
+- **Takumi pays the bank first** (user, 2026-12-11: "I paid upfront but Baiboon hasn't paid"). His slip goes on his own bill, with the `โอนยอดจากใบบุญ` (balance transferred from Baiboon) row as usual. Baiboon's bill gets only a Note naming Takumi's slip: time, reference and memo. Baiboon's payment row and `จ่ายแล้ว` wait for Baiboon's own transfer. On his own KTC card …2310, which isn't on Takumi's account, the Note is the only record of Takumi's slip ([[../cards/ktc-unionpay#Paying the bill|KTC UnionPay]]).
+
 ### Legacy: `Card (old select)` options (verbatim)
 
 `AEON Next Gen`, `AEON Primo`, `AEON World Mastercard`, `First Choice`, `KBank JCB`, `KBank PLUSTINUM`, `Krungsri JCB`, `Krungsri NOW`, `Krungsri Visa`, `KTC UnionPay`, `Lotus's Beyond`, `SPayLater`, `ttb so smart`, `UOB Makro`, `UOB One`, `UOB Premier`, `UOB World`.
