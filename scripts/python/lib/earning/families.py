@@ -36,6 +36,37 @@ class UOBCard(FuelWithheldCard):
         return True
 
 
+class UOBMakro(UOBCard):
+    """UOB Makro: 1 point per ฿100 at Makro against ฿25 elsewhere, so a Makro row is
+    `÷4` of the card's rate, with no cashback either way (user, 2026-07-13).
+
+    In-store `MAKRO_…` has always earned the Makro rate. Makro PRO joins it on spend
+    posted from 1 Jan 2027: the card's 2027 terms (27BB78) give "ทุก 100 บาท ที่แม็คโคร
+    ทุกสาขา และแม็คโคร โปร". The card's other 2027 exclusions (TrueMoney, 7-Eleven,
+    transport, MCC 5199 outside Makro) are `points_excluded_merchants` in its YAML,
+    and a `TMN MAKRO` row is TrueMoney first, so `×0` from 2027.
+    """
+
+    MAKRO_STORE = ("MAKRO_",)
+    MAKRO_PRO = ("WWW.MAKRO.PRO", "HTTPS://WWW.MAKRO.PRO/")
+    MAKRO_PRO_FROM = dt.date(2027, 1, 1)
+
+    def after_rules(self) -> list[AfterRule]:
+        return [*super().after_rules(), self._makro_rate]
+
+    def _makro_rate(self, result: Classification, date: dt.date, merchant: str,
+                    inst: bool) -> Classification:
+        if result.points_override == "×0":
+            return result
+        name = merchant.strip().removeprefix(PRIMARY_PREFIX).strip().upper()
+        if not (name.startswith(self.MAKRO_STORE)
+                or (date >= self.MAKRO_PRO_FROM and name.startswith(self.MAKRO_PRO))):
+            return result
+        note = "Makro — UOB Makro earns 1 point per ฿100 at Makro (÷4 of its ฿25 rate), no cashback."
+        return Classification(None, f"{result.note} {note}".strip() if result.note else note, "÷4",
+                              result.promotion_id, f"{result.reason}+makro-rate")
+
+
 class TTBCard(FuelWithheldCard):
     """ttb so smart: petrol withheld like UOB's."""
 

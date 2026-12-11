@@ -63,6 +63,15 @@ class CardRepo:
     statement_numbers: dict[str, str] = field(default_factory=dict)
     points_excluded_merchants: tuple[MerchantPointsExclusion, ...] = ()
 
+    def points_exclusion(self, merchant: str, on: _dt.date) -> MerchantPointsExclusion | None:
+        """The `points_excluded_merchants` entry that withholds points from `merchant` on
+        `on`, if any. `[บัตรหลัก]` is dropped first; `*` matches every merchant."""
+        name = merchant.strip().removeprefix("[บัตรหลัก]").strip().upper()
+        for ex in self.points_excluded_merchants:
+            if on >= ex.effective_from and (ex.prefix == "*" or name.startswith(ex.prefix.upper())):
+                return ex
+        return None
+
 
 class CardRepoNotFoundError(LookupError):
     pass

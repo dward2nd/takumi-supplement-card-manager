@@ -6,6 +6,100 @@ statement_numbers:            # last 4 digits on the statement → holder (seen 
   "1009": baiboon
   "4488": takumi              # the primary's number until the Apr 2026 statement; 9310 from May 2026
 points_default: "×2"
+points_excluded_merchants:
+  # UOB Rewards terms for spend *posted* from 1 Jan 2027 (UOB World's terms, quoted by the
+  # user 2026-12-11; UOB Makro's 2027 leaflet 27BB78 lists the same six): no points through
+  # (1) TrueMoney Wallet (2) 7-Eleven (3) public transport and tolls, MCC 4111/4112/4131/4784,
+  # BTS and MRT included (4) government, MCC 9222/9311/9399/9402/9405 (5) e-wallet top-ups,
+  # MCC 6540 (6) MCC 5199, Makro PRO and every Makro branch included. Only the strings the ledgers have shown are listed:
+  # government and other MCC 5199 merchants go `×0` by hand. E-wallet top-ups were already
+  # withheld (lib.earning UOBCard). The classifier reads the transaction date, so a row of
+  # 30–31 Dec 2026 posted in January needs `×0` by hand; the UOB World ×5 Bureau sync reads
+  # the posting date and corrects it. Encoded 2026-12-11 (user: "applied next month, not this month").
+  - prefix: "TMN"
+    effective_from: 2027-01-01
+    note: &tmn "TrueMoney Wallet — no UOB Rewards points on spend posted from 1 Jan 2027."
+  - prefix: "TRUEMONEY"
+    effective_from: 2027-01-01
+    note: *tmn
+  - prefix: "7-11"
+    effective_from: 2027-01-01
+    note: &seven "7-Eleven — no UOB Rewards points on spend posted from 1 Jan 2027."
+  - prefix: "7-ELEVEN"
+    effective_from: 2027-01-01
+    note: *seven
+  - prefix: "LINEPAY*BTS"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: &transport "Public transport or toll (MCC 4111/4112/4131/4784, BTS and MRT included) — no UOB Rewards points on spend posted from 1 Jan 2027."
+  - prefix: "LINEPAY*LP_BTS"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "BTS"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "MRT"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "SRT RED LINE"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "STATE RAILWAY"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "ARL. "
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "AIRPORT RAIL"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "SRI RAT EXPRESSWAY"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "EXPRESSWAY"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "EASY PASS"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "M-PASS"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "MPASS"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "BMTA"
+    mcc: "4111/4112/4131/4784"
+    effective_from: 2027-01-01
+    note: *transport
+  - prefix: "MAKRO_"
+    mcc: "5199"
+    effective_from: 2027-01-01
+    note: &makro "Makro / Makro PRO (MCC 5199) — no UOB Rewards points at Makro, any channel, on spend posted from 1 Jan 2027. In-store MAKRO_ already earned nothing on this card (user, 2026-07-13)."
+  - prefix: "WWW.MAKRO.PRO"
+    mcc: "5199"
+    effective_from: 2027-01-01
+    note: *makro
+  - prefix: "HTTPS://WWW.MAKRO.PRO/"
+    mcc: "5199"
+    effective_from: 2027-01-01
+    note: *makro
+  - prefix: "CP AXTRA"
+    mcc: "5199"
+    effective_from: 2027-01-01
+    note: *makro
 notes: |
   Points card — earns NO cashback on any row; `% cb` stays unset always.
 

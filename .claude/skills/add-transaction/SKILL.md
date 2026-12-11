@@ -217,7 +217,9 @@ Makro appears under two very different merchant strings that earn **oppositely**
 - **Standalone `MAKRO_…`** (in-store, e.g. `MAKRO_CHIANG MAI … TH`) → **no cashback** and **`×0` points** on UOB cards generally (seen on UOB One / UOB World / UOB Premier).
   - **Exception — the UOB Makro co-brand card**: standalone `MAKRO_…` earns **`÷4` points** (quarter rate), still **no cashback**. Pass `"multiplier": "÷4"` and leave `% cb` unset.
 
-Only the **UOB Makro** card gets `÷4`; every other UOB card stays `×0` on standalone `MAKRO_…`. No promo YAML encodes this yet, so classify by hand — `auto_classify` won't apply it.
+Only the **UOB Makro** card gets `÷4`; every other UOB card stays `×0` on standalone `MAKRO_…`. Encoded since 2026-12-11 (`UOBMakro`, reason `+makro-rate`), so `auto_classify` applies it.
+
+**From 1 Jan 2027** (UOB's terms, by posting date): UOB World, Premier and Makro earn **no points** on TrueMoney (`TMN…`), 7-Eleven, transport and tolls (BTS and MRT included), government and MCC 5199. On World and Premier that includes Makro PRO and Makro. UOB Makro keeps `÷4` at Makro stores and now at Makro PRO too. All of it is in the card YAMLs' `points_excluded_merchants`, so `auto_classify` handles it. A 30–31 Dec 2026 row that posts in January needs `×0` by hand, except on UOB World, where the ×5 sync corrects it. See [[../../../docs/cards/uob-world#From 1 Jan 2027|UOB World]] and [[../../../docs/cards/uob-makro|UOB Makro]].
 
 ### UOB World — `×5` points bonus, `×2` base, no cashback ever
 

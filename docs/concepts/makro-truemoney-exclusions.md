@@ -8,7 +8,10 @@ Thai issuers took Makro and TrueMoney out of their rewards one by one through 20
 
 **Nobody knows Makro PRO's MCC.** Krungsri, First Choice, Central The 1 and KBank call Makro and Makro PRO "MCC 5199". The household treats `WWW.MAKRO.PRO` as 5199 on AEON and Lotus's ([[../cards/aeon-world-mastercard]]). `HTTPS://WWW.MAKRO.PRO/` is open: on 11 Nov 2026, AEON's app will show what Baiboon's ฿16,068.50 order earned (see *Open* below). UOB World paid ×5 on `WWW.MAKRO.PRO` ฿16,850 on the 25 Oct 2026 statement ([[../cards/uob-world]]).
 
-## By issuer
+## 2027: the same six exclusions at most banks
+
+From 1 Jan 2027, UOB withholds UOB Rewards points on six kinds of spend: (1) TrueMoney Wallet (2) 7-Eleven (3) public transport and tolls, MCC 4111/4112/4131/4784, BTS and MRT included (4) government, MCC 9222/9311/9399/9402/9405 (5) e-wallet top-ups, MCC 6540 (6) MCC 5199, "รวมถึง Makro PRO และ Makro ทุกสาขาทั่วประเทศ ผ่านทุกช่องทางการชำระเงิน". The rule goes by **posting date**. UOB One's cashback drops the same list ([[../promotions/uob-one-2027]]). UOB Makro keeps its own 1 point per ฿100 at Makro ([[../cards/uob-makro]]). The user (2026-12-11): "the similar condition spreads across every bank except BBL and CardX". UOB's is encoded ([[../cards/uob-world#From 1 Jan 2027|UOB World]]). The other banks' rows below still show their 2026 terms until each bank's 2027 notice is read.
+
 
 V = read on the issuer's own page or PDF, T = search snippet only, R = the household's reading. "Earns" means the terms don't name it.
 
@@ -18,7 +21,7 @@ V = read on the issuer's own page or PDF, T = search snippet only, R = the house
 | **First Choice** | no points, every branch and online | no points | no points | no points | same | same |
 | **Central The 1** (Redz) | no points, every channel | no points | no points (card bound to TrueMoney Wallet; 2c2p e-wallet top-ups) | no points | Makro 1 Nov 2026; TMN/7-11 1 Aug 2026 | same |
 | **Lotus's Beyond** | earns | no coins | earns (e-wallet top-ups: no coins) | earns | 5199 20 Feb 2026; fuel out 1 Dec 2026 | `LotussBeyond`; `WWW.MAKRO.PRO` as 5199 |
-| **UOB** (One, World, Premier, Makro) | Makro **stores**: no points, no One 1% (UOB Makro ÷4); Makro PRO earns | earns | top-ups: no points; payments earn | earns | top-ups 1 Jan 2025 | `UOBCard`; `MAKRO_…` by hand |
+| **UOB** (One, World, Premier, Makro) | Makro **stores**: no points, no One 1% (UOB Makro ÷4); Makro PRO earns. **From 2027**: no points at Makro or Makro PRO, except UOB Makro (÷4 at both) | earns; **2027: no points** | top-ups: no points; payments earn. **2027: no points** | earns; **2027: no points** | top-ups 1 Jan 2025; the rest 1 Jan 2027 (posting) | YAML `points_excluded_merchants` + `UOBMakro` (2026-12-11) |
 | **KTC UnionPay** | not named; out if Makro codes 5411/5399/5499 (rule 16) | earns | earns, except 7-Eleven through TrueMoney | no points | rule 16 undated | `KTCUnionPay` |
 | **KTC VISA** (Digital VISA) | no points or cashback | no points | no points (card bound to TrueMoney) | no points | Makro 1 Sep 2026; 5199 and binding 1 May 2026 | YAML + `KTCTrueMoneyBound` |
 | **KTC Mastercard** | not named | no points | no points (bound) | no points | binding 1 May 2026 | `KTCTrueMoneyBound`; 5199 not encoded |
@@ -49,6 +52,7 @@ V = read on the issuer's own page or PDF, T = search snippet only, R = the house
 ## Open
 
 - **Baiboon's AEON World** shows 559 points in Notion. 535 of them are her 10 Oct `HTTPS://WWW.MAKRO.PRO/` ฿16,068.50 order, billed on the 2026-11-10 cycle, and AEON credits a cycle's points the day after it closes. On 11 Nov the app should add 535 points if the order codes as ordinary spend, 333 if it codes 5411 (the ฿10,000 cap), or 0 if it codes 5199. Each answer also settles that Makro PRO string's MCC for every bank.
+- **2027 notices of the other banks** (user, 2026-12-11: every bank but BBL and CardX). Read each bank's notice, then encode it as UOB's was.
 - **KBank**: check whether the Makro/TrueMoney/7-Eleven exclusions started already or start on 1 Dec 2026, then encode them for the KBank cards.
 - **Not encoded**: ttb so smart's 1% at Makro (from 3 Nov), CardX's MCC 6540 top-ups, KTC Mastercard's 5199, and AEON's 5411/5310 cap.
 

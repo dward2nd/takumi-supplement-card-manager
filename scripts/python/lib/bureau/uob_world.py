@@ -33,7 +33,7 @@ import re
 from decimal import Decimal
 from typing import Any
 
-from .. import promotions
+from .. import bill_cycle, card_repo, promotions
 from .base import POINTS, BasePromotion, Rule, Tx, TxCredit
 
 QUOTA = Decimal(20_000)
@@ -121,6 +121,8 @@ class UOBWorldBonus(BasePromotion):
         m = tx.merchant
         if promotions.looks_petrol(m) or promotions.looks_wallet_top_up(m) or _ZERO.search(m):
             return "zero"
+        if self._withheld_by_card(tx):
+            return "zero"
         if promotions.looks_foreign_in_thb(m):
             return "bonus" if _FX_NOTE.search(tx.note) else "zero"   # real FX vs baht-at-foreign
         if _BONUS.search(m):
@@ -128,6 +130,17 @@ class UOBWorldBonus(BasePromotion):
         if _BASE.search(m):
             return "base"
         return None
+
+    @staticmethod
+    def _withheld_by_card(tx: Tx) -> bool:
+        """The card YAML's `points_excluded_merchants`, read by *posting* date as UOB's
+        terms are: TrueMoney, 7-Eleven, transport and Makro earn nothing on spend posted
+        from 1 Jan 2027, though TrueMoney and LINE Pay are bonus categories before."""
+        repo = card_repo.get(tx.card or "UOB World")
+        if not repo or not repo.points_excluded_merchants:
+            return False
+        posted = bill_cycle.posting_date(tx.card or "UOB World", tx.day, tx.name, tx.posted)
+        return repo.points_exclusion(tx.merchant, posted) is not None
 
     def _as_marked(self, tx: Tx) -> str:
         """The household's own call, read back from the row."""

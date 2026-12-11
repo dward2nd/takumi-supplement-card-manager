@@ -3,7 +3,7 @@
 deterministic + idempotent — the registry is static.
 
   base      Card: the promotion step (YAML tiers) + hooks a family overrides
-  families  UOBCard, TTBCard (fuel withheld), KrungsriFamilyCard, FirstChoice,
+  families  UOBCard, UOBMakro (÷4 at Makro), TTBCard (fuel withheld), KrungsriFamilyCard, FirstChoice,
             AEONCard (MCC points exclusions), KTCCard / KTCUnionPay (KTC FOREVER),
             LotussBeyond (×6 coins at Lotus's), CashCard (earns nothing)
 
@@ -17,7 +17,7 @@ from __future__ import annotations
 from .. import card_repo
 from .base import Card
 from .families import (AEONCard, CashCard, FirstChoice, KrungsriFamilyCard, KrungsriJCB, KrungsriPetrolCampaign, KTCCard,
-                       KTCTrueMoneyBound, KTCUnionPay, LotussBeyond, TTBCard, UOBCard)
+                       KTCTrueMoneyBound, KTCUnionPay, LotussBeyond, TTBCard, UOBCard, UOBMakro)
 
 # Cards whose rules differ from their issuer's family.
 BY_NAME: dict[str, type[Card]] = {
@@ -29,6 +29,7 @@ BY_NAME: dict[str, type[Card]] = {
     "KTC Mastercard": KTCTrueMoneyBound,        # same clause (6)
     "Lotus's Beyond": LotussBeyond,  # Krungsri partner card, not the family: CP ALL keeps earning; ×6 at Lotus's
     "UOB Cash Plus": CashCard,       # a cash card, not a credit card: no points, no cashback
+    "UOB Makro": UOBMakro,           # ÷4 at Makro (stores; Makro PRO from 2027)
 }
 BY_ISSUER: dict[str, type[Card]] = {
     "UOB": UOBCard,
@@ -49,4 +50,4 @@ def card_for(name: str) -> Card:
 
 __all__ = ["AEONCard", "BY_ISSUER", "BY_NAME", "Card", "CashCard", "FirstChoice", "KrungsriFamilyCard", "KrungsriJCB",
            "KrungsriPetrolCampaign", "KTCCard", "KTCTrueMoneyBound", "KTCUnionPay",
-           "LotussBeyond", "TTBCard", "UOBCard", "card_for"]
+           "LotussBeyond", "TTBCard", "UOBCard", "UOBMakro", "card_for"]

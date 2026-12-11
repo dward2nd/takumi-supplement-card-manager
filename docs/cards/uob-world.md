@@ -42,7 +42,24 @@ The fix, as the user chose it for this cycle (2026-11-09): `/record-statement` s
 
 - **Petrol** → `×0`. A rule of `UOBCard` (`lib/earning`); UOB carries this across its whole range. See [[../concepts/promotions]].
 - **Foreign merchant billed in THB** → `×0`, per the project-wide default rule. Observed on `APPLE.COM/BILL CORK IRL`, `Google YouTubePremium Mountain View USA`, `Flights on Booking.com Amsterdam NLD`.
-- **7-11 / TrueMoney** → **no exclusion.** That rule is Krungsri-family only; UOB is unrelated, so `TMN 7-11` and `TMN ISERVICECCP` rows earn at the full `×5`. Don't copy the First Choice treatment over.
+- **7-11 / TrueMoney** → **no exclusion until 31 Dec 2026.** UOB had no such rule in 2026, so `TMN 7-11` and `TMN ISERVICECCP` rows earn the full `×5` through December. From January see below.
+
+### From 1 Jan 2027
+
+UOB's terms withhold UOB Rewards points on spend **posted** from 1 Jan 2027 (user, 2026-12-11, quoting UOB World's terms). The rule starts in January, and December's rows keep the 2026 rules (user: "applied next month, not this month").
+
+| Excluded | Strings the ledgers have shown |
+|---|---|
+| TrueMoney Wallet | every `TMN …` / `TMN*…`, `TrueMoney*…` |
+| 7-Eleven | `7-11 …` (and `TMN 7-11`, already TrueMoney) |
+| Transport and tolls, MCC 4111/4112/4131/4784, **BTS and MRT included** | `LINEPAY*BTS`, `LINEPAY*LP_BTS`, `MRT-BEM`, `SRT RED LINE`, `STATE RAILWAY`, `ARL.`, `Sri Rat Expressway` |
+| Government, MCC 9222/9311/9399/9402/9405 | none yet: mark `×0` by hand |
+| E-wallet top-ups, MCC 6540 | already out since 1 Jan 2025 |
+| MCC 5199, Makro PRO and every Makro branch, any channel | `MAKRO_…`, `WWW.MAKRO.PRO`, `HTTPS://WWW.MAKRO.PRO/`, `CP AXTRA` |
+
+- **Encoded** as `points_excluded_merchants` in `uob-world.yaml` (the same list in `uob-premier.yaml`, assumed to share the UOB Rewards terms), so `auto_classify` gives `×0` with a Note.
+- **The ×5 sync reads the same list** (`UOBWorldBonus._withheld_by_card`), by posting date. This matters because TrueMoney and LINE Pay are ×5 categories until then. A row of 30–31 Dec 2026 that posts in January is `×0`; the classifier, reading the transaction date, can't see that. The row still counts toward the ฿20,000, which counts every transaction.
+- **What's left at ×5:** online, dining, travel, FX and non-TrueMoney e-wallets such as `LINEPAY*LP_LINE MAN …`. Takumi's TrueMoney spend (`TMN 7-11`, `TMN*PROMPTPAY30`) and BTS fares earn nothing on this card from January.
 
 ## Points redemption
 

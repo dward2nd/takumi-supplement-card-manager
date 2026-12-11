@@ -28,7 +28,6 @@ from collections.abc import Callable
 
 from .. import promotions as promos
 from ..card_repo import CardRepo
-from ..ledger import PRIMARY_PREFIX
 from ..promotions import Classification, Promotion
 
 AfterRule = Callable[[Classification, dt.date, str, bool], Classification]
@@ -65,11 +64,8 @@ class Card:
         (`points_excluded_merchants`: prefix, date, note); `*` means every merchant."""
         if not self.repo or result.points_override == "×0":
             return result
-        name = merchant.strip().removeprefix(PRIMARY_PREFIX).strip().upper()
-        for ex in self.repo.points_excluded_merchants:
-            if date >= ex.effective_from and (ex.prefix == "*" or name.startswith(ex.prefix.upper())):
-                return with_points_withheld(result, ex.note, "merchant-points-exclusion")
-        return result
+        ex = self.repo.points_exclusion(merchant, date)
+        return with_points_withheld(result, ex.note, "merchant-points-exclusion") if ex else result
 
     # -- the template ------------------------------------------------------------
 
