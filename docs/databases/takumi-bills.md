@@ -205,6 +205,10 @@ The bill's `จ่ายแล้ว` was then set by hand, with nothing attache
 
 First case: UOB Makro 2026-09 (฿3,161.71). The ฿440.35 slip was followed by Baiboon's `PWP: MAKRO_CHIANGMAI 2` ฿171.43 (26 Sep, with `โอนยอดจากใบบุญ` +688.35) and the waived `CARD MEMBERSHIP FEE - WITH VAT 7%`, `CR CARD MEMBERSHIP FEE - INC OF VAT` ฿2,033.00 (30 Sep, with the cancelling pair on 2026-10-22). That leaves Baiboon's ฿516.92 and ฿0.01.
 
+### A payment with no slip
+
+Takumi may pay a bill in cash and get no slip (user, 2026-12-11). The bank's app, showing the payment, is the evidence. His rows are the same as for a slip: the `ชำระ…` row and any `โอนยอดจาก<name>` row. They're written with `lib.payments.record_primary_payment` directly, because `/update-bill` writes his payment rows only alongside a slip. Each row's Note, and the bill's, say "cash, no slip; confirmed in the app". The bill is closed once the payments cover `ยอดชำระ`. First case: Central The 1 `2026-12-05`, ฿1,171.58 in cash for Baiboon's share on 11 Dec, after ฿9,324.42 by slip on 6 Dec.
+
 ### Overpayments
 
 When the payments after a statement add up to more than it asked for, the bank credits the excess on the next statement and prints it as part of the previous balance. `/record-statement` reports this as `overpaid` and says so in the bill's Note (2026-10-06). Before that change it was labelled "balance carried from the previous statement". The ledger needs three rows on that card, all `×0` and dated on the extra payment:
