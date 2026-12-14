@@ -20,6 +20,8 @@ calendar month, supplements included. Takumi registered both before his
   SMT3  the same ฿200 at ฿2,000 again for 11–30 Nov 2026 ("รูดก่อน ได้ก่อน รับเครดิต
         เงินคืน คุ้มแบบ Double", 11.11), registered in UCHOOSE only. Read from the
         same page and its banner image on 2026-11-13.
+  SMT4  the same again for 12–31 Dec 2026 (12.12), UCHOOSE only. Read from the same
+        page and its banner (`…-Smallshopping-Detailpro-12-12.webp`) on 2026-12-14.
 
 The joint terms bar spend that counts in another Lotus's promotion, but SMP1
 and SMT2 share those terms and stack (the app shows both). Lotus's rows keep
@@ -212,4 +214,46 @@ class SMT3Promotion(SMT2Promotion):
     )
 
 
-PROMOTIONS = (SMP1Promotion, SMT2Promotion, SMT3Promotion)
+class SMT4Promotion(SMT3Promotion):
+    """SMT3 again for 12.12: ฿200 once at ฿2,000 of SMP1's categories, 12–31 Dec 2026.
+
+    As with SMT3, the threshold and the ฿200 are in the banner image
+    (`…-Smallshopping-Detailpro-12-12.webp`, "เมื่อใช้จ่ายครบ 2,000 บาทขึ้นไป/เดือน"); the
+    conditions give the 500 rights, the 12–31 Dec window and the ฿200 cap.
+    """
+
+    code = "SMT4"
+    campaign = (dt.date(2026, 12, 12), dt.date(2026, 12, 31))
+
+    ladder_rows: ClassVar = (
+        ("under ฿2,000", "nothing"),
+        ("฿2,000 or more, 12–31 Dec", "฿200, once"),
+    )
+    inclusions: ClassVar = (
+        "SMP1's categories (below), from 12 to 31 Dec 2026.",
+        *_INCLUSIONS,
+        "Register before spending, in UCHOOSE only (search \"SMT4\"). Spend before the registration "
+        "doesn't count. Supplements of every type count with the primary card.",
+        "Only the first 500 accounts to register and reach ฿2,000 are paid. Check the rights left in "
+        "UCHOOSE before every purchase. Registering only asks to join.",
+    )
+    crediting: ClassVar = (
+        "Within 30 days after December ends (by 30 Jan 2027), on the primary account's statement.",
+        "Cap: ฿200 per right per primary account.",
+        "Shares SMP1's joint terms and stacks with it, as SMT2 and SMT3 did.",
+    )
+
+    # Read 2026-12-14 next to SMT3Promotion (the page now shows SMT4).
+    predecessor = "SMT3"
+    related = ("SMP1", "SMT2")
+    changes: ClassVar = (
+        "Period: 12–31 Dec 2026, 20 days from 12.12 (SMT3: 11–30 Nov from 11.11). The ฿2,000 has to "
+        "be reached inside those 20 days; 1–11 Dec spend counts for SMP1 only.",
+        "Crediting falls by 30 Jan 2027, on the January statement (SMT3: by 30 Dec 2026).",
+        "Unchanged: ฿200 once at ฿2,000, the first 500 accounts, register before spending in UCHOOSE "
+        "only, the threshold and payout only in the banner, SMP1's categories and exclusions, "
+        "stacks with SMP1.",
+    )
+
+
+PROMOTIONS = (SMP1Promotion, SMT2Promotion, SMT3Promotion, SMT4Promotion)
