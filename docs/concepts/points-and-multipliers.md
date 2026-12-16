@@ -122,7 +122,16 @@ First pair: 51 points, …0581 → …2310, 2 Nov 2026 02:44, ref 099657559. Ear
 
 Second pair (2026-11-29): all 2,134 points of KTC UnionPay …1346 to KTC Digital VISA …0581, dated on the 27 Nov statement (date and ref unknown). Third and fourth pairs (2026-12-08): 517 points KTC Mastercard …5549 → …0581 and 35 points KTC JCB …0059 → …0581 (27 Nov), which were the 552 the audit couldn't place in …0581's +2,635. A transfer made on the cut-off day can land in different cycles on the two cards: the JCB's leg is billed on its 27 Dec cycle while …0581's 27 Nov statement already counts it. See [[../promotions/ktc-forever#Nov 2026 statements (audited 2026-11-29)]].
 
-**A friend's own points coming home get no Takumi → friend pair** (user, 2026-12-09). On 9 Dec 2026 (09:54, ref 101353024) Takumi moved 22 points from …1346 to Baiboon's …2310: the 22 her `[บัตรหลัก] CMU FITNESS CHIANGMAI TH` ฿564 (8 Dec) earned on his card. Her ledger already holds those points through the `[บัตรหลัก]` row, so a pair would count them twice on her side and take 22 off Takumi's. The pair was booked and archived the same day. The KTC statements of 27 Dec 2026 will still print −22 adjusted on …1346 and +22 on …2310, so per card number the ledgers read 22 high on …1346 and 22 low on …2310 until that cycle is handled. Don't let `/sync-points-balance` absorb the ±22 as balance rows: that would bring back the same double count. Both legs belong on Baiboon's ledger (her share leaving …1346, arriving on …2310). `/audit-rewards` would read a `[บัตรหลัก] ปรับคะแนน: …` leg as a redemption, though, so that needs a code change first. The Sep 2026 transfer of 22 points …1346 → …2310 above was probably the same case.
+**A friend's own points coming home get no Takumi → friend pair** (user, 2026-12-09). On 9 Dec 2026 (09:54, ref 101353024) Takumi moved 22 points from …1346 to Baiboon's …2310: the 22 her `[บัตรหลัก] CMU FITNESS CHIANGMAI TH` ฿564 (8 Dec) earned on his card. Her ledger already holds those points through the `[บัตรหลัก]` row, so a pair would count them twice on her side and take 22 off Takumi's. The pair was booked and archived the same day. The KTC statements of 27 Dec 2026 will still print −22 adjusted on …1346 and +22 on …2310, so per card number the ledgers read 22 high on …1346 and 22 low on …2310 until that cycle is handled. Don't let `/sync-points-balance` absorb the ±22 as balance rows: that would bring back the same double count. Both legs belong on Baiboon's ledger (her share leaving …1346, arriving on …2310). The Sep 2026 transfer of 22 points …1346 → …2310 above was probably the same case.
+
+**Both legs on the friend's ledger** (user, 2026-12-16: "transfer 25 points from Baiboon's KTC JCB to KTC UnionPay"). Her 16 Dec `[บัตรหลัก] FOCUS STORE-C.CHIANGMA CHIANGMAI TH` ฿640 earned 25 points on Takumi's KTC JCB …0059, and they went to her …2310. Both rows sit on her ledger, ฿0, `×0`, dated on the transfer and billed on its cycle:
+
+| Her card | `Name` | `ใช้คะแนน` |
+|---|---|---:|
+| `KTC JCB` (her row for …0059) | `[บัตรหลัก] ปรับคะแนน: โอนคะแนนไปบัตร KTC UnionPay …2310 (ใบบุญ)` | +25 |
+| `KTC UnionPay` (…2310) | `ปรับคะแนน: รับโอนคะแนนจากบัตร KTC JCB …0059 (เว็บ)` | −25 |
+
+The `[บัตรหลัก]` prefix puts the sending leg on …0059's points account, where KTC prints the −25 as adjusted. `/audit-rewards` reads the name past the prefix (2026-12-16), so the leg counts as a hand adjustment, not a redemption. Her total doesn't move and Takumi's ledger gets nothing. The 9 Dec ±22 can be booked the same way.
 
 ## Statement balance rows
 

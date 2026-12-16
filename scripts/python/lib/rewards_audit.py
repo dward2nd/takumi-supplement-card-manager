@@ -22,7 +22,9 @@ issuer's parser), total what the ledgers say for the same card and period:
     ledger — split lines, and (`[ปรับคะแนน] ปัดเศษ…`) the cycle's rounding —
     and count toward earned; `[คะแนนพิเศษ]` rows are bonus points (vs the
     bank's bonus); other `ใช้คะแนน` rows are redemptions (or, named
-    `ปรับคะแนน…`, the household's hand adjustments); `Reset …` rows and
+    `ปรับคะแนน…`, the household's hand adjustments — a friend's leg of a KTC
+    points transfer off Takumi's card is `[บัตรหลัก] ปรับคะแนน: …`, read past
+    the prefix); `Reset …` rows and
     `[ปรับคะแนน] ยอดคะแนนคงเหลือ…` rows (a card's balance set to a statement's
     printed outstanding points by /sync-points-balance) are ledger bookkeeping
     and are left out. Lotus's coins are compared too since 2026-10-05: the card's
@@ -42,7 +44,7 @@ from . import promotions
 from .bill_cycle import pattern_for_card
 from .cards import CardNotFoundError, find_card
 from .holders import HOLDERS
-from .ledger import cycle_rows
+from .ledger import PRIMARY_PREFIX, cycle_rows
 from .points import as_points, per_unit, row_points
 from .points_account import account_for, is_bookkeeping, period_for
 from .statements.model import RewardSummary, Statement
@@ -99,13 +101,17 @@ def tally(summary: RewardSummary, card: str, holder: str, parser: StatementParse
             used = as_points(r["points_redeemed"])
             pts = row_points(r["amount"], bpp, r["multiplier"], unit)
             t.earned += pts
-            if name.startswith(ROUNDING_ADJUSTMENT):
+            # A friend's `[บัตรหลัก]` share is classed by what follows the prefix:
+            # `[บัตรหลัก] ปรับคะแนน: โอนคะแนนไปบัตร …` is her points leaving
+            # Takumi's card, a hand adjustment like any transfer leg (2026-12-16).
+            kind = name.removeprefix(PRIMARY_PREFIX).strip()
+            if kind.startswith(ROUNDING_ADJUSTMENT):
                 t.rounding_adjustments -= used
-            elif name.startswith(SPLIT_ADJUSTMENT):
+            elif kind.startswith(SPLIT_ADJUSTMENT):
                 t.split_adjustments -= used
-            elif name.startswith(BONUS):
+            elif kind.startswith(BONUS):
                 t.bonus -= used
-            elif name.startswith(HAND_ADJUSTMENT):
+            elif kind.startswith(HAND_ADJUSTMENT):
                 t.adjustments -= used
             else:
                 t.redeemed += used
