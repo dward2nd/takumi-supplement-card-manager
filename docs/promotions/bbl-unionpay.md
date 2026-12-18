@@ -47,6 +47,7 @@ The window is 1 Jul 2026 to 30 Jun 2027, up to 23:59 on the last day.
 ## How the household reads it
 
 - **One quota per month for Takumi's account.** Takumi's and Baiboon's rows pool, and the bank credits Takumi's card. Baiboon's share is paid to her like the other primary-card credits ([[../concepts/promotion-bureau|trackers]]).
+- **First credit (18 Dec 2026):** `CB:60408-SPEND WORLDWIDE` −฿114.50, eight days after the 10 Dec statement, so well inside the 60 days. It is 2% of November's only spend, Baiboon's ฿5,725 Makro PRO order of 30 Nov (her `[บัตรหลัก]` row on Takumi's card). At the user's word it went on **her** ledger as `[บัตรหลัก] CB:60408-SPEND WORLDWIDE` (×0, no `% cb`, billed on the 10 Jan 2027 statement), like her Central The 1 B2SN1 credit, and settles her `BBL UnionPay 2% 1—30 Nov` tracker. That spend sits in both the calendar month and the cycle closing 10 Dec, so it doesn't settle month vs cycle.
 - **Calendar month by transaction date** is an assumption. The terms say only "a month" (`ต่อเดือน`), and the card's statement closes on the 10th. The full PDF (2026-11-27) doesn't settle this either. If the first statement shows the bank counting by statement cycle, switch the class to `period_basis = "bill_cycle"`.
 - **Below ฿2,000 nothing earns.** Every row that month has `% cb` unset. Once the month passes ฿2,000, the next sync gives every row in it 2%, first come, first served, until the ฿1,000 runs out. The row the cap runs out on, and every row after it, has `% cb` unset.
 
