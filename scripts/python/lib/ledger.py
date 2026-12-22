@@ -28,10 +28,11 @@ PRIMARY_PREFIX = "[บัตรหลัก]"
 # `AUTO DEBIT - <card>`). Only his ledger carries it.
 _PAYMENT_NAME_PREFIXES: tuple[str, ...] = ("ชำระ", "จ่าย", "AUTO DEBIT")
 
-# The separator after `CB` varies — a space, a hyphen before a batch number, or
-# a digit opening a campaign code — so this is a character class rather than a
+# The separator after `CB` varies — a space, a hyphen before a batch number, a
+# digit opening a campaign code, or Bangkok Bank's colon (`CB:60408-SPEND
+# WORLDWIDE`, 18 Dec 2026) — so this is a character class rather than a
 # `startswith("CB ")`.
-_CB_PREFIX_RE = re.compile(r"^CB[\s\-_0-9]")
+_CB_PREFIX_RE = re.compile(r"^CB[\s\-_:0-9]")
 
 # The household's line for a charge the merchant cancelled: `[ยกเลิก] <merchant>`,
 # or `[ยกเลิกรายการใช้จ่าย] <merchant>` on the 2025 rows.
@@ -44,10 +45,13 @@ CANCELLED_PREFIX_RE = re.compile(r"^\[ยกเลิก[^\]]*\]\s*")
 # charge re-split into installments on the card line (`REV-FC PLAN ON DEMAND: …`,
 # U PLAN): the charge still happened and the bank's spend campaigns still count it
 # (user, 2026-10-03), and fee waivers (`ANNUAL FEE CANCELLATION`, `VAT WAIVE ON
-# ANNUAL FEE CANCELLATION`, Lotus's Beyond, 6 Nov 2026). Cashback has its own test.
+# ANNUAL FEE CANCELLATION`, Lotus's Beyond, 6 Nov 2026; `CR CARD MEMBERSHIP FEE -
+# INC OF VAT`), and points paid out as a statement credit (`CASH REDEMPTION`, KTC
+# and Central The 1). Cashback has its own test.
 _BANK_CREDIT_RE = re.compile(
     r"REBATE|SPECIAL DISCOUNT|^CP\d+_|ADJUSTMENT|^PAYMENT\b|PAYMENT THANK YOU|DIRECT DEBIT|"
-    r"\bPWP\b|^INTEREST\b|^RESET\b|^REV-\w+ PLAN ON DEMAND\b|FEE CANCELLATION|\bWAIVE\b")
+    r"\bPWP\b|^INTEREST\b|^RESET\b|^REV-\w+ PLAN ON DEMAND\b|FEE CANCELLATION|\bWAIVE\b|"
+    r"MEMBERSHIP FEE|^CASH REDEMPTION\b")
 
 
 def title_text(page: dict) -> str:
