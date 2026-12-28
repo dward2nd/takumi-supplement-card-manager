@@ -30,7 +30,8 @@ _PRODUCT = re.compile(r"TYPE OF CARD : (.+)")
 _NUMBER = re.compile(r"\b\d{4}-\d\dXX-XXXX-(\d{4})\b")
 _DATE = re.compile(r"(\d\d)/(\d\d)/(\d\d)")
 _TOTAL = re.compile(r"ยอดที่ต้องช\S*ระ/ช\S*ระเกิน \(-\) (-?[\d,]+\.\d\d)(-?)")
-_PREV = re.compile(r"^ยอดเรียกเก็บรอบที่แล้ว (-?[\d,]+\.\d\d)$")
+# A credit balance prints the detached minus too: `ยอดเรียกเก็บรอบที่แล้ว - 154.50` (…5549, 27 Dec 2026).
+_PREV = re.compile(r"^ยอดเรียกเก็บรอบที่แล้ว (- ?)?([\d,]+\.\d\d)$")
 _LINE = re.compile(r"^(\d\d)/(\d\d)/(\d\d) \d\d/\d\d/\d\d (.+?) (- )?([\d,]+\.\d\d)$")
 _SUMMARY = re.compile(r"^สรุปยอดรอบนี้ .+ (-?[\d,]+\.\d\d)$")
 
@@ -72,7 +73,7 @@ def parse(text: str) -> Statement:
     inside = False
     for ln in (l.strip() for l in text.splitlines()):
         if (m := _PREV.match(ln)):
-            prev, inside = parse_amount(m.group(1)), True
+            prev, inside = parse_amount(m.group(2)) * (-1 if m.group(1) else 1), True
             continue
         if _SUMMARY.match(ln):
             break

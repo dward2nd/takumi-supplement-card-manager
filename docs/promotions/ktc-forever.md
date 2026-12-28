@@ -73,6 +73,16 @@ Which food rows those are can't be pinned down without MCCs, so the ledger is le
 - **…5549's cash redemption:** `CASH REDEMPTION` −฿154.50 on 3 Nov took 1,545 points (10 points a baht; the box prints 0 earned, −517 adjusted, 1,545 redeemed, 0 outstanding from September's 2,062). The statement closed on that credit (−฿154.50, ฿0 due), so it gets no bill; a `[ยอดยกมาจากรอบ 2026-11]` pair carries it to the 27 Dec cycle, where `WWW.GRAB.COM BANGKOK TH` ฿154.50 (30 Nov) uses it up. The redemption row carries `ใช้คะแนน` 1,545, and the card reads 6 points (user, 2026-12-08: the Grab's 6).
 - **KTC counts across cycles** (user, 2026-11-29: ฿15 then ฿35 earns 0, then 2). A remainder left over in one cycle can finish a ฿25 block in the next. So per-cycle rounding rows can't catch every point. Both cards were 1 short at the 27 Oct statement. …0581's own box also adds up to 5,623 (2,935 + 53 + 2,635) where it prints 5,624. KBank, by contrast, counts strictly within each bill cycle (user).
 
+## Dec 2026 statements (audited 2026-12-28)
+
+Baiboon's …2310 wasn't in this batch.
+
+- **Takumi's …5549:** exact. 6 earned, 6 outstanding.
+- **Takumi's …0581:** 8 printed, 500 redeemed, 5,132 outstanding. The cycle's ฿207.00 rounded once gives the 8, and 5,624 + 8 − 500 = 5,132. All of the ledger's gap is two `LOTUS'S 3797 JED YOT3` lines it didn't have yet (฿49, ฿15) plus rounding: nearly every line on this card is under ฿25.
+- **Takumi's …0059 (JCB):** 120 printed = ฿3,024.00 rounded once. The −25 adjusted is Baiboon's 16 Dec transfer. The 35 points moved to …0581 on 27 Nov don't print on this statement. 96 outstanding is 13 more than the ledger will hold once the missing `PF_LINE MAN WONGNAI` ฿60 and the rounding row are in: the ledger had 23 points when 35 left (12 short), and the last 1 looks like a remainder carried across cycles.
+- **Takumi's …1346:** 173 printed, where all ฿4,433.60 would give 177. So ฿83.61–108.60 earned nothing. `PA NOI COCONUT SMOOTHI` (four lines, ฿95) is the only single merchant that fits, and a smoothie stall is a likely rule (16) shop (MCC 5814 or 5499). Three pairs fit too: any two of `MARKERT SUMMIT DRINK` ฿50, `TOM YUM GOONG NOODLE` ฿50 and `BIRDNOK` ฿40. Baiboon's …2310 statement may help, since it has a `TOM YUM GOONG NOODLE` ฿75 line. **Open.**
+- **…1346 printed −25 adjusted, not the −22 expected** from the 9 Dec transfer to …2310 ([[../concepts/points-and-multipliers|points-and-multipliers]]). 25 is all that Baiboon's `[บัตรหลัก]` rows earned there this cycle: `CMU FITNESS` 22 + his ฿79 half of `SUKI CHANGPHUEAK` 3. A second transfer of 3 points would explain it, but nobody has confirmed one. **Open.** Until it's settled, don't let `/sync-points-balance` write this card's row (the dry run plans −20).
+
 ## From 1 Dec 2026 (notice on the 27 Oct statements)
 
 > ตั้งแต่ 1/12/69 1) เคทีซีจะจำกัดยอดใช้จ่ายสูงสุด 20,000 บาท/MCC/บัตร/เดือนหรือรอบบัญชี (ตามแต่ละประเภทบัตร) ที่นำมาคำนวณเพื่อมอบคะแนน KTC/เครดิตเงินคืน สำหรับรายการใช้จ่ายผ่านบัตรเครดิต KTC ในหมวดธุรกิจร้านค้าปลีกสินค้าราคาประหยัด ซูเปอร์มาร์เก็ต ไฮเปอร์มาร์เก็ต และร้านค้าในลักษณะเดียวกัน (MCC 5310, 5333, 5411, 5499) 2) ยกเว้นการให้คะแนน KTC FOREVER สำหรับรายการใช้จ่ายผ่านบัตรเครดิต KTC UNIONPAY ณ ร้านค้าที่จดทะเบียนในประเทศนิวซีแลนด์

@@ -308,3 +308,20 @@ Closing 2026-09-27, due 2026-10-12. Takumi paid all three from slips on 28 Sep, 
 - `โอนยอดจากใบบุญ` +1,890.70 was added at statement time, as the KTC rule above says. In August Baiboon paid her 1346 share to KTC herself (`Payment-BAY Internet` −376.00 on 6 Sep). In September she transferred it to Takumi with her own …2310 bill (฿9,797.38, 6 Oct) and he paid KTC the same day (Krungsri bill payment, memo `1346 - KTC UnionPay (ส่วนของใบบุญ)`). Because the transfer row already existed, that slip took only `payment_amount`, no `payment_covers`.
 - Baiboon's own statement (…2310, ฿7,906.68) went on **her** KTC UnionPay bill with the 1346 PDF, as in August: ฿9,797.38 = 7,906.68 + her 1,890.70 of `[บัตรหลัก]` shares. Three of its lines (฿514.00) were missing from her ledger and were added.
 - Points: `CNX BC DOM L2 LS(6110)` (Bonchon at Chiang Mai airport, ฿478.46, split Takumi 281.06 / Baiboon 197.40) earned nothing: fast food, MCC 5814, KTC UnionPay rule (16). Both halves are `×0`. The petrol lines (`BANGCHAK …` ฿940, `BSRC-…` ฿686.20) earned, so KTC UnionPay has no petrol exclusion (see [[../promotions/ktc-forever|ktc-forever]]).
+
+### KTC — 2026-12 statements (filed 2026-12-28)
+
+Closing 2026-12-27, due 2027-01-11. Filed with `/update-bill`, not `/record-statement`: each draft was completed at the printed total, and the four PDFs were matched against all three ledgers.
+
+| Bill | Printed | Split | Draft estimate |
+|---|---:|---|---:|
+| KTC UnionPay 2026-12 (1346) | 4,433.60 | เว็บ 3,750.60 + ใบบุญ 643.00 + 40.00 unrecorded | 4,393.60 |
+| KTC JCB 2026-12 (0059) | 3,024.00 | เว็บ 2,324.00 + ใบบุญ 640.00 + 60.00 unrecorded | 2,964.00 |
+| KTC Digital VISA 2026-12 (0581) | 207.00 | เว็บ 143.00 + 64.00 unrecorded | 143.00 |
+| KTC Mastercard 2026-12 (5549) | 0.00 | เว็บ 154.50 − 154.50 carried from 2026-11 | 0.00 |
+
+- **Unrecorded lines** when filed, ฿164.00 in all: `BIRDNOK CITY THA` ฿40 (24 Dec), `PF_LINE MAN WONGNAI BANGKOK THA` ฿60 (22 Dec), and `LOTUS'S 3797 JED YOT3, CH CHIANGMAI THA` ฿49 (22 Dec) and ฿15 (26 Dec). Each bill's Note names its own.
+- **The Mastercard's ฿0 bill** was closed as paid. Its statement opens with `ยอดเรียกเก็บรอบที่แล้ว - 154.50`, a detached minus `KTCParser` couldn't read, so it dropped the Grab line and still passed its self-check at 0 = 0. Fixed 2026-12-28.
+- **`FOCUS STORE-C.CHIANGMAI A`** ฿2,280 is one printed line: Takumi's ฿1,640 + Baiboon's `[บัตรหลัก]` ฿640. The ledger spells it `FOCUS STORE-C.CHIANGMA`, so `/record-statement` doesn't pair them, and its dry run plans a second ฿2,280 row. Don't run it on this statement as it stands.
+- **Baiboon's bills**: `KTC JCB 2026-12` (฿640.00) got the 0059 PDF and was finalized. `KTC UnionPay 2026-12` (฿1,826.10) got the 1346 PDF and stays `[DRAFT]` until his own …2310 statement arrives.
+- **Points**: [[../promotions/ktc-forever#Dec 2026 statements (audited 2026-12-28)|ktc-forever]].
