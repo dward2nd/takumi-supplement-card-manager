@@ -325,3 +325,7 @@ Closing 2026-12-27, due 2027-01-11. Filed with `/update-bill`, not `/record-stat
 - **`FOCUS STORE-C.CHIANGMAI A`** ฿2,280 is one printed line: Takumi's ฿1,640 + Baiboon's `[บัตรหลัก]` ฿640. The ledger spells it `FOCUS STORE-C.CHIANGMA`, so `/record-statement` doesn't pair them, and its dry run plans a second ฿2,280 row. Don't run it on this statement as it stands.
 - **Baiboon's bills**: `KTC JCB 2026-12` (฿640.00) got the 0059 PDF and was finalized. `KTC UnionPay 2026-12` (฿1,826.10) got the 1346 PDF and stays `[DRAFT]` until his own …2310 statement arrives.
 - **Points**: [[../promotions/ktc-forever#Dec 2026 statements (audited 2026-12-28)|ktc-forever]].
+
+### ttb so smart — 2026-12 statement (filed 2026-12-28)
+
+Closing 2026-12-27, due 2027-01-16. ฿1,616.04 = เว็บ ฿215.94 (water bill ฿365.94 − `CB UNIQLO OCT26` ฿150.00) + ใบบุญ ฿1,400.10 (`GENSTATION`, Caltex), equal to the draft. Filed with `/update-bill` on both his bill and Baiboon's, with `due_date` passed by hand because ttb has no parser. `/audit-bill` on the hand-transcribed lines matched every one. Takumi's sub-total prints ฿365.94: ttb leaves credits out of a section's `SUB TOTAL BALANCE` and nets them only in `GRAND TOTAL`. The two November fuel credits hadn't posted yet ([[../promotions/ttb-2026|ttb-2026]]).
