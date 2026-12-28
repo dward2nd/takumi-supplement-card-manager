@@ -44,11 +44,25 @@ The UOB app shows each loan's term as **two lines**, a principal (`PRIN`) and an
 | ฿16,000 (drawn 16 Nov) | `[บัตรหลัก] MPFCDM00002 MONTHLY PRIN 01/12` | 1,279.28 | ฿1,399.15 instalment − 16,000 × 8.99% ÷ 12 (฿119.87) |
 | | `[บัตรหลัก] MPFCDM00002 MONTHLY INT 01/12` | 39.41 | 16,000 × 8.99% × 10/365 (16–25 Nov) |
 
-So principal follows the 30/360 amortisation table: the fixed instalment less a flat month's interest on the opening balance, rising each month. Interest is charged on the **actual days** since the last statement (from the draw date for term 1). A term is therefore never the nominal instalment: term 1 came to ฿1,746.89 and ฿1,318.69, ฿3,065.58 in all against the ฿3,148.09 first estimated. Both formulas reproduce the app to the satang, but they are inferred from one month. Check them against the next term.
+So principal follows the 30/360 amortisation table: the fixed instalment less a flat month's interest on the opening balance, rising each month. Interest is charged on the **actual days** since the last statement (from the draw date for term 1). A term is therefore never the nominal instalment: term 1 came to ฿1,746.89 and ฿1,318.69, ฿3,065.58 in all against the ฿3,148.09 first estimated. Both formulas reproduce term 1 to the satang, but only term 1: from term 2 the principal is worked out differently ([[#Term 02/12 (25 Dec 2026)|below]]).
 
 The two placeholder rows (`[บัตรหลัก] CASH LOAN INSTALLMENT 01/12` ฿1,748.94 and ฿1,399.15) were archived and the four rows above written in their place. `[DRAFT] UOB Cash Plus 2026-11` on Nuta's Bills DB was refreshed to ฿3,065.58.
 
-**`/populate-installment` can't produce later terms.** It copies the seed term's amount into the next term, and it tells plans apart by amount within 2%. Both PRIN lines grow every month, and the INT lines change with the balance and the day count: the ฿16,000 loan's interest jumps from ฿39.41 (10 days) to about ฿108.77 (30 days to 25 Dec), out of its own cluster. By the formulas above, term 02/12 should be PRIN ฿1,611.09 + INT ≈ ฿135.96 on the ฿20,000 loan and PRIN ฿1,288.87 + INT ≈ ฿108.77 on the ฿16,000 one. Until a cash-loan class computes the schedule, enter each term from the app or the statement, and pass `skip_populate_installments: true` to `/prepare-bill` for a Cash Plus bill.
+**`/populate-installment` can't produce later terms.** It copies the seed term's amount into the next term, and it tells plans apart by amount within 2%. Both PRIN lines grow every month, and the INT lines change with the balance and the day count: the ฿16,000 loan's interest jumps from ฿39.41 (10 days) to about ฿108.77 (30 days to 25 Dec), out of its own cluster. Until a cash-loan class computes the schedule, enter each term from the app or the statement, and pass `skip_populate_installments: true` to `/prepare-bill` for a Cash Plus bill.
+
+## Term 02/12 (25 Dec 2026)
+
+The figures the user gave on 28 Dec 2026 correct the term-1 formulas:
+
+| Loan | INT 02/12 | PRIN 02/12 | Sum | Estimate had been |
+|---|---:|---:|---:|---|
+| ฿20,000 | 145.03 | 1,603.91 | **1,748.94** | 135.96 + 1,611.09 |
+| ฿16,000 | 116.02 | 1,283.13 | **1,399.15** | 108.77 + 1,288.87 |
+
+- **The two lines add up to the fixed instalment.** Principal = instalment − the interest actually charged, not less a flat 30/360 month. Term 1 was the exception (its sums were ฿1,746.89 and ฿1,318.69). A Cash Plus bill with both loans is therefore ฿3,148.09 from term 2 on, until the last term.
+- **Interest = balance × 8.99% × days/365, and this term had 32 days**, on ฿18,400.89 and ฿14,720.72. Counted from 26 Nov, 32 days end on 27 Dec, not on the 25 Dec cycle date. The likely reason is a statement dated 27 Dec, as UOB did for September ([[../concepts/bill-cycle-patterns|bill-cycle-patterns]]). Check it on the PDF.
+
+Balances after term 2: ฿16,796.98 and ฿13,437.59. To estimate term 3, take the interest for the days to the next statement date, and the principal as the rest of the instalment. Nuta's four rows, estimated on 15 Dec, were corrected in place on 28 Dec.
 
 ## Second loan (2026-11-16)
 
