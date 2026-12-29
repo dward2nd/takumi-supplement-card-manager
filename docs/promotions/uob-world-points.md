@@ -69,7 +69,7 @@ UOB World has a real points balance, and it gets redeemed — e.g. a `Major Comb
 ## Open questions
 
 - **What is the real `effective_start`?** `2025-01-01` is inferred from first observation, not sourced. Baiboon's data begins around then, so the bonus may well be older than the ledger.
-- **Does `×5` apply to foreign-currency (non-THB) charges?** All observed `×0` foreign rows were THB-billed, so the genuine-foreign-currency case is untested on this card.
+- **Does `×5` apply to foreign-currency (non-THB) charges?** Yes (25 Dec 2026 statement): `HACKTHEBOX FOLKESTONE, K` USD 30.00 = ฿1,053.19 accounts for exactly the 210 points (42 × 5) the ledger was short. The `×0` foreign rows were all THB-billed.
 
 ## See also
 

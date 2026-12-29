@@ -75,13 +75,14 @@ Which food rows those are can't be pinned down without MCCs, so the ledger is le
 
 ## Dec 2026 statements (audited 2026-12-28)
 
-Baiboon's …2310 wasn't in this batch.
+Baiboon's …2310 was audited on 2026-12-29, after the four missing lines went into Takumi's ledger.
 
 - **Takumi's …5549:** exact. 6 earned, 6 outstanding.
 - **Takumi's …0581:** 8 printed, 500 redeemed, 5,132 outstanding. The cycle's ฿207.00 rounded once gives the 8, and 5,624 + 8 − 500 = 5,132. All of the ledger's gap is two `LOTUS'S 3797 JED YOT3` lines it didn't have yet (฿49, ฿15) plus rounding: nearly every line on this card is under ฿25.
 - **Takumi's …0059 (JCB):** 120 printed = ฿3,024.00 rounded once. The −25 adjusted is Baiboon's 16 Dec transfer. The 35 points moved to …0581 on 27 Nov don't print on this statement. 96 outstanding is 13 more than the ledger will hold once the missing `PF_LINE MAN WONGNAI` ฿60 and the rounding row are in: the ledger had 23 points when 35 left (12 short), and the last 1 looks like a remainder carried across cycles.
-- **Takumi's …1346:** 173 printed, where all ฿4,433.60 would give 177. So ฿83.61–108.60 earned nothing. `PA NOI COCONUT SMOOTHI` (four lines, ฿95) is the only single merchant that fits, and a smoothie stall is a likely rule (16) shop (MCC 5814 or 5499). Three pairs fit too: any two of `MARKERT SUMMIT DRINK` ฿50, `TOM YUM GOONG NOODLE` ฿50 and `BIRDNOK` ฿40. Baiboon's …2310 statement may help, since it has a `TOM YUM GOONG NOODLE` ฿75 line. **Open.**
-- **…1346 printed −25 adjusted, not the −22 expected** from the 9 Dec transfer to …2310 ([[../concepts/points-and-multipliers|points-and-multipliers]]). 25 is all that Baiboon's `[บัตรหลัก]` rows earned there this cycle: `CMU FITNESS` 22 + his ฿79 half of `SUKI CHANGPHUEAK` 3. A second transfer of 3 points would explain it, but nobody has confirmed one. **Open.** Until it's settled, don't let `/sync-points-balance` write this card's row (the dry run plans −20).
+- **Takumi's …1346:** 173 printed, where all ฿4,433.60 would give 177. So ฿83.61–108.60 earned nothing. `PA NOI COCONUT SMOOTHI` (four lines, ฿95) is the only single merchant that fits, and a smoothie stall is a likely rule (16) shop (MCC 5814 or 5499). Three pairs fit too: any two of `MARKERT SUMMIT DRINK` ฿50, `TOM YUM GOONG NOODLE` ฿50 and `BIRDNOK` ฿40. Baiboon's …2310 statement may help, since it has a `TOM YUM GOONG NOODLE` ฿75 line. **Open**, but …2310 narrows it: `TOM YUM GOONG NOODLE` earned there, which leaves the smoothies or `MARKERT SUMMIT DRINK` + `BIRDNOK` (฿90).
+- **Baiboon's …2310:** 68 printed, where all ฿1,761.10 would give 70. So ฿36.11–61.10 earned nothing, and `ORGANIC VEGETABLES BAN` ฿37.60 is the only merchant that fits (a grocer, likely MCC 5411 or 5499). `TOM YUM GOONG NOODLE` ฿75 is too big to be the one left out. The ledger's 52 lacks `FRY THANK GRILL` ฿400 (16 points).
+- **…1346 printed −25 adjusted, not the −22 expected** from the 9 Dec transfer to …2310 ([[../concepts/points-and-multipliers|points-and-multipliers]]). 25 is all that Baiboon's `[บัตรหลัก]` rows earned there this cycle: `CMU FITNESS` 22 + his ฿79 half of `SUKI CHANGPHUEAK` 3. …2310 confirms the bank moved 25: its +50 adjusted is 25 from the JCB (16 Dec) + 25 from …1346. The ledger holds only the JCB pair; the …1346 pair was left unbooked (user, 2026-12-18: skip for now). Until it's booked, don't let `/sync-points-balance` write either UnionPay row.
 
 ## From 1 Dec 2026 (notice on the 27 Oct statements)
 

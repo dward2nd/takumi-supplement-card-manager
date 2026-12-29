@@ -315,16 +315,35 @@ Closing 2026-12-27, due 2027-01-11. Filed with `/update-bill`, not `/record-stat
 
 | Bill | Printed | Split | Draft estimate |
 |---|---:|---|---:|
-| KTC UnionPay 2026-12 (1346) | 4,433.60 | เว็บ 3,750.60 + ใบบุญ 643.00 + 40.00 unrecorded | 4,393.60 |
-| KTC JCB 2026-12 (0059) | 3,024.00 | เว็บ 2,324.00 + ใบบุญ 640.00 + 60.00 unrecorded | 2,964.00 |
-| KTC Digital VISA 2026-12 (0581) | 207.00 | เว็บ 143.00 + 64.00 unrecorded | 143.00 |
+| KTC UnionPay 2026-12 (1346) | 4,433.60 | เว็บ 3,790.60 + ใบบุญ 643.00 | 4,393.60 |
+| KTC JCB 2026-12 (0059) | 3,024.00 | เว็บ 2,384.00 + ใบบุญ 640.00 | 2,964.00 |
+| KTC Digital VISA 2026-12 (0581) | 207.00 | เว็บ 207.00 | 143.00 |
 | KTC Mastercard 2026-12 (5549) | 0.00 | เว็บ 154.50 − 154.50 carried from 2026-11 | 0.00 |
 
-- **Unrecorded lines** when filed, ฿164.00 in all: `BIRDNOK CITY THA` ฿40 (24 Dec), `PF_LINE MAN WONGNAI BANGKOK THA` ฿60 (22 Dec), and `LOTUS'S 3797 JED YOT3, CH CHIANGMAI THA` ฿49 (22 Dec) and ฿15 (26 Dec). Each bill's Note names its own.
+- **Four lines were in no ledger** when filed, ฿164.00 in all, and were added as Takumi's on 2026-12-29 (user), with `โอนยอดจากใบบุญ` +643.00 (UnionPay) and +640.00 (JCB): `BIRDNOK CITY THA` ฿40 (24 Dec), `PF_LINE MAN WONGNAI BANGKOK THA` ฿60 (22 Dec), and `LOTUS'S 3797 JED YOT3, CH CHIANGMAI THA` ฿49 (22 Dec) and ฿15 (26 Dec). They account for the whole gap between the drafts and the printed totals.
 - **The Mastercard's ฿0 bill** was closed as paid. Its statement opens with `ยอดเรียกเก็บรอบที่แล้ว - 154.50`, a detached minus `KTCParser` couldn't read, so it dropped the Grab line and still passed its self-check at 0 = 0. Fixed 2026-12-28.
 - **`FOCUS STORE-C.CHIANGMAI A`** ฿2,280 is one printed line: Takumi's ฿1,640 + Baiboon's `[บัตรหลัก]` ฿640. The ledger spells it `FOCUS STORE-C.CHIANGMA`, so `/record-statement` doesn't pair them, and its dry run plans a second ฿2,280 row. Don't run it on this statement as it stands.
-- **Baiboon's bills**: `KTC JCB 2026-12` (฿640.00) got the 0059 PDF and was finalized. `KTC UnionPay 2026-12` (฿1,826.10) got the 1346 PDF and stays `[DRAFT]` until his own …2310 statement arrives.
+- **Baiboon's bills**: `KTC JCB 2026-12` (฿640.00) got the 0059 PDF and was finalized. `KTC UnionPay 2026-12` carries the 1346 and …2310 PDFs. His …2310 printed ฿1,761.10, so the bill should come to ฿2,404.10 (+ ฿643.00 of `[บัตรหลัก]` shares). The ledger gives ฿2,004.10: `FRY THANK GRILL CITY THA` ฿400.00 (25 Dec) isn't in it. The draft was refreshed to ฿2,004.10 on 2026-12-29 (its ฿1,826.10 predated `SUKI CHANGPHUEAK` ฿178) and stays `[DRAFT]` until the ฿400 is settled.
 - **Points**: [[../promotions/ktc-forever#Dec 2026 statements (audited 2026-12-28)|ktc-forever]].
+
+### UOB — 2026-12 statements (filed 2026-12-29)
+
+Cycle closed 2026-12-25; printed 2026-12-27, due 2027-01-19. The main PDF covers Premier, World, One and Makro, and Cash Plus has its own. Filed with `/update-bill` at the printed totals.
+
+| Bill | Printed | Split | Draft estimate |
+|---|---:|---|---:|
+| UOB World 2026-12 | 8,442.34 | เว็บ 7,526.84 + ใบบุญ 915.50 | 7,314.15 |
+| UOB One 2026-12 | 17,220.81 | เว็บ 768.78 + ใบบุญ 404.00 + นุตา 16,048.03 | 14,572.56 |
+| UOB Makro 2026-12 | 1,000.00 | เว็บ 1,000.00 | 1,000.00 |
+| UOB Cash Plus 2026-12 | 3,148.09 | นุตา 3,148.09 | 3,148.09 |
+| UOB Premier 2026-12 | 5,350.00 | annual fee, **not filed** | – |
+
+- **UOB World**: `HACKTHEBOX FOLKESTONE, K` USD 30.00 = ฿1,053.19 (22 Dec) isn't in Takumi's ledger. It's the only missing line: the two ledgers sum to ฿7,389.15, the printed total less this charge. The draft's other ฿75.00 was rows added after it was drafted.
+- **UOB One**: five of Nuta's printed lines aren't in her ledger: `MAKRO_CHONBURI` ฿2,400.25 and `TMN 7-11` ฿55.00 (27 Nov), `WWW.GRAB.COM` ฿52.00 (3 Dec), `SHOPEEFOOD` ฿82.00 (16 Dec), `WWW.GRAB.COM` ฿120.00 (21 Dec). Her ledger has a `WWW.GRAB.COM` ฿61 on 3 Dec that isn't printed, probably the ฿52 ride. Net ฿2,648.25. Her bill has the PDF and stays `[DRAFT]` at ฿13,113.43.
+- **The 1% credit confirms two of them.** UOB credited ฿101.97. The Bureau's split gives ฿100.60 on ฿10,059.78, and 1% of that plus ฿55 + ฿82 is ฿101.97.
+- **UOB Premier**: the only line is `CARD MEMBERSHIP FEE - WITH VAT 7%` ฿5,350.00 (30 Nov, posted 25 Dec). No row or bill was made. `/record-statement` refuses the account because …4657, a number with no activity, isn't in `uob-premier.yaml`.
+- **Friends' bills**: Baiboon's UOB World (฿915.50) and UOB One (฿379.60 = 404.00 − 24.40 cashback) and Nuta's Cash Plus (฿3,148.09) were finalized, unpaid.
+- **Points**: [[../cards/uob-world|uob-world]].
 
 ### ttb so smart — 2026-12 statement (filed 2026-12-28)
 

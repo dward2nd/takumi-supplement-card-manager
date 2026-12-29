@@ -60,7 +60,7 @@ The figures the user gave on 28 Dec 2026 correct the term-1 formulas:
 | ฿16,000 | 116.02 | 1,283.13 | **1,399.15** | 108.77 + 1,288.87 |
 
 - **The two lines add up to the fixed instalment.** Principal = instalment − the interest actually charged, not less a flat 30/360 month. Term 1 was the exception (its sums were ฿1,746.89 and ฿1,318.69). A Cash Plus bill with both loans is therefore ฿3,148.09 from term 2 on, until the last term.
-- **Interest = balance × 8.99% × days/365, and this term had 32 days**, on ฿18,400.89 and ฿14,720.72. Counted from 26 Nov, 32 days end on 27 Dec, not on the 25 Dec cycle date. The likely reason is a statement dated 27 Dec, as UOB did for September ([[../concepts/bill-cycle-patterns|bill-cycle-patterns]]). Check it on the PDF.
+- **Interest = balance × 8.99% × days/365, and this term had 32 days**, on ฿18,400.89 and ฿14,720.72. Counted from 26 Nov, 32 days end on 27 Dec, not on the 25 Dec cycle date. The PDF confirms why: its statement date is 27 Dec 2026, due 19 Jan 2027, as UOB did for September ([[../concepts/bill-cycle-patterns|bill-cycle-patterns]]). It prints the four lines above to the satang, ฿3,148.09 in all.
 
 Balances after term 2: ฿16,796.98 and ฿13,437.59. To estimate term 3, take the interest for the days to the next statement date, and the principal as the rest of the instalment. Nuta's four rows, estimated on 15 Dec, were corrected in place on 28 Dec.
 
