@@ -336,12 +336,12 @@ Cycle closed 2026-12-25; printed 2026-12-27, due 2027-01-19. The main PDF covers
 | UOB One 2026-12 | 17,220.81 | เว็บ 768.78 + ใบบุญ 404.00 + นุตา 16,048.03 | 14,572.56 |
 | UOB Makro 2026-12 | 1,000.00 | เว็บ 1,000.00 | 1,000.00 |
 | UOB Cash Plus 2026-12 | 3,148.09 | นุตา 3,148.09 | 3,148.09 |
-| UOB Premier 2026-12 | 5,350.00 | annual fee, **not filed** | – |
+| UOB Premier 2026-12 | 5,350.00 | เว็บ 5,350.00 (annual fee) | – |
 
 - **UOB World**: `HACKTHEBOX FOLKESTONE, K` USD 30.00 = ฿1,053.19 (22 Dec) was missing from Takumi's ledger, the only missing line, and was added on 2026-12-29 (user). The two ledgers now sum to the printed total. The draft's other ฿75.00 was rows added after it was drafted.
 - **UOB One**: five of Nuta's printed lines weren't in her ledger: `MAKRO_CHONBURI` ฿2,400.25 and `TMN 7-11` ฿55.00 (27 Nov), `WWW.GRAB.COM` ฿52.00 (3 Dec), `SHOPEEFOOD` ฿82.00 (16 Dec), `WWW.GRAB.COM` ฿120.00 (21 Dec). Her ฿61 `WWW.GRAB.COM` of 3 Dec isn't printed: it was the ฿52 ride. On 2026-12-29 (user) the other four were added and the ฿61 became ฿52, net ฿2,648.25. Makro in-store has no `% cb`. Her cashback credit rows were recalculated in place (1% −100.60 → −101.97, 5% −172.75 → −178.30), so nothing linked to them broke. Her bill is final at ฿15,754.76 = 16,048.03 printed − 293.27 cashback.
 - **The 1% credit now matches exactly**: UOB credited ฿101.97, and the ledger gives 1% of ฿10,196.78. Before the ฿55 and ฿82 lines went in it gave ฿100.60. The match also shows the ฿2,400.25 at Makro earned nothing.
-- **UOB Premier**: the only line is `CARD MEMBERSHIP FEE - WITH VAT 7%` ฿5,350.00 (30 Nov, posted 25 Dec). No row or bill was made. `/record-statement` refuses the account because …4657, a number with no activity, isn't in `uob-premier.yaml`.
+- **UOB Premier**: the only line is `CARD MEMBERSHIP FEE - WITH VAT 7%` ฿5,350.00 (30 Nov, posted 25 Dec). The row (`×0`) and the bill were made on 2026-12-29, unpaid. The user will ask UOB to waive the fee later; when the waiver posts, book it as UOB Makro's was in September ([[#Payments]]). `/record-statement` still refuses the account, because …4657, a number with no activity, isn't in `uob-premier.yaml`.
 - **Friends' bills**: Baiboon's UOB World (฿915.50) and UOB One (฿379.60 = 404.00 − 24.40 cashback) and Nuta's Cash Plus (฿3,148.09) were finalized, unpaid.
 - **Points**: [[../cards/uob-world|uob-world]].
 
