@@ -348,7 +348,7 @@ What changed or worked this month. The detail is under *New site tricks* at the 
 - So read twice: once after midnight, then again after 00:15 for everything that looked ended.
 
 **Blocks and limits**
-- **krungsricard.com** blocks after roughly 50 quick requests. The block page can return status 200: check for about 850 bytes or the word `Incapsula`. Read the pages that matter first (NOW, the listing), slowly, and give the site to one researcher.
+- **krungsricard.com** blocks after roughly 50 quick requests. The block page can return status 200: check for about 850 bytes or the word `Incapsula`. Read the pages that matter first (NOW, the listing), slowly, and give the site to one researcher. The block lifted by itself within half an hour (00:13 to 00:42).
 - **cardx.co.th** returns near-empty pages after four to eight page loads. Start a new session and wait at least 13 seconds between pages.
 - **KTC keeps ended pages reachable** and extends live ones at the same address. Trust the category list, and re-read the period line.
 

@@ -126,7 +126,7 @@ researched: 2027-01-01
 | Robinson Season of Giving `rbs-season-202612` | `RBS2` | to **4 Jan** | ฿2k → 50 · ฿10k → 300 · ฿20k → 700 · ฿50k → 2,500 | ฿100 / 500 / 1,300 / 3,500 |
 | **Robinson Salesation `rbs-salesation-202701`** | **`RBSA1`** | **5–20 Jan** | ฿10k → 300 · ฿20k → 700 · ฿50k → 2,500 | ฿500 / 1,300 / 3,500 |
 
-- `CDS80` and `RBSA1`: ≤ ฿2,500 a slip, ≤ ฿25,000 an account. Excluded: Central App, **MUJI**, gift cards, other wallets, some branches.
+- `CDS80` and `RBSA1`: ≤ ฿2,500 a slip, ≤ ฿25,000 an account. Excluded: Central App, gift cards, other wallets, some branches. `CDS80` also names **MUJI**; `RBSA1`'s terms don't.
 - **Diff**: Robinson's ฿2,000 tier is gone. Instead, a ฿50 sticker on a slip ≥ ฿2,000, for the next purchase ≥ ฿2,000.
 - **Super Burn Day `cen-rbs-202611`**, extended to **31 Jan**: points equal to the price → **20% off Sat–Sun, 13% other days**, 800–10,000 points a slip. Works with the card credit, not with another points burn. Excludes MUJI and Central App. ฿0.20 a point at weekends is the best Central burn found this month. **R**
 - **Central App and Central Online**: `cen-app-end-202612` to **4 Jan**: ฿150 / 500 / 1,000 off at ฿3,000 / 5,000 / 10,000. Then `central-app-monthly-202701`, 1 Jan – 31 Mar: **฿150 off ≥ ฿3,000**, no limit; **฿500 off ≥ ฿5,000**, 1,500 a month; **or 5% off** listed regular-price goods, no minimum. No registration, no stacking with another card discount. MUJI is excluded from the ฿500 coupon and isn't named among the ฿150 one's exclusions. **V**
@@ -146,7 +146,7 @@ researched: 2027-01-01
 | **LINE MAN** `line-man-202701` | same three codes | same amounts; 2,800 / 150 / 50 rights a month | 1 Jan – 30 Jun | — |
 | **Thai Ticket Major** `ttm-202701` | **`TR1`** (`TR2` in Feb …) or UCHOOSE `TTM` | ฿100 on ≥ ฿500, first 1,500 a month | 1 Jan – 31 Dec | — |
 | **iberry group** `iberry-202701` | UCHOOSE `IBR` | ฿60 at ฿800, ฿100 at ฿1,500, monthly | 1 Jan – 30 Apr | — |
-| **SuperSports** `ssp-202701` · online `ssp-online-202701` | UCHOOSE | store: points burn 13–18% (to 30 Apr) · online: ฿500 off ≥ ฿2,000 on listed goods (1,000 codes a month), credit ≤ ฿300 a slip and ฿900 in all (to 31 Mar) | from 1 Jan | — |
+| **SuperSports** `ssp-202701` · online `ssp-online-202701` | UCHOOSE | store: points burn 13–18% (to 30 Apr) · online: ฿500 off ≥ ฿2,000 on listed goods (1,000 codes a month), credit with **`SSPO`**: ฿60 / 140 / 300 at ฿3,000 / 6,000 / 10,000, ≤ ฿900 in all (to 31 Mar) | from 1 Jan | — |
 
 All **V**. Grab and LINE MAN codes are typed in the app, one of each a month per app account, and don't combine with the apps' own promotions.
 

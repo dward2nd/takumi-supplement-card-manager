@@ -18,7 +18,7 @@ The pages were read minutes after midnight on New Year's Day, so "none published
 4. **M: new storewide-style coupons on appliances**, 22 Dec – 19 Jan: ฿80 off ≥ ฿800 and ฿1,000 off ≥ ฿20,000 (§2.2). **V** (banner), no full T&C.
 5. **M: TrueMoney's Pay Next 3% has no round 5.** Every TrueMoney offer at Makro ended 31 Dec. **V**
 6. **G: three January bank campaigns are up**: ttb `BSU` (to 31 Mar, up to ฿1,500), UOB `SH` (to 30 Jun, ฿150 a month) and KTC 13% (extended to 15 Feb). **V**
-7. **G: four regular offers ended without a 2027 page**: Mastercard Friday ฿100, The 1's Wednesday and weekend burns, CT1's 10 points per ฿100, and CardX `HY1`. **V**
+7. **G: four regular offers ended without a 2027 page**: Mastercard Friday ฿100, The 1's Wednesday and weekend burns, CT1's 10 points per ฿100 (GO's page only; the card's own `GWS4` terms still carry it, see [[the1]]), and CardX `HY1`. **V**
 8. **S: no official 1.1 terms could be read.** One coupon site lists "1.1" deals expiring 2 Jan (**T**). The bank pages do fix two dates: monthly codes from **1 Jan**, Payday codes **25–31 Jan**. **V**
 9. **S: Shopee Coins earned in October expire on 31 Jan**, and the new half-year for Shopee Rewards tiers starts today. **V**
 10. **All pages: no tax-deduction shopping scheme is in force.** The Finance Ministry is designing one, but on 25 Dec the minister said not to expect it soon. **T** (§2.8)

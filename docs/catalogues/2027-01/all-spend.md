@@ -156,7 +156,7 @@ The card's own rate only, points valued at §4's par rate; campaigns are in §2.
 | **First Choice** · all | ✗ | ✗ | 0.4% | 0.4% | 0.4% | 0.4% | 0.4% | 0.4% | 0.4% | 0.4% | **V** |
 | **Krungsri VISA, JCB, Lady** · T, B | ✗ | ✗ | 0.4%; 0.32% from 15 Jan | same | same | same | same | same | same | **✗** | **V** |
 | **Krungsri NOW** · T, B | ✗ | ✗ | as VISA | **5% unpublished**; points as VISA | same | same | same | same | same | ✗ | **V** · U |
-| **Central The 1 REDZ** · all | ✗ | ✗ | 1.5% (R) | 0.5% | 0.5% | **1.5%** | 0.5% | **1.5%** | 0.5% (R) | 0.5% | **V** |
+| **Central The 1 REDZ** · all | ✗ | ✗ | 1.25% (10 points per ฿100, [[the1]]; GO's own page for it is dated to 31 Dec) | 0.5% | 0.5% | **1.5%** | 0.5% | **1.5%** | 0.5% (R) | 0.5% | **V** |
 | **Lotus's Beyond** · T, B | ✗ | ✗ | 0.5% | 0.5% | 0.5% | 0.5% | 0.5% | 0.5% | **✗** | 0.5% | **V** |
 | **KBank PLUSTINUM, JCB** · T, B · **Shopee** · T | ✗ | ✗ | 0.4% | 0.4% (Shopee card more) | 0.4% | 0.4% | 0.4% | 0.4% | 0.4% (R) | 0.4% | **V** |
 | **KBank LINE Points** · T | ✗ | ✗ | ✗ (Dec) | 1% | 1%; **LINE Pay 3%** | 1%, Tops ✗ (Dec) | 1% | 1% | ✗ direct; **LINE Pay 3%** | ? | **V** · Dec |
@@ -215,7 +215,7 @@ Monthly fuel limits for points: Krungsri group ฿50,000 a primary account, KTC 
 | **K Point** | [supermarkets, dining, delivery](https://www.kasikornbank.com/th/promotion/creditcard/pages/ccpromo-burnpoint-cashback.aspx), no Makro | points = slip → **15% on JCB**, 12% on others, ≤ 10,000 points a month, in K PLUS | 0.15 · 0.12 | 31 Dec 2027 | **V** |
 | K Point | [**any insurer** `KIR`](https://www.kasikornbank.com/th/promotion/creditcard/pages/insurance-burnpoint10.aspx) | 10%; `KIR <12 digits> <points>` → 4545888 the same day | 0.10 | 31 Dec 2027 | **V** |
 | K Point | department stores · Bangchak | up to 15% · 10% | ≤ 0.15 · 0.10 | 30 Jun · 31 Dec 2027 | **V** |
-| **UOB** | Central, The Mall · other shops | points = slip → 15% · 13% | 0.15 · 0.13 | undated page | **V** |
+| **UOB** | Central, The Mall · other shops | points = slip → 15% · 13% | 0.15 · 0.13 | **ended 31 Dec 2026** by UOB's own listing; the page itself shows no date. Only Central's beauty galleries still pay 15%, to 14 Jan (CPW826) | **V** ([[the1]]) |
 | UOB World `RWS` | monthly e-coupon | 599 → ฿200, first Tuesday 09:00, 2,000 a month | **0.33** | 2027 | **V** |
 | UOB Makro | Makro | Pay with Points 9 → ฿1 · 5,500 → ฿500 | 0.111 · 0.091 | 31 Dec 2027 | **V** |
 | **Bangkok Bank** (principal only) | **Makro, Makro PRO, Tops** `BNYB` | ฿800 → 12%, ฿1,500 → 15% | 0.12 – 0.15 | 28 Feb | **V** ([[ktc-aeon-other-banks-networks]]) |
@@ -266,7 +266,8 @@ One GO trip or one Shopee phone completes the ฿5,000–8,000 offers. Whether K
 - **krungsricard.com** served a block page from 00:13, so nothing it published after 00:11 is here.
 - **CardX** rate-limited me at 00:14; `ONR1–5` and its new-card page are unread for 2027.
 - **Physical UnionPay acceptance** at Makro, GO, MUJI, myAIS and the stations. It decides BBL UnionPay's 2%.
-- **CardX UP2ME**'s points rate, **AEON Happy Point**'s cash value, the **KBank Shopee** card's 2027 page, **Mastercard Thailand** (refused).
+- The **KBank Shopee** card's page was read later the same night: 5% at ฿10,000 of Shopee spend a cycle, counting 1,000 K Point as KBank's ฿150 Shopee code; no end date is shown ([[merchants-wallets]]).
+- **CardX UP2ME**'s points rate, **AEON Happy Point**'s cash value, **Mastercard Thailand** (refused).
 - **No 2027 benefit PDF** for AEON, ttb, KTC, CardX JCB or Bangkok Bank. Their standing pages were used.
 
 ## Lineage for campaigns.md

@@ -177,7 +177,7 @@ All five ladders are **new codes with their own registration**. December's regis
 ### 2.4 Krungsri Card
 
 **Krungsri NOW 5% online** (B, S, H) https://www.krungsricard.com/th/product/creditcard/now
-- **No 2027 terms.** Read 00:06 and 00:11: both the 5% and its extras still say 1 ม.ค. 69 – 31 ธ.ค. 69. The site blocked later reads. Don't write a January figure for NOW until the page changes.
+- **No 2027 terms.** Read 00:06 and 00:11: both the 5% and its extras still say 1 ม.ค. 69 – 31 ธ.ค. 69. The site blocked later reads until a plain request got through at 00:42, with the same 2026 dates. Don't write a January figure for NOW until the page changes.
 - The 2026 terms, for comparison only (**V** as 2026 terms): ฿25 per whole ฿500 slip on web or app, ≤ ฿300 a month, credit within 5 days, no points on those slips.
 
 | Asked | Under the 2026 terms |
