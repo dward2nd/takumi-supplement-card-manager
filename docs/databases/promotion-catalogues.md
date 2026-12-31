@@ -73,10 +73,29 @@ Thai narrative, card and code names verbatim. Say where a figure is third-party 
 | `Bangchak — Dec 2026` | ⛽ | 2026-12-01 |
 | `Caltex — Dec 2026` | ⭐ | 2026-12-01 |
 | `PT — Dec 2026` | ⛽ | 2026-12-01 |
+| `AIS Bill Payment — Jan 2027` | 📱 | 2027-01-01 |
+| `Allianz Ayudhya — Jan 2027` | 🛡️ | 2027-01-01 |
+| `Bangchak — Jan 2027` | ⛽ | 2027-01-01 |
+| `Caltex — Jan 2027` | ⭐ | 2027-01-01 |
+| `GO Wholesale — Jan 2027` | 🧺 | 2027-01-01 |
+| `Makro — Jan 2027` | 🛒 | 2027-01-01 |
+| `MUJI — Jan 2027` | 🏷️ | 2027-01-01 |
+| `PT — Jan 2027` | ⛽ | 2027-01-01 |
+| `PTT — Jan 2027` | ⛽ | 2027-01-01 |
+| `Shell — Jan 2027` | 🐚 | 2027-01-01 |
+| `Shopee — Jan 2027` | 🛍️ | 2027-01-01 |
+| `ThaiMart — Jan 2027` | 🐘 | 2027-01-01 |
+| `The 1 — Jan 2027` | 💳 | 2027-01-01 |
+| `UNIQLO — Jan 2027` | 👕 | 2027-01-01 |
 
 From October the Central The 1 page is **`The 1 — <Mon YYYY>`**. It covers the The 1 membership (points, member-only deals, network coupons in the The 1 app) as well as the Central The 1 credit card, and says where the two differ (user, 2026-10-01: "they overlap mostly but can be different in some aspects").
 
 ## Readings worth keeping
+
+- **The pages are read by all three** (Jan 2027), so a page names whose card each line is for, and never quotes a real purchase, its date or anyone's monthly spend. Use typical amounts.
+- **Allianz Ayudhya takes only the insured's own card, or one from someone with the same surname** (its FAQ, Jan 2027). So the plan goes by the name printed on the card. It lists Visa, Mastercard and JCB, no UnionPay. Its MCC isn't confirmed; banks count 5960 and 6300 as insurance, and KBank names Allianz Ayudhya outright.
+- **MUJI bills as `CENTRAL-MJT CHIANGMAI` or `MJT-CPN CHIANGMAI`** in Chiang Mai. Central The 1's 5% covers regular-price goods only, so the best card depends on the price tag. The Japanese-brand offers at UNIQLO don't cover MUJI.
+- **ThaiMart is thaimart.com**, not `thaimartonline.com`, an older unrelated shop. No bank campaign names it, and First Choice's `ON1` lists its marketplaces without it, so only all-spend and online rewards count there. LINE Pay is one of its payment methods.
 
 - **Paying at a Makro store depends on the bank** (Oct 2026):
   - Krungsri Card and First Choice promotions count only when you scan to pay in UCHOOSE.

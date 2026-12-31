@@ -327,3 +327,45 @@ What changed or worked this month. The detail is under *New site tricks* at the 
 - **Web-search summaries invent terms.** One claimed 10% for KTC's UnionPay QR; the page says 6%. Always open the page.
 - **The ledgers show acceptance.** Baiboon's `[บัตรหลัก] HTTPS://WWW.MAK…` on BBL UnionPay proves Makro PRO takes UnionPay online.
 - **zsh**: a loop variable named `path` overwrites `$PATH`.
+
+## January 2027 (1 Jan)
+
+What changed or worked this month. The detail is under *New site tricks* at the end of each [[2027-01/krungsri-group|January report]].
+
+**A site that refuses us stays unread**
+- If a site answers a direct request with a block page, a 403 or a captcha, don't read it through r.jina.ai, a proxy, a cache or an archive. List it as "not read", with its link, and let the user open it. In auto mode the permission check refused exactly this for uniqlo.com on 1 Jan, 00:25.
+- This overrides the r.jina.ai and Wayback tips above for sites that block us (uniqlo.com, truemoney.com, thaiticketmajor.com, LINE BK, Sriphat). Ask the user before using one of those routes again.
+- Rendering a page in headless Chrome is still the normal way to read a site that only needs JavaScript.
+- Read on 1 Jan before the rule, through r.jina.ai: uniqlo.com's pages, krungsricard.com's NOW page, GO Wholesale's and TrueMoney's promotion lists, and two press articles on Thaimart. The reports say which.
+- The permission check also refused `krungsri.com/th/promotions/personal/insurance` (the bank, not the card company).
+
+**Timing: 00:00 is too early, 00:15–00:20 mostly works**
+- **lotussmoney.com** takes its old campaign pages down at midnight and puts the new ones on the same addresses by about 00:14. Read at 00:05, `SMA1` and `BSL1` looked like "ended, no successor".
+- **ttb** publishes at about 00:15: `bangchak-jan27` was a 404 at 00:14 and a full page at 00:16.
+- **KBank and ttb** serve December's copies for a while. A fresh query string (`?r=2`) on the bank's own address gets January's.
+- **UOB**'s campaign index was still the 24 Dec version. Check its `Last-Modified` header before writing "none published", and read it again around 5–8 Jan.
+- **centralthe1card.com** posts the next month on 28–31 Dec, so it can be read the evening before.
+- So read twice: once after midnight, then again after 00:15 for everything that looked ended.
+
+**Blocks and limits**
+- **krungsricard.com** blocks after roughly 50 quick requests. The block page can return status 200: check for about 850 bytes or the word `Incapsula`. Read the pages that matter first (NOW, the listing), slowly, and give the site to one researcher.
+- **cardx.co.th** returns near-empty pages after four to eight page loads. Start a new session and wait at least 13 seconds between pages.
+- **KTC keeps ended pages reachable** and extends live ones at the same address. Trust the category list, and re-read the period line.
+
+**Finding successors**
+- **ttb**: page names end in `-<mon><yy>`, and an older page's `relateContents` in `__NEXT_DATA__` lists the coming ones with their dates.
+- **KBank**: `GetAllMainCcCampaign` now wants `generatePackage(...)`; December's call returns an empty `{}`. Pages get renamed on renewal (`bangchak.aspx` → `car-bangchak.aspx`).
+- **CardX** reuses its page names with the new month: `thematic-day-jan27-onc05` (`OSD`), which the bank report missed and the AIS report found.
+- **First Choice**: `firstchoice-cashback` redirects home between rounds. The new ladder's terms are on the category pages (`makro-credit-card`, `fashion-cashback`). `/first-choice-privilege` holds the BLUE PLUS rates.
+- **Central The 1**: codes and tiers sit on the poster image (`getattachment/…SM1024px.webp` in `specialContent`).
+- **Bangchak** moved to `www.bangchakgreenmiles.com`, reads with curl, and posts the banks' campaigns with their SMS codes, sometimes before the bank.
+- **pttor.com** and the Max Card site read again. **ptgenergy.co.th** is still blocked.
+- **the1.co.th** is a new static site: fetch `sitemap.xml`, then each page. The earn and burn table is in image `alt` text.
+- **UnionPay**: `getCoupon` and `flushProcess` answer plain curl.
+- **thaimart.com**: pages need headless Chrome, its sitemaps open with curl, and its terms forbid automated scraping, so load single public pages only.
+
+**Checks that caught errors**
+- **Read the tier table and the condition above it together.** `JCM` was first recorded as ฿60 a slip; the page wants three slips in the month before it pays.
+- **A page can disagree with itself.** KTC's UNIQLO page gives `UNQ <card>#<amount>` in its steps and `UNQ <card>` in its terms. Write both and say so.
+- **`/fetch-transactions` filters by `name_contains`.** An unknown key such as `merchant_contains` is ignored without an error and returns unfiltered rows.
+- **Baiboon and Nuta read these pages too**, so a draft must not quote anyone's real purchases, dates or monthly spend. Give typical amounts and what's left of a shared cap.

@@ -14,6 +14,34 @@ Every [[../databases/promotion-catalogues|Promotion Catalogues]] page (a Thai re
 
 ## Months
 
+### January 2027 — researched 2027-01-01
+
+Fourteen pages: `AIS Bill Payment`, `Bangchak`, `Caltex`, `GO Wholesale`, `Makro`, `PT`, `PTT`, `Shell`, `Shopee`, `The 1` and `UNIQLO — Jan 2027`, plus three new merchants: **`Allianz Ayudhya`** (paying insurance premiums by card), **`MUJI`** and **`ThaiMart — Jan 2027`** (thaimart.com, a Thai marketplace launched in July 2026). Read from 00:04 on New Year's Day, so a few banks hadn't posted January's terms yet: see *Not published yet* in [[campaigns#January 2027 (researched 1 Jan)|campaigns]].
+
+- [[2027-01/krungsri-group]]:
+  - First Choice's `NW1` / `ON1` / `IS1` / `DLV1` and Lotus's `SMA1` / `BSL1` / `LYL1` / `SUR1` replace the Q4 set.
+  - Krungsri JCB's `JCM`, and the ฿0.10 points cash-out to 14 Jan.
+  - Krungsri NOW's 2027 terms weren't out.
+- [[2027-01/the1]]:
+  - Central The 1's 2027 codes: `SL1` Shell and `SK1` Starbucks (now from ฿500), `TOPS1`, `MJ1`, `B2SC`, `IR1`, `HT1`.
+  - The 1 × Caltex was renewed in December after all, and The 1 × Bangchak runs all of 2027.
+  - GO Wholesale's own deals.
+- [[2027-01/kbank-cardx-uob-ttb]]:
+  - KBank's `MKR` to April, `CD` / `CP` and the LINE POINTS bonus on Shopee.
+  - ttb's new codes `GBC`, `BSU`, `SPU`, `MUCB`, and UOB's `SH`.
+  - `UMK26`, `HY1` and `SPW796` ended with no successor.
+- [[2027-01/ktc-aeon-other-banks-networks]]:
+  - KTC's supermarket 13% extended to 15 Feb, and its Shopee codes (`KTCPAYDAY` ฿500).
+  - AEON World's 5% is published only to 31 Jan.
+  - UnionPay QR `…623`, the last listed month; the MRT 15% ended.
+- [[2027-01/fuel-banks]] · [[2027-01/fuel-stations]]: every issuer's fuel campaigns, and the five brands' own.
+- [[2027-01/merchants-wallets]]: Makro, Makro PRO, GO, Shopee and the wallets. Shopee's 1.1 terms couldn't be read.
+- [[2027-01/ais-bill-payment]]: AIS bills by card, LINE Pay and AIS Points (`CLICX`).
+- [[2027-01/allianz-ayudhya]]: premiums by card, whose card Allianz accepts, and every bank's insurance campaign.
+- [[2027-01/uniqlo-muji]]: six bank campaigns to 28 Feb at UNIQLO; Central The 1 and ttb at MUJI.
+- [[2027-01/thaimart]]: how Thaimart takes payment, its gold draw, and why no bank deal names it.
+- [[2027-01/all-spend]]: offers that name no merchant, and which page each one counts on.
+
 ### December 2026 — researched 2026-12-01
 
 Pages: `Makro — Dec 2026`, `GO Wholesale — Dec 2026`, `Shopee — Dec 2026`, `The 1 — Dec 2026`, `UNIQLO — Dec 2026` (last written in October), `AIS Bill Payment — Dec 2026`, and five fuel pages: `Shell`, `PTT` and `Bangchak — Dec 2026`, plus two new merchants, **`Caltex — Dec 2026`** and **`PT — Dec 2026`** (PTG Energy's stations). The research ran as nine parallel reports, one per issuer group, plus two for fuel: one for every issuer's fuel campaigns and one for the brands themselves. Most Q4 campaigns end on 31 Dec with no January successor posted yet. [[campaigns#December 2026 (researched 1 Dec)|campaigns.md]] lists them.

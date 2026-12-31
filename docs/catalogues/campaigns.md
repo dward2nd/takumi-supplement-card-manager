@@ -9,7 +9,7 @@ The payment campaigns found while writing the [[../databases/promotion-catalogue
 - **ended**: look for the successor;
 - **not published yet**: look again.
 
-- **Pages**: **M** Makro · **G** GO Wholesale · **S** Shopee · **T** The 1 (Central The 1 in Sep) · **L** Lazada · **K** TikTok Shop. Lazada and TikTok Shop were Sep only. · **H** Sriphat Medical Center · **Y** Yunomori Onsen & Spa (both from Oct 2026) · **E** Thaiticketmajor (event tickets, from 3 Oct 2026) · **A** Apple Products (Apple and its resellers, from 3 Oct 2026) · **U** UNIQLO (from 5 Oct 2026) · **J** Jampha Savemart (แจ่มฟ้า, from 6 Oct 2026) · **C** CMU Tuition (Chiang Mai University's semester fees, page dated Nov 2026, researched 22 Oct 2026). · **F** Shell · **P** PTT (petrol stations, from Nov 2026) · **B** AIS Bill Payment · **D** Bangchak (both from Nov 2026) · **X** Caltex · **Q** PT (PTG Energy's stations; both from Dec 2026).
+- **Pages**: **M** Makro · **G** GO Wholesale · **S** Shopee · **T** The 1 (Central The 1 in Sep) · **L** Lazada · **K** TikTok Shop. Lazada and TikTok Shop were Sep only. · **H** Sriphat Medical Center · **Y** Yunomori Onsen & Spa (both from Oct 2026) · **E** Thaiticketmajor (event tickets, from 3 Oct 2026) · **A** Apple Products (Apple and its resellers, from 3 Oct 2026) · **U** UNIQLO (from 5 Oct 2026) · **J** Jampha Savemart (แจ่มฟ้า, from 6 Oct 2026) · **C** CMU Tuition (Chiang Mai University's semester fees, page dated Nov 2026, researched 22 Oct 2026). · **F** Shell · **P** PTT (petrol stations, from Nov 2026) · **B** AIS Bill Payment · **D** Bangchak (both from Nov 2026) · **X** Caltex · **Q** PT (PTG Energy's stations; both from Dec 2026) · **Z** Allianz Ayudhya · **I** MUJI · **N** ThaiMart (all three from Jan 2027; the January reports' own tables write MUJI as J and ThaiMart as H).
 - **Detail**: each month's research reports: [[2026-10/krungsri-group|Krungsri group]] · [[2026-10/the1|The 1]] · [[2026-10/kbank-cardx-uob-ttb|KBank / CardX / UOB / ttb]] · [[2026-10/ktc-aeon-other-banks-networks|KTC / AEON / other banks / networks]] · [[2026-10/merchants-wallets|merchants and wallets]] · [[2026-10/all-spend|offers that name no merchant]] · hospital and spa (2 Oct): [[2026-10/sriphat|Sriphat]] · [[2026-10/yunomori|Yunomori]] · [[2026-10/health-beauty-spa|health, beauty and spa campaigns]] · [[2026-10/all-spend-hospital-spa|offers that name no merchant, at a hospital and a spa]] · Thaiticketmajor (3 Oct): [[2026-10/thaiticketmajor|the merchant]] · [[2026-10/ticketing-krungsri-ktc-aeon|Krungsri group, KTC, AEON]] · [[2026-10/ticketing-other-banks-networks|other banks and networks]] · [[2026-10/all-spend-ticketing|offers that name no merchant, at a ticket agency]] · UNIQLO (5 Oct): [[2026-10/uniqlo|the merchant]] · [[2026-10/uniqlo-krungsri-ktc-aeon|Krungsri group, KTC, AEON]] · [[2026-10/uniqlo-uob-kbank-ttb-others|UOB, KBank, ttb, CardX, other banks]] · [[2026-10/all-spend-uniqlo|offers that name no merchant, at UNIQLO]] · Jampha (6 Oct): [[2026-10/jampha|the merchant]] · [[2026-10/supermarket-jampha-banks|bank and network campaigns]] · [[2026-10/all-spend-jampha|offers that name no merchant, wallets, card earning]] · CMU tuition (22 Oct): [[2026-10/cmu-tuition|CMU's channels and fees]] · [[2026-10/education-krungsri-ktc-aeon|Krungsri group, KTC, AEON]] · [[2026-10/education-uob-kbank-ttb-others|UOB, KBank, ttb, CardX, other banks]] · [[2026-10/all-spend-tuition|offers that name no merchant, at a tuition payment]]. · **November 2026** (1 Nov): [[2026-11/krungsri-group|Krungsri group]] · [[2026-11/the1|The 1, Central The 1, GO]] · [[2026-11/kbank-cardx-uob-ttb|KBank / CardX / UOB / ttb]] · [[2026-11/ktc-aeon-other-banks-networks|KTC / AEON / other banks / networks]] · [[2026-11/merchants-wallets|merchants and wallets]] · [[2026-11/fuel-stations|Shell and PTT]] · [[2026-11/all-spend|offers that name no merchant, card earning, fuel]] · [[2026-11/ais-bill-payment|AIS bill payment]] · [[2026-11/bangchak|Bangchak]].
 - **Figures** are the October terms unless marked; the reports have every tier and source.
 
@@ -579,3 +579,85 @@ From [[2026-12/fuel-stations]]. Its lineage table has every row.
 - **First Choice has its own PaySave II** (PTT 5%). November's report and the PTT page said First Choice was left out.
 - **ttb's Shopee Premium minimums** are ฿2,000 (`TTBPREM12`) and ฿5,000 (`12TTBPREM`). November's report had ฿2,500 and ฿6,000.
 - **Several campaigns ran in November without being catalogued**: CardX `SD`, `ESB` / `ECT` and `GAS`, AEON's `AEONTHU`, First Choice's PaySave II, and Krungsri's ฿0.10 points cash-out.
+
+## January 2027 (researched 1 Jan)
+
+This is what changed on 1 Jan, drawn from the [[2027-01/krungsri-group|January reports]]. Each report's own lineage table has every row. Read this section first next month, then those tables. Three new pages joined: **Z** Allianz Ayudhya ([[2027-01/allianz-ayudhya]]), **I** MUJI ([[2027-01/uniqlo-muji]]) and **N** ThaiMart ([[2027-01/thaimart]]).
+
+### Ended 31 Dec, with no successor found on 1 Jan
+
+- **Krungsri Card:** `PT26` and its Max Point, Green Miles, Max Card Plus and Kebdao transfers (pages gone), and `FASHIONISTA` on Lady.
+- **Lotus's:** `LMK2`, `SMT4`.
+- **KBank:** `DBD`, and `BCC` on BLUE.
+- **CardX:** `HY1` / `HY2` / `HYP`, `GAS`, `SNW`, `ESB` / `ECT`, `AXT`.
+- **UOB:** `UMK26` (UOB Makro), `SPW796`, `CPW747`, and the insurance offers (quarterly in 2026, so look again). UOB's campaign index was still the 24 Dec version.
+- **ttb:** `CTG` (Caltex).
+- **KTC:** VISA Scan to Pay, `CT` and the ฿30 coupon at Caltex, and JCB ×2 / ×3 / ×5 at the Japanese brands (UNIQLO, MUJI).
+- **AEON:** `AEONTHU`, and AEON × Mastercard Mall.
+- **Others:** UnionPay's MRT 15%, JCB × MUJI (coupons usable to 31 Jan), GSB's supermarket, Shopee and MUJI offers, TrueMoney Pay Next 3%, ShopeePay ฿200 at Makro PRO, and Mastercard Friday at GO.
+- **AIS:** the points-transfer bonuses.
+
+**Not published yet, look again:** Krungsri NOW's 2027 terms (its page still showed 2026's), blueplus+'s 2027 redemption rate, and Shopee's 1.1 terms.
+
+### New, successors, and corrections
+
+| Campaign | Issuer | Pays | Jan 2027 | Pages | Chain |
+|---|---|---|---|---|---|
+| **`NW1`** | First Choice | ฿50 at ฿5,000; ฿200 per whole ฿10,000 a month, ≤ ฿2,000; fuel ≤ ฿30,000; Makro excluded | 1 Jan – 31 Mar; may be enrolled automatically from NW4 | G T U I H B F P D X Q | NW3 → NW4 → NW1 |
+| **`ON1`** | First Choice, XU | marketplaces: ฿60 per ฿4,000; ฿280 per ฿15,000; ≤ ฿2,500 | 1 Jan – 31 Mar; Thaimart not named | S | ON4 → ON1 |
+| **`DLV1`** | First Choice | delivery: ฿25 / 70 / 200, ≤ ฿400 | 1 Jan – 30 Apr | — | DLV3 → DLV1 |
+| **`IS1`** · **`INCA`** · **`IR1`** · **`OTH` / `MTL`** | First Choice, XU · Krungsri Card · Central The 1 · KBank | insurance, per slip: 0.8–1% · ฿60 per ฿10,000 · ฿100–5,000 from ฿25,000 · ฿60–4,000 | to 31 Mar · 31 Mar · 30 Apr · 31 Mar | Z | IS4 → IS1 · H2 deal → INCA · 2026 → IR1 · Aug–Dec → OTH |
+| **`SUR1`** | Lotus's | insurance: ฿100 per ฿9,000 a slip, ≤ ฿3,300 a month | 1 Nov 2026 – 28 Feb (**first recorded**) | Z | — |
+| `RECB`, insurance category | First Choice BLUE PLUS | 5,000 points → ฿1,000 on a slip ≥ ฿10,000 | to 31 Mar | Z | health and beauty (Nov) → insurance too |
+| **`BBINS`** | Bangkok Bank (Visa, Mastercard) | points → 13 / 15 / 18% on any insurance | 1 Oct – 31 Jan (**missed before**) | Z | Feb–Sep → Oct–Jan |
+| **`SMA1`** | Lotus's | 3% a slip (฿15 / 30 / 60 / 150), ≤ ฿150 a month; My AIS, UNIQLO | 1 Jan – 30 Apr | B U T | SMP1 → SMA1 |
+| **`BSL1`** | Lotus's | Makro: ฿80 per ฿5,000 … ฿4,000 at ฿350,000 | 1 Jan – 30 Apr | M | LBS2 → LBS3 → BSL1 |
+| **`LYL1`** · **`LNY`** · **`QT1`** | Lotus's | marketplaces ฿40 / 65 / 400 · Lotus's own stores ฿40 per ฿2,000 · ฿10 a slip | to 30 Apr · 28 Feb · 30 Jun | S · — · T U | LYY1 → LYL1 · LAN → LNY · QRT4 → QT1 |
+| `DPM1` / `DRS1` / **`DGS1`** · `HJB1`–`HJB5` | Lotus's (invited) | ฿100 on one slip ≥ ฿500 per category · ฿100 on ≥ ฿200, Sundays | January round | F P D X Q T · U | `…12` → `…1` · `SHJB49`–`52` → `HJB1`–`5` |
+| **`JCM`** | Krungsri JCB | 5% once the month has **three** slips ≥ ฿1,200 (≥ ฿3,600), ≤ ฿180 a month | 1 Dec – 31 Jan (first recorded) | S T | — |
+| Points → credit at ฿0.10 | Krungsri Card · First Choice | 1,000 = ฿100 | Krungsri to **14 Jan**, then ฿80 · First Choice renewed to 31 Dec 2027 | all | — |
+| `KCCPAYDAY` / `KCCPAYDAYH` · `KCCJAN27…` · `KFVJAN150/350` | Krungsri · First Choice | Shopee codes; Payday ฿300 / ฿800 | Payday 25–31 Jan | S | monthly |
+| **`SL1`–`SL12`** | Central The 1 | Shell ฿100 on one slip ≥ **฿500** a month; first 1,500 | all 2027, a new code each month | F T | SE12 (≥ ฿100) → SL1 |
+| **`SK1`–`SK12`** · `STB` | Central The 1 | Starbucks coupon on ≥ **฿500** · 6% on ≥ ฿1,000 | all 2027 · 30 Apr | T | SO12 → SK1 |
+| **`TOPS1`** / **`TOPSR`** · **`MJ1`** · **`OFM1`** | Central The 1 | Tops ฿30 / 170 / 600 a slip · MUJI ฿50 / 150 / 400 + 5% off · OfficeMate | 31 Mar · 30 Jun · 30 Jun | T I | TOPS4 → TOPS1 · MJT2 → MJ1 · OFMN → OFM1 |
+| **`B2SC`** | Central The 1 | B2S ฿30 a month + ฿100 per ฿3,500, ≤ ฿3,000 in all | 1 Jan – 30 Jun | T | B2SN1 → B2SC (**`lib/bureau/b2s.py` still codes B2SN1**) |
+| **`CDS80`** · **`RBSA1`** | Central The 1 | Central / Robinson per slip, ≤ ฿2,500 | 5–20 Jan | T | CTG2 → CDS80 · RBS2 → RBSA1 |
+| **`HT1`** · **`TR1`–`TR12`** | Central The 1 | hospitals ฿160–5,500 · Thaiticketmajor ฿100 on ≥ ฿500 | 30 Apr · all 2027 | T E | 2026 → these |
+| `INS2` / `OUT2` / `TPOT` | Central The 1 | T1 MILLION, second and last round | to 31 Jan | T G I F X D | `INS1` / `OUT1` / `TROP` → these |
+| **`MKR`** | KBank | Makro ฿100 at ฿10,000 / ฿240 at ฿20,000 a month | 1 Jan – 30 Apr, **register again** | M | MKR (to 31 Dec) → MKR |
+| LINE POINTS on Shopee and other marketplaces | KBank | +90 points per slip ≥ ฿1,000, ≤ 270 a month | 1 Jan – 30 Jun | S | on-top 50 / 200 / 800 → this |
+| `CD` / `CP` · point ช่วย pay | KBank | K Point = slip → 12% (15% on JCB) | 30 Jun · 31 Dec | T I U G | `BCB` 10% → `CD` / `CP` |
+| PLUSTINUM Season 4 · e-coupon · **JCB "ไฮ่!"** | KBank | ฿30,000 → Starbucks ฿400 · ฿10,000 → one coupon · ฿5,000 → ฿100, five slips ≥ ฿400 → ฿65 | 31 Mar · 31 Dec · 30 Jun | all | Season 3 → 4 · H2 2026 → 2027 · first tracked |
+| Smart Bill Pay | KBank | ฿100 a provider, ≤ ฿900 | 1 Jan – 31 Mar | B | Q4 round → Q1 round |
+| **`OSD`** | CardX | POINTX = slip → 14%, or 20% on 8–10 and 25–31 Jan | renewed, 1 Jan – 30 Jun | B S N | Jun–Dec → `OSD` |
+| `FSC` · `DVR` | CardX | fashion ฿100–2,500 a slip, MUJI named · delivery ฿30–600 | to 31 Jan (**missed in Nov–Dec**) | I · S | — |
+| **`SH`** (SPW953) | UOB (not UOB Makro) | supermarkets, GO included: ฿50 at ฿4,000 / ฿150 at ฿10,000 a month | 1 Jan – 30 Jun | G T | SPW592 → SPW953 |
+| UOB One 2027 | UOB | 3% / 2% / 1%; nothing on TrueMoney, Makro, transport other than BTS/MRT | by posting date | all | 10 / 5 / 1% → this |
+| **`GBC`** · **`BSU`** · **`SPU`** · **`MUCB`** / `MUBP` · `LTC` | ttb | Bangchak 3% · GO ฿50–1,500 · Tops ฿25–500 · MUJI ฿40–500 · Lotus's ฿50–2,000 | 30 Jun · the rest 31 Mar | D · G · T · I · — | `BCG` → `GBC` · `BGO` → `BSU` · `SPM` → `SPU` · `MUJC` → `MUCB` |
+| Supermarket points → 13% | KTC | ≤ 30,000 points a month | extended to 15 Feb | M G | same page, new date |
+| `FSS` / `FSF` | KTC | MUJI: points → 18% Fri–Sun / 13% | to 31 Jan (first recorded) | I | — |
+| `KTC01` · **`KTCPAYDAY`** · `KTCUPI01` | KTC | Shopee ฿180/1,400 · ฿500/3,300 · UnionPay ฿200/1,200 | Payday 25–31 Jan | S | `KTC12` → · ฿300/2,000 → ฿500/3,300 |
+| KTC × Bangchak `BC` + JCB ฿45 | KTC | points → 12% (was 15%) · ฿45 on ≥ ฿900 | 1 Jan – 30 Jun | D | 2026 → this; Hi Premium coupon dropped |
+| `AEONJAN` · AEON World 5% | AEON | Shopee ฿180/1,099 · 5%, ≤ ฿500 a cycle | Jan · the page runs to 31 Jan only | S · M T | monthly · → ? |
+| UnionPay QR `…622` → **`…623`** | UnionPay (KTC UnionPay) | 6%, ≤ ฿60 a slip, ฿300 a card a month | January is the last listed month | F D T | → ? Feb |
+| **CLICX Pay with Points** | AIS | 4 AIS Points = ฿1 on the bill | 28 Aug 2026 – 31 Aug 2027 (**first recorded**) | B | — |
+| ช้อปร้อยลุ้นล้าน | Thaimart | one draw entry per whole ฿100; ฿10,000 and ฿1,000,000 in gold | 1 Jan – 16 Apr, five rounds | N | free shipping ended 31 Dec |
+
+### The fuel brands' own
+
+From [[2027-01/fuel-stations]].
+
+| Campaign | Issuer | Pays | Jan 2027 | Pages | Chain |
+|---|---|---|---|---|---|
+| ฿1/L New Year cut | OR (PTT) | six standard grades, no membership | 30 Dec – 3 Jan | P | Self Serve ฿1/L → this |
+| **The 1 × Caltex** | The 1 / Caltex | 1 point a litre; **1,000 → ฿100** | 1 Dec 2026 – 31 Dec 2027 | X T | 800 → ฿100 (to 30 Nov) → this |
+| **The 1 × Bangchak** | The 1 / Bangchak | 1 point a litre gasohol, 1 per 4 L diesel | 1 Jan – 31 Dec 2027 | D T | not in earlier reports |
+| V-Power Club ฿0.40 / ฿1 a litre · E20 ×2 | Shell | per-litre discount · points | 31 Mar · 31 Jan | F | Dec → Mar |
+| Kebdao water per ฿1,000 | Caltex | gift | extended to 31 Mar | X | Nov–Dec → Mar |
+| Green Miles diesel ×2 · new member 100 points | Bangchak | points | 31 Dec 2027 · 30 Jun | D | — |
+
+### Corrections to December
+
+- **The 1 × Caltex didn't end.** Caltex renewed it on 1 Dec at the same address, now 1,000 points for ฿100. December's reports and pages said it had ended with no successor.
+- **`BBINS`, `SUR1`, `FSC` and `DVR` were running before January** without being catalogued.
+- **`JCM` pays per month, not per slip**: three slips of ≥ ฿1,200 are needed before anything is paid. January's first draft of [[2027-01/krungsri-group]] had it as ฿60 a slip.
