@@ -195,7 +195,7 @@ UOB's 2027 terms (27CA93) cut the bonus tiers and add exclusions. `uob-one-2027.
 
 - **3%** (was 10%) on BTS / MRT / AMZ; **2%** (was 5%) on 7-11, WATSON, GRAB. Same ฿500 a month for both together, same ฿2,000 a cycle for 1%.
 - **No cashback** (`% cb` unset, the reason in `Note` from the YAML): **every `TMN` charge** (TrueMoney Wallet, so `TMN 7-11` drops from 1% to nothing), **Makro PRO and Makro stores** (MCC 5199), **public transport and tolls other than BTS/MRT** (`SRT RED LINE`, `ARL.`, expressways), and government services (MCC 9222/9311/9399/9402/9405 — no string shows these; mark by hand).
-- **Posting date decides, not the transaction date.** A charge on 30–31 Dec 2026 that posts in January earns the 2027 rate. `auto_classify` reads the transaction date and gives it the 2026 rate; the Bureau sync after the write classifies by posting date and fixes its `% cb` (reported under `fixed`).
+- **Posting date decides, not the transaction date.** A charge on 30–31 Dec 2026 that posts in January earns the 2027 rate. `auto_classify` reads the transaction date and gives it the 2026 rate; the Bureau sync after the write classifies by posting date and fixes its `% cb` (reported under `fixed`). It only fixes rows it links: a `TMN …` or Makro PRO row that posts in January keeps the 1%, so clear its `% cb` and add the Note by hand.
 
 When in doubt about whether a particular merchant string falls into a tier, surface the ambiguity to the user — don't try to re-classify by editing the merchant name (that would violate Rule 1).
 

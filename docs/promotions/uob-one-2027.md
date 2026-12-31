@@ -66,6 +66,7 @@ UOB applies the new terms by **posting date**, but `/add-transaction`'s `auto_cl
 - A charge made **30–31 Dec 2026** usually posts in January. 31 Dec and 1 Jan are bank holidays and 2–3 Jan a weekend, so the inferred posting date is 4 Jan. It earns the **2027** rate.
   - `auto_classify` gives it the 2026 rate (a Grab at 5%).
   - The Promotion Bureau sync after the write classifies it by posting date (`lib.bureau.uob_one._tier`), counts it in `2027M1 — UOB One cb 3%/2%` at 2%, and sets its `% cb` to 2% (reported under `fixed`).
+  - **A row that now earns nothing isn't fixed.** The sync only corrects rows it links, and a `TMN …` or Makro PRO charge posting in January links to neither UOB One row, so `auto_classify`'s 1% stays on it. Clear `% cb` and add the Note with `/update-transaction` (first case: Nuta's `TMN LOTUS HYPER` and `TMN MAKRO` of 31 Dec 2026).
 - A charge **posted on 31 Dec 2026** earns the 2026 rate, but counts in January's month, since a month's last-day postings belong to the next. `UOBOneBonus2027` accepts the 2026 tiers for that one day.
 - The **1% cycle closing 25 Jan 2027** straddles the switch. It is one quota (`UOBOneBase` spans both years), and each row's 1% is decided by the terms of its own posting date. So `TMN 7-11` posted 29 Dec earns 1%, and posted 4 Jan earns nothing.
 
