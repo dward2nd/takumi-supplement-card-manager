@@ -43,6 +43,8 @@ NW3, ON3 and IS3 ended 30 Sep, and their successors run 1 Oct – 31 Dec 2026. D
 - **IS4** is credited within 5 business days and can't also count toward NW4.
 - **A U PLAN conversion keeps the original charge counting** toward NW4 and IS4, once, as the full-amount slip; merchant installments (personal-loan line) never count, and no billed term is new spend (user, 2026-10-03). See [[../concepts/installment-reward-campaigns#U Plan — Krungsri / First Choice]].
 
+**Successors from 1 Jan 2027:** NW1, ON1, DLV1 and IS1; see [[first-choice-2027h1]]. Only NW1 is tracked.
+
 ## TR3 — travel (read 2026-10-05, not tracked)
 
 The travel spend NW4 leaves out (`หมวดท่องเที่ยว หมายรวมถึงการซื้อตั๋วเครื่องบิน การจองโรงแรม และยอดจองผ่าน Travel Agency ต่างๆ …`) goes to **TR3**: 1 Sep – 31 Oct 2026, register `TR3` in UCHOOSE or by SMS on or before the purchase date. Not in the household's registration list (2026-10-05). Source: <https://www.firstchoice.co.th/promotion/travel>.

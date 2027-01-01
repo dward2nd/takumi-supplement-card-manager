@@ -30,7 +30,7 @@ Campaign terms don't share a shape, so the shape is a class and each campaign su
 
 | Shape | How the reward is paid | Campaigns |
 |---|---|---|
-| `LadderPromotion` | steps (or one-off bands) of pooled spend: ฿200 per whole ฿10,000, ฿40 from ฿3,000 … | NW3/NW4, EPW538/SPW796, ON3/ON4, DLV3, ONQ3, LBS3, SMP1/SMT2, LAN, NTW1, SPW592, MKR, Central The 1 T1 Invite |
+| `LadderPromotion` | steps (or one-off bands) of pooled spend: ฿200 per whole ฿10,000, ฿40 from ฿3,000 … | NW3/NW4/NW1, EPW538/SPW796, ON3/ON4, DLV3, ONQ3, LBS3, SMP1/SMT2, LAN, NTW1, SPW592, MKR, Central The 1 T1 Invite |
 | `CreditCapPromotion` | each row earns its own rate until the period's pooled credit hits a cap | UOB One 10%/5% (3%/2% from 2027), UOB One 1%, ttb so smart 1%, AEON Rabbit, AEON World 5%, AEON UnionPay 3%, BBL UnionPay 2% (with a ฿2,000 monthly minimum) |
 | `SlipCreditPromotion` (a credit cap) | a fixed credit per slip, by the slip's size, until the period's cap | IS3/IS4, SUP1, PTT2, BC3P/BXP, Bangchak 1% (and Bangchak700), J Dining, NOW online, LOTA, LOTB, ttb fuel, hypermarket (BMG/BGO) and MUJI (MUJC), the UNIQLO campaigns (UNO, UNQ, UQN, UQCB, UQC), CardX HY1, Lotus's QRT4, Krungsri Lady Fashionista, Central The 1 B2SN1 |
 | `SlipCountPromotion` | a fixed credit for the Nth qualifying slip in the period | EAT |
@@ -44,7 +44,7 @@ The issuers' campaign notes: [[../promotions/first-choice-2026h2]], [[../promoti
 
 **KBank counts each card on its own** unless its terms say otherwise (user, 2026-10-01), even where a page says "per person" (UNIQLO's UQN: "600 บาท / ท่าน / เดือน"). So a KBank campaign mixes in `CardAccount` too: `2026M10 — UQN KBank JCB cb ฿100–600`.
 
-**A cap inside the ladder.** NW4 counts supermarket and fuel spend only up to ฿30,000 a month each, and the part past that is left out of the ladder. `NW4Promotion.countable` hands each category its ฿30,000 first come, first served, and the ladder runs over what's let through. A row cut short keeps its own amount, so its `% cb` is unset like a boundary row's (user's FCFS rules, 2026-09-28).
+**A cap inside the ladder.** NW4 (and NW1, which inherits it) counts supermarket and fuel spend only up to ฿30,000 a month each, and the part past that is left out of the ladder. `NW4Promotion.countable` hands each category its ฿30,000 first come, first served, and the ladder runs over what's let through. A row cut short keeps its own amount, so its `% cb` is unset like a boundary row's (user's FCFS rules, 2026-09-28).
 
 **A quota per card number.** A card network counts per card number, and two holders' cards can share a title: Takumi's KTC UnionPay …1346 and Baiboon's own …2310 (user, 2026-09-30). Such a campaign mixes in `CardNumber` (`lib/bureau/accounts.py`), one subclass per number. Rows are placed the way KTC's statements split them (`lib.points_account`): the principal's number takes his rows and the friends' `[บัตรหลัก]` shares, a supplement's number that holder's other rows. The number goes into the name: `2026M9 — UnionPay QR …1346 cb 6%`.
 

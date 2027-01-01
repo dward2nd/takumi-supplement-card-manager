@@ -41,6 +41,7 @@ Modules:
   spw796     its Q4 successor, Oct–Dec 2026
   spw592     UOB supermarkets SPW592 (฿50 / ฿150 bands), Jul–Dec 2026
   nw4 / on4 / is4   First Choice Q4 2026: NW3, ON3, IS3's successors (NW4 caps supermarket and fuel spend)
+  nw1        NW4's successor, Jan–Mar 2027 (same ladder and caps)
   bxp        Krungsri Card at Bangchak from Oct 2026: the card's 1% and BXP, per ฿700 a slip — per card account
   lotus_exclusive  Krungsri Card LOTA / LOTB at Lotus's, per slip, Aug–Oct 2026 — per card account
   lotus_shopping  Lotus's SMP1 shopping ladder (Sep–Dec 2026), SMT2 ฿200 at ฿2,000 (Oct 2026), SMT3 (11–30 Nov 2026) and SMT4 (12–31 Dec 2026)
@@ -100,6 +101,7 @@ from .is4 import IS4Promotion
 from .ladder import LadderPromotion, Tranche
 from .lbs3 import LBS3Promotion
 from .ntw1 import NTW1Promotion
+from .nw1 import NW1Promotion
 from .nw3 import NW3Promotion
 from .nw4 import NW4Promotion
 from .on3 import ON3Promotion
@@ -148,6 +150,8 @@ PROMOTIONS: tuple[type[BasePromotion], ...] = (
     UOBOneBonus2027,
     # 2026-12-06: Central The 1 at B2S (B2SN1), joined by Baiboon's 6 Dec slip (user); bank dates 1 May – 31 Dec.
     B2SN1Promotion,
+    # 2027-01-02: First Choice NW1, NW4's successor (1 Jan – 31 Mar 2027); registered (user, 2027-01-02).
+    NW1Promotion,
 )
 
 
@@ -167,7 +171,7 @@ __all__ = ["CASHBACK", "ELIGIBLE", "EXCLUDED", "POINTS", "RIGHTS", "UNCERTAIN", 
            "CardXHypermarketBonus", "CardXHypermarketPromotion", "CentralInvitePromotion",
            "CardNumber", "CashbackPromotion", "CreditCapPromotion", "DLV3Promotion", "DrawRightsPromotion",
            "EPW538Promotion", "IS3Promotion", "IS4Promotion", "InstantDiscountPromotion", "LBS3Promotion", "LadderPromotion", "NTW1Promotion",
-           "NW3Promotion", "NW4Promotion", "ON3Promotion", "ON4Promotion", "PROMOTIONS", "Rule", "SlipCountPromotion", "SlipCreditPromotion", "SPW592Promotion", "SPW796Promotion", "TTBBangchakPromotion", "TTBBigCGoPromotion", "TTBCaltexPromotion",
+           "NW1Promotion", "NW3Promotion", "NW4Promotion", "ON3Promotion", "ON4Promotion", "PROMOTIONS", "Rule", "SlipCountPromotion", "SlipCreditPromotion", "SPW592Promotion", "SPW796Promotion", "TTBBangchakPromotion", "TTBBigCGoPromotion", "TTBCaltexPromotion",
            "TTBHypermarketPromotion", "TTBMujiPromotion",
            "TTBSoSmartCashback", "Tranche", "Tx", "TxCredit", "UOBOneBase", "UOBOneBonus", "UOBOneBonus2027",
            "UOBWorldBonus", "promotion_for"]

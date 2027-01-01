@@ -603,7 +603,7 @@ This is what changed on 1 Jan, drawn from the [[2027-01/krungsri-group|January r
 
 | Campaign | Issuer | Pays | Jan 2027 | Pages | Chain |
 |---|---|---|---|---|---|
-| **`NW1`** | First Choice | ฿50 at ฿5,000; ฿200 per whole ฿10,000 a month, ≤ ฿2,000; fuel ≤ ฿30,000; Makro excluded | 1 Jan – 31 Mar; may be enrolled automatically from NW4 | G T U I H B F P D X Q | NW3 → NW4 → NW1 |
+| **`NW1`** | First Choice | ฿50 at ฿5,000; ฿200 per whole ฿10,000 a month, ≤ ฿2,000; fuel ≤ ฿30,000; Makro excluded | 1 Jan – 31 Mar; may be enrolled automatically from NW4 | G T U I H B F P D X Q | NW3 → NW4 → NW1 ([[../promotions/first-choice-2027h1]], `nw1.py`) |
 | **`ON1`** | First Choice, XU | marketplaces: ฿60 per ฿4,000; ฿280 per ฿15,000; ≤ ฿2,500 | 1 Jan – 31 Mar; Thaimart not named | S | ON4 → ON1 |
 | **`DLV1`** | First Choice | delivery: ฿25 / 70 / 200, ≤ ฿400 | 1 Jan – 30 Apr | — | DLV3 → DLV1 |
 | **`IS1`** · **`INCA`** · **`IR1`** · **`OTH` / `MTL`** | First Choice, XU · Krungsri Card · Central The 1 · KBank | insurance, per slip: 0.8–1% · ฿60 per ฿10,000 · ฿100–5,000 from ฿25,000 · ฿60–4,000 | to 31 Mar · 31 Mar · 30 Apr · 31 Mar | Z | IS4 → IS1 · H2 deal → INCA · 2026 → IR1 · Aug–Dec → OTH |
