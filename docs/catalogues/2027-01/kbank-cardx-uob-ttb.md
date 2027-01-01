@@ -133,7 +133,7 @@ ttb new users: `TTBSPFNEW`, ฿70 off ≥ ฿280, 150 rights to 30 Apr. Shopee's
 
 **CardX `DVR`** (new to the vault), 1 Dec – **31 Jan**: ฿30 / 70 / 160 at ฿1,500 / 3,000 / 6,000 a month, ฿300 per ฿10,000; ≤ ฿600 a month, ฿1,200 in all. ShopeeFood, Grab, LINE MAN, Robinhood, Bolt, Netflix, Disney+, Spotify and others. `DVR <last 12>` → 4545777 every month and card; credit within 60 days after the campaign. [Page](https://www.cardx.co.th/th-TH/credit-card/promotion/delivery-streaming-dec26-onc05)
 
-**UOB**: `SPW796` (e-commerce / e-wallet) and `YPW847` ended 31 Dec, nothing listed for Q1. ttb's `TTBDEC` and `TTBPREM12` / `12TTBPREM` ended 31 Dec.
+**UOB**: `SPW796` (e-commerce / e-wallet) and `YPW847` ended 31 Dec, nothing listed for Q1. **Correction, 1 Jan:** an e-wallet / e-commerce campaign does run in Q1, since the user registered for it today; its terms aren't on UOB's public list yet ([[../../promotions/uob-epw538#The quarterly series|series]]). ttb's `TTBDEC` and `TTBPREM12` / `12TTBPREM` ended 31 Dec.
 
 ### 2.5 AIS bill (page B)
 

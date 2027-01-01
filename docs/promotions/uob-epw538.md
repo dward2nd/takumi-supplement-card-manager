@@ -50,6 +50,7 @@ Same ladder, same nine apps, same exclusions every quarter. What changes is the 
 | Apr–Jun 2026 | EPW243 | 26UA303 | `EC` | [page](https://www.uob.co.th/personal/credit-cards/promotions/shopping-lifestyle/e-commerce-e-wallet-epw243-0626.page), terms in its JSON |
 | Jul–Sep 2026 | EPW538 | — | `EC` | above |
 | Oct–Dec 2026 | **SPW796** | 26UA303 | `EC` | [page](https://www.uob.co.th/personal/credit-cards/promotions/shopping-lifestyle/shopping-online-spw796-1226.page), terms in its JSON; tracked in the Bureau (`SPW796Promotion`, a subclass of EPW538's class) |
+| Jan–Mar 2027 | ? | ? | ? | The user registered for a Q1 2027 run on 2027-01-01, so it exists, but UOB's public list (24 Dec 2026 version) didn't carry it yet: code, keyword and terms unread. Read them before adding a Bureau class; don't assume Q4's |
 
 UOB's pages fill in their terms from JSON:
 
