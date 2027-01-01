@@ -17,3 +17,12 @@ notes: |
   and 5% above, ≤ 400 LINE POINTS a month (card page, read 2026-10-02). AIS bills paid
   through LINE Pay (`LP_AIS SERVICE BANGKOK`) do earn the LINE Pay rate (user, 2026-11-01),
   at 3% while the card's LINE Pay spend stays under ฿10,000 a month.
+
+  Registered (user, 2027-01-01) for KBank's NCCS261699, 1 Jan - 30 Jun 2027: +90 LINE POINTS on
+  each slip of >= ฿1,000 paid by card at Shopee, Lazada or TikTok Shop, so 100 in all at ฿1,000
+  (10 normal + 90). Per slip, not per ฿1,000: ฿19,999 still gets one +90. ≤ 270 bonus points a
+  month (three slips), by transaction date, paid within 45 days after month-end. ShopeeFood and
+  e-wallet payments (LINE Pay at Lazada excepted) don't count. First slip: ฿1,027
+  `SHOPEEPAY (THAILAND) CO.,0949121269 TH`, 1 Jan 2027; whether KBank reads that string as a
+  Shopee purchase or a wallet payment is open until the bonus posts. Book the bonus as a
+  `[คะแนนพิเศษ]` row when it arrives, not on the purchase.
