@@ -42,7 +42,7 @@ A row is bookkeeping before it is a merchant. The kind tests are the ones bills 
 | 📆 | installment term | `NN/NN`, `(INST 005 OF 010)`, `ผ่อน` |
 | 💸 | bill payment | `ชำระ…` / `จ่าย…`, `AUTO DEBIT`, `PAYMENT THANK YOU` |
 
-Every other row is a purchase, and gets its merchant's category, matched on the name with any `[…]` prefix removed (`lib/icons/merchants.py`). The order matters where categories overlap. Food delivery comes before rides (Grab Food is food), transit before wallets (`LINEPAY*BTS` is a fare), and flights before hotels (Agoda sells both). The petrol, e-wallet top-up and supermarket tests are the earning rules' own.
+Every other row is a purchase, and gets its merchant's category, matched on the name with any `[…]` prefix removed (`lib/icons/merchants.py`). The order matters where categories overlap. Food delivery comes before rides (Grab Food is food), transit before wallets (`LINEPAY*BTS` is a fare), and flights before hotels (Agoda sells both). H&M posts without its `&` (`H M-MAYA CHIANG …`, user, 2027-01-01), so the fashion rule matches `H M-` at the start of a name. The petrol, e-wallet top-up and supermarket tests are the earning rules' own.
 
 | | | | |
 |---|---|---|---|
