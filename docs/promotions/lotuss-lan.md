@@ -2,11 +2,11 @@
 tags: [promotion, lotuss]
 ---
 
-# Lotus's LAN "ช้อปโลตัส รับคืนซูเปอร์คุ้ม" (Oct–Dec 2026)
+# Lotus's LAN "ช้อปโลตัส รับคืนซูเปอร์คุ้ม" (Oct–Dec 2026) and LNY (Jan–Feb 2027)
 
-Lotus's credit-card cashback on spend **at Lotus's itself**: every branch and Lotus's Shop Online, pooled per calendar month on Takumi's [[../cards/lotuss-beyond|Lotus's Beyond]] account, supplements included. Takumi registered on or before 2 Oct 2026 (user, 2026-10-05). Tracked in the [[../concepts/promotion-bureau|Promotion Bureau]] from October 2026.
+Lotus's credit-card cashback on spend **at Lotus's itself**: every branch and Lotus's Shop Online, pooled per calendar month on Takumi's [[../cards/lotuss-beyond|Lotus's Beyond]] account, supplements included. Takumi registered on or before 2 Oct 2026 (user, 2026-10-05). Tracked in the [[../concepts/promotion-bureau|Promotion Bureau]] from October 2026. It ended on 31 Dec 2026; [[#LNY, the successor (Jan–Feb 2027)|LNY]] carries on with the same ladder.
 
-> **Structured source of truth**: `scripts/python/lib/bureau/lotus_store.py` (`LANPromotion`).
+> **Structured source of truth**: `scripts/python/lib/bureau/lotus_store.py` (`LANPromotion`, `LNYPromotion`).
 
 ## The monthly ladder
 
@@ -39,6 +39,19 @@ The page has no clause against other promotions. [[lotuss-smp1|SMP1]] and [[lotu
 
 Within 60 days after each month-end, on the primary account's statement: October's by December, November's by January 2027, December's by February 2027. `% cb` stays unset on Lotus's rows; the money goes in the Bureau and Takumi's tracker.
 
+## LNY, the successor (Jan–Feb 2027)
+
+"ช้อปโลตัส รับคืนสุดคุ้ม", 1 Jan – 28 Feb 2027, on the same page (read 2027-01-02). Takumi has registered (user, 2027-01-02). The ladder, the ฿600 month, the highest-tier-only clause and the exclusions are LAN's. What moved:
+
+- **Two months**, so ฿1,200 for the campaign (LAN: ฿1,800).
+- **A new registration**: UCHOOSE → `LNY`, or SMS `LNY <16-digit card no.>` to 081-250-7777. It counts when made before **or on the day of** the purchase ("ลงทะเบียนก่อนหรือภายในวันที่ทำรายการ").
+- Cards approved from 1 Nov 2026 on can't join (LAN: 1 Aug 2026).
+- TrueMoney with the card linked is now ruled out by name. LAN already excluded every e-wallet.
+- The page no longer lists the payment channels (LAN: EDC, tap or UCHOOSE QR).
+- **Crediting**: within 60 days after each month-end: January's by March, February's by April 2027.
+
+[[lotuss-smp1|SMP1]]'s and [[lotuss-lbs3|LBS3]]'s successors SMA1 and BSL1 are separate campaigns with their own registration ([[../catalogues/2027-01/krungsri-group|January's research]]).
+
 ## Predecessor?
 
 Takumi's ledger has `CB MLO_Promotion 1 - 31 JUL'26`, `… AUG'26` and `CB MLO_Promotion 1 - 30 Sep'26` (6 Oct), ฿40 each, a month after the month they name. That is the size of one ฿2,000 step. His own Lotus's spend in August was well under ฿2,000, so if MLO was LAN's Q3 predecessor, the …6524 supplement's spend made up the rest. Unconfirmed.
@@ -48,6 +61,7 @@ Takumi's ledger has `CB MLO_Promotion 1 - 31 JUL'26`, `… AUG'26` and `CB MLO_P
 | Row | Created | State |
 |---|---|---|
 | `2026M10 — LAN cb 2%` | 2026-10-05 | ฿119 linked (2 Oct); ฿0 until October reaches ฿2,000 |
+| `2027M1 — LNY cb 2%` | 2027-01-02 | ฿59 linked (2 Jan); ฿0 until January reaches ฿2,000 |
 
 **October paid ฿40** (`CB LAN_Promotion 1-31 OCT'26`, 7 Nov 2026, booked −฿40 `×0` in Takumi's 2026-12 cycle). The Bureau's linked rows stayed under ฿2,000 (Takumi's own Lotus's spend that month was ฿216), so it had no share and no tracker for it. The …6524 supplement took the pool past the first step: its October lines on the 5 Nov statement alone come to ฿1,881.25, which with his ฿216 makes ฿2,097.25. This is the case described under *What counts*, and it's the same ฿40 a month that MLO paid.
 

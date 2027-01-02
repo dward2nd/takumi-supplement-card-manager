@@ -64,6 +64,7 @@ The page **body** carries the campaign summary: ladder, what counts, exclusions,
 | `2026M11 — SMT3 cb ฿200` (11–30 Nov) | `SMT3Promotion` | created 2026-11-13 (user); Lotus's Beyond, registered before the 13 Nov AIS bill; [[../promotions/lotuss-smp1]] |
 | `2026M12 — SMT4 cb ฿200` (12–31 Dec) | `SMT4Promotion` | created 2026-12-14 (user); Lotus's Beyond, registered before the 12 Dec AIS bill; [[../promotions/lotuss-smp1]] |
 | `2026M10 — LAN cb 2%` | `LANPromotion` | created 2026-10-05; Lotus's Beyond, registered by 2 Oct; [[../promotions/lotuss-lan]] |
+| `2027M1 — LNY cb 2%` | `LNYPromotion` | created 2027-01-02 (registered, user); LAN's successor, Jan–Feb 2027; [[../promotions/lotuss-lan]] |
 | `2026M9`/`2026M10 — QRT4 cb 10%` | `QRT4Promotion` | created 2026-10-05; Lotus's Beyond; September settled by the bank's two `QRT4SEP26` credits; [[../promotions/lotuss-qrt4]] |
 | `2026M10`/`2026M11 — Fashionista Krungsri Lady cb 7%` | `LadyFashionistaKrungsriLady` (`CardAccount`) | created 2026-10-28; Krungsri Lady's own benefit (no registration), ฿140 per whole ฿2,000 slip, ticks `×0` on the slips that earn; [[../promotions/krungsri-card-2026]] |
 | `2026M11 — T1 Invite cb ฿400` (whole campaign, 16 Nov 2026 – 15 Jan 2027) | `CentralInvitePromotion` | created 2026-11-26 (user); Central The 1 by invitation, ฿200 per ฿10,000 up to ฿400, Takumi and Baiboon pooled; [[../promotions/central-the1-invite]] |

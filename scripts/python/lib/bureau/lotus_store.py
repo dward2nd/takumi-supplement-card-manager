@@ -1,8 +1,9 @@
-"""Lotus's LAN — "ช้อปโลตัส รับคืนซูเปอร์คุ้ม", every Lotus's branch and Lotus's Shop Online, 1 Oct – 31 Dec 2026.
+"""Lotus's LAN and LNY — every Lotus's branch and Lotus's Shop Online: LAN 1 Oct – 31 Dec 2026, LNY 1 Jan – 28 Feb 2027.
 
 deterministic + idempotent — declarations and pure functions only.
 
-Terms read from https://www.lotussmoney.com/promotion/credit-card/shopping/lotuss-shopping-online
+LAN ("ช้อปโลตัส รับคืนซูเปอร์คุ้ม"): terms read from
+https://www.lotussmoney.com/promotion/credit-card/shopping/lotuss-shopping-online
 on 2026-10-05. Pooled monthly spend at Lotus's, paid by EDC, tap or UCHOOSE QR
 (no e-wallet of any kind), pays for the **single highest tier reached only**
 ("สงวนสิทธิ์การให้เครดิตเงินคืนเพียงระดับสูงสุดเพียงระดับเดียวเท่านั้น"): ฿40 per whole
@@ -16,6 +17,9 @@ The ledger only sees Takumi's and Baiboon's spend: the untracked supplement
 `โอนยอดจากบัตรเสริม` lump, so the bank can pay a higher tier than this split.
 Lotus's rows keep `% cb` unset, so this writes the Bureau and the trackers only,
 like LBS3.
+
+LNY ("ช้อปโลตัส รับคืนสุดคุ้ม") took over the same page; read 2027-01-02. Same ladder
+and monthly cap, so it inherits LAN's; `changes` lists what moved.
 """
 
 from __future__ import annotations
@@ -95,4 +99,36 @@ class LANPromotion(LadderPromotion):
     )
 
 
-PROMOTIONS = (LANPromotion,)
+class LNYPromotion(LANPromotion):
+    code = "LNY"
+    title = "ช้อปโลตัส รับคืนสุดคุ้ม"
+    campaign = (dt.date(2027, 1, 1), dt.date(2027, 2, 28))
+
+    # LAN's terms against LNY's, 2027-01-02. The ladder, the ฿600 month, the
+    # single-highest-tier clause and the exclusions are the same.
+    predecessor = "LAN"
+    changes: ClassVar = (
+        "Two months, so ฿1,200 for the campaign (LAN: three months, ฿1,800).",
+        "A new registration: LAN's doesn't carry over. Registering on the day of the purchase is in time.",
+        "Cards approved from 1 Nov 2026 on can't join (LAN: from 1 Aug 2026).",
+        "TrueMoney with the card linked is now ruled out by name; LAN already excluded every e-wallet.",
+        "The page no longer lists the payment channels (LAN: EDC, tap or UCHOOSE QR).",
+    )
+    inclusions: ClassVar = (
+        LANPromotion.inclusions[0],
+        "Every Lotus's branch and Lotus's Shop Online, in Thailand; no e-wallet of any kind, TrueMoney "
+        "with the card linked included.",
+        *LANPromotion.inclusions[2:4],
+        "Counts when the card was registered before or on the day of the purchase: UCHOOSE → \"LNY\", or "
+        "SMS \"LNY <16-digit card no.>\" to 081-250-7777. Once for the campaign. Takumi has registered "
+        "(user, 2027-01-02).",
+        "Cards approved from 1 Nov 2026 on can't join.",
+    )
+    crediting: ClassVar = (
+        "Within 60 days after each month-end, on the primary account's statement: January's by March "
+        "2027, February's by April 2027.",
+        "Caps: ฿600 a month and ฿1,200 for the campaign, per primary account.",
+    )
+
+
+PROMOTIONS = (LANPromotion, LNYPromotion)
