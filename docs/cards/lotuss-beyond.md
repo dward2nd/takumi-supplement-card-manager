@@ -78,8 +78,8 @@ A standing card benefit, separate from the coins. Source: the card page <https:/
 
 - [[../promotions/lotuss-lbs3|LBS3]] — big-ticket categories, Sep–Dec 2026.
 - [[../promotions/lotuss-smp1|SMP1 / SMT2 / SMT3]] — shopping categories, Sep–Dec 2026, October 2026 and 11–30 Nov 2026; registered.
-- [[../promotions/lotuss-lan|LAN]] — spend at Lotus's itself (stores and Lotus's Shop Online, no e-wallet), Oct–Dec 2026; registered by 2 Oct. Its successor LNY runs Jan–Feb 2027; registered (user, 2027-01-02).
-- [[../promotions/lotuss-qrt4|QRT4]] — ฿10 per ฿100 slip at restaurants and four other categories by QR / TrueMoney, ฿40 a month, Jul–Dec 2026. Its credits are the `CB TMN QR QRT4<MON><YY>` lines in Takumi's ledger.
+- [[../promotions/lotuss-lan|LAN]] — spend at Lotus's itself (stores and Lotus's Shop Online, no e-wallet), Oct–Dec 2026; registered by 2 Oct. Its successor LNY runs Jan–Feb 2027; registered from 1 Jan (user, 2027-01-02).
+- [[../promotions/lotuss-qrt4|QRT4]] — ฿10 per ฿100 slip at restaurants and four other categories by QR / TrueMoney, ฿40 a month, Jul–Dec 2026. Its credits are the `CB TMN QR QRT4<MON><YY>` lines in Takumi's ledger. Its successor QT1 runs Jan–Jun 2027 by Tap & Go and UCHOOSE QR only, not TrueMoney; joined 2 Jan 2027 (user).
 
 ## Coin balance
 

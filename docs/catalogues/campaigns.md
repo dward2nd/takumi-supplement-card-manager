@@ -612,7 +612,7 @@ This is what changed on 1 Jan, drawn from the [[2027-01/krungsri-group|January r
 | **`BBINS`** | Bangkok Bank (Visa, Mastercard) | points → 13 / 15 / 18% on any insurance | 1 Oct – 31 Jan (**missed before**) | Z | Feb–Sep → Oct–Jan |
 | **`SMA1`** | Lotus's | 3% a slip (฿15 / 30 / 60 / 150), ≤ ฿150 a month; My AIS, UNIQLO | 1 Jan – 30 Apr | B U T | SMP1 → SMA1 |
 | **`BSL1`** | Lotus's | Makro: ฿80 per ฿5,000 … ฿4,000 at ฿350,000 | 1 Jan – 30 Apr | M | LBS2 → LBS3 → BSL1 |
-| **`LYL1`** · **`LNY`** · **`QT1`** | Lotus's | marketplaces ฿40 / 65 / 400 · Lotus's own stores ฿40 per ฿2,000 · ฿10 a slip | to 30 Apr · 28 Feb · 30 Jun | S · — · T U | LYY1 → LYL1 · LAN → LNY (**registered**, user, 2027-01-02; [[../promotions/lotuss-lan]], `lotus_store.py`) · QRT4 → QT1 |
+| **`LYL1`** · **`LNY`** · **`QT1`** | Lotus's | marketplaces ฿40 / 65 / 400 · Lotus's own stores ฿40 per ฿2,000 · ฿10 a slip | to 30 Apr · 28 Feb · 30 Jun | S · — · T U | LYY1 → LYL1 · LAN → LNY (**registered**, user, 2027-01-02; [[../promotions/lotuss-lan]], `lotus_store.py`) · QRT4 → QT1 (**joined**, user, 2027-01-02; no TrueMoney; [[../promotions/lotuss-qrt4]], `lotus_qr.py`) |
 | `DPM1` / `DRS1` / **`DGS1`** · `HJB1`–`HJB5` | Lotus's (invited) | ฿100 on one slip ≥ ฿500 per category · ฿100 on ≥ ฿200, Sundays | January round | F P D X Q T · U | `…12` → `…1` · `SHJB49`–`52` → `HJB1`–`5` |
 | **`JCM`** | Krungsri JCB | 5% once the month has **three** slips ≥ ฿1,200 (≥ ฿3,600), ≤ ฿180 a month | 1 Dec – 31 Jan (first recorded) | S T | — |
 | Points → credit at ฿0.10 | Krungsri Card · First Choice | 1,000 = ฿100 | Krungsri to **14 Jan**, then ฿80 · First Choice renewed to 31 Dec 2027 | all | — |

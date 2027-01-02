@@ -78,7 +78,7 @@ A bill's icon follows its title. `/prepare-bill` and slip-first placeholders cre
 | 📈 | points: UOB World ×5 |
 | 🎟️ | lucky-draw rights: BTS |
 | 🐦 | early-bird bonuses for the first N accounts: Lotus's SMT2 |
-| 📱 | pay by phone (QR / TrueMoney): Lotus's QRT4 |
+| 📱 | pay by phone (QR / TrueMoney): Lotus's QRT4 and QT1 |
 
 A new campaign class inherits 🤑 unless it sets `icon`.
 

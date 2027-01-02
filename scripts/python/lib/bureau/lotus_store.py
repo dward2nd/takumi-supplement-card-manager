@@ -120,8 +120,8 @@ class LNYPromotion(LANPromotion):
         "with the card linked included.",
         *LANPromotion.inclusions[2:4],
         "Counts when the card was registered before or on the day of the purchase: UCHOOSE → \"LNY\", or "
-        "SMS \"LNY <16-digit card no.>\" to 081-250-7777. Once for the campaign. Takumi has registered "
-        "(user, 2027-01-02).",
+        "SMS \"LNY <16-digit card no.>\" to 081-250-7777. Once for the campaign. Takumi registered "
+        "at the start of 1 Jan 2027 (user, 2027-01-02).",
         "Cards approved from 1 Nov 2026 on can't join.",
     )
     crediting: ClassVar = (

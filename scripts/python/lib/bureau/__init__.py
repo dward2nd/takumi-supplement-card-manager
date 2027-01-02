@@ -46,7 +46,8 @@ Modules:
   lotus_exclusive  Krungsri Card LOTA / LOTB at Lotus's, per slip, Aug–Oct 2026 — per card account
   lotus_shopping  Lotus's SMP1 shopping ladder (Sep–Dec 2026), SMT2 ฿200 at ฿2,000 (Oct 2026), SMT3 (11–30 Nov 2026) and SMT4 (12–31 Dec 2026)
   lotus_store  Lotus's LAN ladder at Lotus's and Lotus's Shop Online, Oct–Dec 2026, and LNY, its successor, Jan–Feb 2027
-  lotus_qr   Lotus's QRT4 ฿10 per ฿100 slip in five categories by QR / TrueMoney, ฿40 a month, Jul–Dec 2026
+  lotus_qr   Lotus's QRT4 ฿10 per ฿100 slip in five categories by QR / TrueMoney, ฿40 a month, Jul–Dec 2026, and QT1,
+             its successor without TrueMoney, Jan–Jun 2027
   uniqlo     UNIQLO per slip, Oct 2026 – Feb 2027: UOB UNO, Krungsri UNQ (per card account), KBank UQN (per card), ttb UQCB,
              CardX UQC
   ttb_shopping  ttb MUJI (MUJC) and Big C / GO Wholesale (BGO), Oct–Dec 2026, one quota per campaign
@@ -137,7 +138,8 @@ PROMOTIONS: tuple[type[BasePromotion], ...] = (
     # (registered before his 12 Dec AIS bill).
     *lotus_shopping.PROMOTIONS,
     # Read 2026-10-05: Lotus's LAN at Lotus's (registered by 2 Oct) and QRT4 per ฿100 slip (paying since Sep).
-    # LNY, LAN's successor (1 Jan – 28 Feb 2027), read and registered 2027-01-02 (user).
+    # LNY, LAN's successor (1 Jan – 28 Feb 2027), read 2027-01-02; registered from the start of 1 Jan (user).
+    # QT1, QRT4's successor (1 Jan – 30 Jun 2027), read and joined 2027-01-02 (user).
     *lotus_store.PROMOTIONS, *lotus_qr.PROMOTIONS,
     # Read 2026-10-28: Krungsri Lady's LADY'S FASHIONISTA card benefit (1 Jan 2025 – 31 Dec 2026, no registration).
     *lady_fashionista.ACCOUNTS,

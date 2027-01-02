@@ -52,7 +52,7 @@ Always dry-run first and show the user the shares, `flagged`, `unlinked_candidat
 
 - **First Choice:** NW3/NW4/NW1 (`NW1` is Jan–Mar 2027), ON3/ON4, DLV3, IS3/IS4; the BTS draw (Krungsri VISA + First Choice, lucky-draw rights).
 - **Krungsri Card:** ONQ3, SUP1, PTT2, J Dining, DN, Bangchak/BC3P and from Oct 2026 Bangchak700/BXP, LOTA/LOTB (per card account); Krungsri Lady's LADY'S FASHIONISTA (7% per whole ฿2,000 slip at seven fashion brands).
-- **Lotus's:** LBS3, SMP1, SMT2, SMT3, SMT4, LAN, LNY (LAN's successor, Jan–Feb 2027) and QRT4.
+- **Lotus's:** LBS3, SMP1, SMT2, SMT3, SMT4, LAN, LNY (LAN's successor, Jan–Feb 2027), QRT4 and QT1 (QRT4's successor, Jan–Jun 2027, no TrueMoney).
 - **ttb:** so smart 1%, and ttb's fuel, hypermarket (BMG/BGO) and MUJI (MUJC) campaigns.
 - **AEON:** AEON Rabbit, AEON World 5% and Everyday with AEON (NTW1).
 - **UOB:** UOB One 10%/5% (2026), 3%/2% (from 2027) and 1%, UOB World ×5, EPW538/SPW796 and SPW592 supermarkets; UOB Makro's Gold Mission UMK26 (Makro stores, Makro PRO app per slip, other spend).

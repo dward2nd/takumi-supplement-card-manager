@@ -41,7 +41,7 @@ Within 60 days after each month-end, on the primary account's statement: October
 
 ## LNY, the successor (Jan–Feb 2027)
 
-"ช้อปโลตัส รับคืนสุดคุ้ม", 1 Jan – 28 Feb 2027, on the same page (read 2027-01-02). Takumi has registered (user, 2027-01-02). The ladder, the ฿600 month, the highest-tier-only clause and the exclusions are LAN's. What moved:
+"ช้อปโลตัส รับคืนสุดคุ้ม", 1 Jan – 28 Feb 2027, on the same page (read 2027-01-02). Takumi registered at the start of 1 Jan 2027, so the whole campaign counts (user, 2027-01-02). The ladder, the ฿600 month, the highest-tier-only clause and the exclusions are LAN's. What moved:
 
 - **Two months**, so ฿1,200 for the campaign (LAN: ฿1,800).
 - **A new registration**: UCHOOSE → `LNY`, or SMS `LNY <16-digit card no.>` to 081-250-7777. It counts when made before **or on the day of** the purchase ("ลงทะเบียนก่อนหรือภายในวันที่ทำรายการ").
@@ -61,7 +61,7 @@ Takumi's ledger has `CB MLO_Promotion 1 - 31 JUL'26`, `… AUG'26` and `CB MLO_P
 | Row | Created | State |
 |---|---|---|
 | `2026M10 — LAN cb 2%` | 2026-10-05 | ฿119 linked (2 Oct); ฿0 until October reaches ฿2,000 |
-| `2027M1 — LNY cb 2%` | 2027-01-02 | ฿59 linked (2 Jan); ฿0 until January reaches ฿2,000 |
+| `2027M1 — LNY cb 2%` | 2027-01-02 | ฿114 linked (1 and 2 Jan); ฿0 until January reaches ฿2,000 |
 
 **October paid ฿40** (`CB LAN_Promotion 1-31 OCT'26`, 7 Nov 2026, booked −฿40 `×0` in Takumi's 2026-12 cycle). The Bureau's linked rows stayed under ฿2,000 (Takumi's own Lotus's spend that month was ฿216), so it had no share and no tracker for it. The …6524 supplement took the pool past the first step: its October lines on the 5 Nov statement alone come to ฿1,881.25, which with his ฿216 makes ฿2,097.25. This is the case described under *What counts*, and it's the same ฿40 a month that MLO paid.
 

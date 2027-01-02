@@ -1,8 +1,9 @@
-"""Lotus's QRT4 — "จ่ายแบบไหน ก็ได้คืน", 10% (at most ฿10) on a ฿100 slip in five categories, 1 Jul – 31 Dec 2026.
+"""Lotus's QRT4 and QT1 — ฿10 on a ฿100 slip in five categories: QRT4 1 Jul – 31 Dec 2026, QT1 1 Jan – 30 Jun 2027.
 
 deterministic + idempotent — declarations and pure functions only.
 
-Terms read from https://www.lotussmoney.com/promotion/credit-card/shopping/shopping-lotus-paywave
+QRT4 ("จ่ายแบบไหน ก็ได้คืน"): terms read from
+https://www.lotussmoney.com/promotion/credit-card/shopping/shopping-lotus-paywave
 on 2026-10-05. Lotus's Mastercard only (Lotus's Beyond is one). A slip of ฿100
 or more in fashion, department stores, private hospitals / clinics / pharmacies,
 restaurants (not inside hotels) or home décor and building materials earns 10%,
@@ -29,6 +30,9 @@ paid ฿10 each within three days, and the ฿52 slip of 2 Sep wasn't.
 
 `% cb` stays unset (a fixed ฿10 isn't a rate); the money is in the Bureau and
 Takumi's tracker, and the bank's credit lines are already in his ledger.
+
+QT1 took over the same page; read 2027-01-02. Same slip, categories and caps, but
+TrueMoney isn't a channel any more. `changes` lists what moved.
 """
 
 from __future__ import annotations
@@ -119,4 +123,50 @@ class QRT4Promotion(SlipCreditPromotion):
     )
 
 
-PROMOTIONS = (QRT4Promotion,)
+class QT1Promotion(QRT4Promotion):
+    code = "QT1"
+    title = "แตะเพื่อจ่าย สแกนชำระ สะดวก ง่าย ได้เครดิตเงินคืน"
+    campaign = (dt.date(2027, 1, 1), dt.date(2027, 6, 30))
+
+    # QRT4's terms against QT1's, 2027-01-02. The ฿100 slip, the five categories, the
+    # ฿40 / ฿10 channels and the ฿50 month / ฿300 campaign are the same.
+    predecessor = "QRT4"
+    changes: ClassVar = (
+        "TrueMoney is gone: only Tap & Go and the card's QR in UCHOOSE pay (QRT4 also took the card "
+        "linked in TrueMoney Wallet).",
+        "A new registration: QRT4's doesn't carry over. The page's heading accepts registering on the "
+        "day, but its terms want the confirmation before the transaction, so register before paying.",
+        "The page states a flat \"at most ฿10\" a slip, without QRT4's 10%. A ฿100 slip earns ฿10 either way.",
+    )
+    ladder_rows: ClassVar = (
+        ("under ฿100", "nothing"),
+        ("฿100 or more", "฿10"),
+        ("Cap", "฿40 a month by UCHOOSE QR (tracked here); Tap & Go ฿10 a month on its own; ฿50 a month "
+                "and ฿300 for the campaign in all, per primary card number"),
+    )
+    inclusions: ClassVar = (
+        "Five categories, by the merchant's MCC: fashion; department stores; hospitals, clinics and "
+        "pharmacies (not government hospitals, MCC 9399); restaurants (not inside hotels); home décor "
+        "and building materials.",
+        "Paid by Tap & Go or by scanning with the card's QR in UCHOOSE. One slip of ฿100 or more each "
+        "time; slips never add up.",
+        "Restaurants can't be told apart by name, so every ฿100 slip counts here unless the name shows "
+        "it's outside the categories. The bank's own credit confirms each one.",
+        QRT4Promotion.inclusions[3],
+        "Register once, before the transaction: UCHOOSE → \"QT1\", or SMS \"QT1 <16-digit card no.>\" "
+        "to 081-250-7777. Takumi chose to join on 2 Jan 2027 (user).",
+    )
+    rules: ClassVar = (
+        Rule("Paid through a wallet (TrueMoney, LINE Pay, ShopeePay, Rabbit): not one of QT1's channels",
+             r"^TMN[ *]|TRUE ?MONEY|^LINEPAY\*|^LPTH\*|SHOPEEPAY|RABBIT"),
+        *QRT4Promotion.rules,
+    )
+    crediting: ClassVar = (
+        "Terms: within 60 days after each month-end, to the primary account. QRT4's ฿10 posted within "
+        "three days of each slip, as `CB TMN QR QRT4<MON><YY>`; whether QT1's does isn't known yet.",
+        "Caps: ฿40 a month here (UCHOOSE QR), ฿10 a month more for Tap & Go, ฿300 for the campaign per "
+        "primary card number.",
+    )
+
+
+PROMOTIONS = (QRT4Promotion, QT1Promotion)
